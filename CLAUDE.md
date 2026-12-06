@@ -168,6 +168,7 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - Filtreler mod başına `shared_preferences` içinde hatırlanır (`practiceFilter.<mod>`).
 - **Başkent pratiği** (`capital`): ülke (bayrak + ad) gösterilir, şıklar başkent adlarıdır; aynı başkent adını paylaşan ülkeler (Lefkoşa) aynı soruda şık olmaz.
 - **Haritada bul** (`find`): ülke adı verilir, kullanıcı küreye dokunup onaylar (`Question.openAnswer`, şık yok, "benzer şıklar" yok). Cevaptan sonra küre doğru ülkeye döner.
+- **Günlük meydan okuma** (`engine/daily_challenge.dart`, `daily_screen.dart`): tohum `yyyymmdd`, 4 bayrak + 3 harita + 3 başkent sorusu, şık üretimi "benzer şıklar" açık; akıllı tekrar ağırlığı kullanılmaz (herkese aynı sorular). Günde ilk sonuç saklanır (`daily` anahtarı), tekrar oynanmaz. Banner yalnızca özet ekranında olur, interstitial gösterilmez. Takvim ve günlük seri giriş ekranındadır.
 - **Sınır Komşusu Modu** (`engine/neighbor_round.dart`): kara komşusu olmayanlar sorulmaz; şık sayısı 2 × komşu (en az 4), yanlış şıklar önce komşuların komşuları, sonra en yakın ülkeler. Puan `doğru / (komşu + yanlış)`; tur skoru ve istatistikte "doğru" tam isabettir. "Benzer şıklar" bu modda yoktur.
 
 ---
@@ -213,7 +214,7 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 - Tema: Ayarlar'dan sistem/açık/koyu (`features/settings/theme_mode_provider.dart`).
 - Açılış: Android splash'ten devam eden kısa animasyon, dokununca geçilir, uygulama her başladığında oynar (`features/intro/intro_overlay.dart`). Sistem animasyonları kapalıysa atlanır.
 - Ad yazısı: `core/ui/globsi_wordmark.dart` (o harfi gezegen gibi yuvarlak, üstünde yıldız; ek yazı tipi yok).
-- Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
+- Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Günlük Meydan Okuma, Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
 - Tüm metinler ARB dosyalarından gelir. Koda sabit Türkçe/İngilizce metin yazılmaz.
 - Ülke adı sıralaması dile göre yapılır (Türkçe sıralamada Ç, Ğ, İ, Ö, Ş, Ü doğru konumda olmalı). Dart'ta yerel collation olmadığı için `core/data/name_collation.dart` kullanılır.
 - Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir.

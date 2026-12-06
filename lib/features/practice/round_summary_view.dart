@@ -13,9 +13,9 @@ class RoundSummaryView extends StatelessWidget {
     required this.score,
     required this.total,
     required this.mistakes,
-    required this.onPlayAgain,
-    required this.onChangeFilters,
     required this.onMainMenu,
+    this.onPlayAgain,
+    this.onChangeFilters,
     this.isNewBest = false,
     this.note,
     super.key,
@@ -27,8 +27,11 @@ class RoundSummaryView extends StatelessWidget {
 
   /// Optional line under the verdict (e.g. average accuracy).
   final String? note;
-  final VoidCallback onPlayAgain;
-  final VoidCallback onChangeFilters;
+
+  /// Left out (with [onChangeFilters]) when a round cannot be replayed,
+  /// e.g. the daily challenge.
+  final VoidCallback? onPlayAgain;
+  final VoidCallback? onChangeFilters;
   final VoidCallback onMainMenu;
 
   /// Beat the previous best score for this mode and filter.
@@ -120,26 +123,28 @@ class RoundSummaryView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 8,
               children: [
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(56),
+                if (onPlayAgain case final onPlayAgain?)
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                    ),
+                    icon: const Icon(Icons.replay),
+                    label: Text(l10n.playAgain),
+                    onPressed: onPlayAgain,
                   ),
-                  icon: const Icon(Icons.replay),
-                  label: Text(l10n.playAgain),
-                  onPressed: onPlayAgain,
-                ),
                 Row(
                   spacing: 8,
                   children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(48),
+                    if (onChangeFilters case final onChangeFilters?)
+                      Expanded(
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                          ),
+                          onPressed: onChangeFilters,
+                          child: Text(l10n.changeFilters),
                         ),
-                        onPressed: onChangeFilters,
-                        child: Text(l10n.changeFilters),
                       ),
-                    ),
                     Expanded(
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(

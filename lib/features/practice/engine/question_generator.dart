@@ -57,13 +57,14 @@ class QuestionGenerator {
   List<Question> generateRound() {
     final answers = _drawAnswers();
     return [
-      for (final answer in answers.take(roundLength))
-        if (mode == PracticeMode.find)
-          Question(answer: answer, options: [answer], openAnswer: true)
-        else
-          Question(answer: answer, options: _optionsFor(answer)),
+      for (final answer in answers.take(roundLength)) questionFor(answer),
     ];
   }
+
+  /// A question about [answer] in this generator's mode.
+  Question questionFor(Country answer) => mode == PracticeMode.find
+      ? Question(answer: answer, options: [answer], openAnswer: true)
+      : Question(answer: answer, options: _optionsFor(answer));
 
   /// The pool in random order; with [weight], heavier countries tend to
   /// come first (weighted sampling without replacement, Efraimidis–Spirakis:

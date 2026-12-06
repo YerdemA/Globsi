@@ -1159,6 +1159,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yanlış. Seçtiğin: {picked}'**
   String findWrong(String picked);
+
+  /// No description provided for @menuDaily.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük Meydan Okuma'**
+  String get menuDaily;
+
+  /// No description provided for @menuDailySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünün 10 sorusu'**
+  String get menuDailySubtitle;
+
+  /// No description provided for @menuDailyDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün tamamlandı: {score}/{total}'**
+  String menuDailyDone(int score, int total);
+
+  /// No description provided for @dailyIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkese aynı 10 soru: bayrak, harita ve başkent karışık. Her gün yenilenir.'**
+  String get dailyIntro;
+
+  /// No description provided for @dailyStreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Henüz seri yok} other{{count} günlük seri}}'**
+  String dailyStreak(int count);
+
+  /// No description provided for @dailyDoneToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü skorun: {score}/{total}. Yarın yeni sorular!'**
+  String dailyDoneToday(int score, int total);
+
+  /// No description provided for @dailyCalendarTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlanan günler'**
+  String get dailyCalendarTitle;
+
+  /// No description provided for @dailyDayDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}: {score}/{total}'**
+  String dailyDayDone(String date, int score, int total);
+
+  /// No description provided for @dailyDayOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date}: oynanmadı'**
+  String dailyDayOpen(String date);
 }
 
 class _AppLocalizationsDelegate

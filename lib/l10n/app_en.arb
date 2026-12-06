@@ -176,5 +176,14 @@
   "findQuestion": "Find this country on the globe",
   "findHint": "Tap the country, then confirm",
   "findPicked": "Your pick: {name}",
-  "findWrong": "Wrong. You picked {picked}."
+  "findWrong": "Wrong. You picked {picked}.",
+  "menuDaily": "Daily Challenge",
+  "menuDailySubtitle": "Today's 10 questions",
+  "menuDailyDone": "Done today: {score}/{total}",
+  "dailyIntro": "The same 10 questions for everyone: flags, map and capitals mixed. New every day.",
+  "dailyStreak": "{count, plural, =0{No streak yet} =1{1-day streak} other{{count}-day streak}}",
+  "dailyDoneToday": "Today's score: {score}/{total}. New questions tomorrow!",
+  "dailyCalendarTitle": "Completed days",
+  "dailyDayDone": "{date}: {score}/{total}",
+  "dailyDayOpen": "{date}: not played"
 }

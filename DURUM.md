@@ -8,12 +8,13 @@ _Son güncelleme: 2026-12-06_
 **Aşama 10 — Ekip Modu** tamamlandı: oyun motoru + testler, 50 soruluk TR/EN havuz, kurulum / rol / geri sayım / soru / oylama (pas) / Ajan tahmini / sonuç ekranları, ana menüde "Arkadaşlarla" bölümü.
 
 ## Şu an
-**Aşama 11 — Öğrenmeyi derinleştirme.** Başkent pratiği, haritada bul ve akıllı tekrar tamam. Sıra: günlük meydan okuma → seri ve rozetler → yeni soru tipleri.
+**Aşama 11 — Öğrenmeyi derinleştirme.** Başkent pratiği, haritada bul, akıllı tekrar ve günlük meydan okuma (seri dahil) tamam. Sıra: seri ve rozetler → yeni soru tipleri.
 
 ## Sonraki adım
 Aşama 12 — Futbol Modu.
 
 ## Notlar
+- `dart fix --apply` KULLANMA: Flutter 3.50'de material → material_ui geçişini de uygular ve pubspec'e paket ekler (Aşama 14 işi). Lint düzeltmeleri elle yapılır.
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
 - Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 

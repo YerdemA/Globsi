@@ -289,5 +289,19 @@
   "findPicked": "Seçimin: {name}",
   "@findPicked": {"placeholders": {"name": {"type": "String"}}},
   "findWrong": "Yanlış. Seçtiğin: {picked}",
-  "@findWrong": {"placeholders": {"picked": {"type": "String"}}}
+  "@findWrong": {"placeholders": {"picked": {"type": "String"}}},
+  "menuDaily": "Günlük Meydan Okuma",
+  "menuDailySubtitle": "Bugünün 10 sorusu",
+  "menuDailyDone": "Bugün tamamlandı: {score}/{total}",
+  "@menuDailyDone": {"placeholders": {"score": {"type": "int"}, "total": {"type": "int"}}},
+  "dailyIntro": "Herkese aynı 10 soru: bayrak, harita ve başkent karışık. Her gün yenilenir.",
+  "dailyStreak": "{count, plural, =0{Henüz seri yok} other{{count} günlük seri}}",
+  "@dailyStreak": {"placeholders": {"count": {"type": "int"}}},
+  "dailyDoneToday": "Bugünkü skorun: {score}/{total}. Yarın yeni sorular!",
+  "@dailyDoneToday": {"placeholders": {"score": {"type": "int"}, "total": {"type": "int"}}},
+  "dailyCalendarTitle": "Tamamlanan günler",
+  "dailyDayDone": "{date}: {score}/{total}",
+  "@dailyDayDone": {"placeholders": {"date": {"type": "String"}, "score": {"type": "int"}, "total": {"type": "int"}}},
+  "dailyDayOpen": "{date}: oynanmadı",
+  "@dailyDayOpen": {"placeholders": {"date": {"type": "String"}}}
 }

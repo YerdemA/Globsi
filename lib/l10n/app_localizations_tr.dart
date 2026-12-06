@@ -628,4 +628,48 @@ class AppLocalizationsTr extends AppLocalizations {
   String findWrong(String picked) {
     return 'Yanlış. Seçtiğin: $picked';
   }
+
+  @override
+  String get menuDaily => 'Günlük Meydan Okuma';
+
+  @override
+  String get menuDailySubtitle => 'Bugünün 10 sorusu';
+
+  @override
+  String menuDailyDone(int score, int total) {
+    return 'Bugün tamamlandı: $score/$total';
+  }
+
+  @override
+  String get dailyIntro =>
+      'Herkese aynı 10 soru: bayrak, harita ve başkent karışık. Her gün yenilenir.';
+
+  @override
+  String dailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count günlük seri',
+      zero: 'Henüz seri yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyDoneToday(int score, int total) {
+    return 'Bugünkü skorun: $score/$total. Yarın yeni sorular!';
+  }
+
+  @override
+  String get dailyCalendarTitle => 'Tamamlanan günler';
+
+  @override
+  String dailyDayDone(String date, int score, int total) {
+    return '$date: $score/$total';
+  }
+
+  @override
+  String dailyDayOpen(String date) {
+    return '$date: oynanmadı';
+  }
 }

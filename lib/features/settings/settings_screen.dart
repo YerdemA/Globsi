@@ -8,6 +8,7 @@ import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/core/ui/app_logo.dart';
+import 'package:globsi/features/practice/daily_service.dart';
 import 'package:globsi/features/settings/locale_provider.dart';
 import 'package:globsi/features/settings/theme_mode_provider.dart';
 import 'package:globsi/l10n/app_localizations.dart';
@@ -142,6 +143,7 @@ class SettingsScreen extends ConsumerWidget {
     if (!(confirmed ?? false)) return;
     await ref.read(statsProvider.notifier).reset();
     await ref.read(reviewProvider.notifier).reset();
+    await ref.read(dailyProvider.notifier).reset();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.statsResetDone)));

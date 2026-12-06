@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/ui/globsi_wordmark.dart';
+import 'package:globsi/features/practice/daily_service.dart';
+import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
@@ -35,9 +38,11 @@ class HomeScreen extends StatelessWidget {
             // Cards share the height; on short screens (or with large text)
             // they get a fixed height and the menu scrolls instead.
             final scale = MediaQuery.textScalerOf(context).scale(1);
+            // Cards and the 8 dp gap above each, section headers, the gaps
+            // between sections and the padding.
             final needed =
-                _cardCount * _MenuCard.minHeight * scale +
-                _sectionCount * 28 * scale +
+                _cardCount * (_MenuCard.minHeight * scale + 8) +
+                _sectionCount * 24 * scale +
                 (_sectionCount - 1) * 20 +
                 32;
             final fill = constraints.maxHeight >= needed;
@@ -48,7 +53,7 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 20,
-                  children: _sections(l10n, colors),
+                  children: _sections(l10n, colors, _dailySubtitle(ref, l10n)),
                 ),
               ),
             );
@@ -60,9 +65,21 @@ class HomeScreen extends StatelessWidget {
   }
 
   static const _sectionCount = 3;
-  static const _cardCount = 8;
+  static const _cardCount = 9;
 
-  List<Widget> _sections(AppLocalizations l10n, ColorScheme colors) => [
+  /// "Today's 10 questions", or today's score once played.
+  static String _dailySubtitle(WidgetRef ref, AppLocalizations l10n) {
+    final score = ref.watch(dailyProvider).scoreOn(ref.read(todayProvider)());
+    return score == null
+        ? l10n.menuDailySubtitle
+        : l10n.menuDailyDone(score, DailyChallenge.modeMix.length);
+  }
+
+  List<Widget> _sections(
+    AppLocalizations l10n,
+    ColorScheme colors,
+    String dailySubtitle,
+  ) => [
     _MenuSection(
       label: l10n.menuSectionLearn,
       color: colors.primary,
@@ -87,6 +104,13 @@ class HomeScreen extends StatelessWidget {
       label: l10n.menuSectionPractice,
       color: colors.tertiary,
       cards: [
+        _MenuCard(
+          icon: Icons.today,
+          iconColor: colors.tertiary,
+          title: l10n.menuDaily,
+          subtitle: dailySubtitle,
+          route: Routes.daily,
+        ),
         _MenuCard(
           icon: Icons.travel_explore,
           iconColor: colors.tertiary,

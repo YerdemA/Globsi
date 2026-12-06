@@ -654,4 +654,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String findWrong(String picked) {
     return 'Wrong. You picked $picked.';
   }
+
+  @override
+  String get menuDaily => 'Daily Challenge';
+
+  @override
+  String get menuDailySubtitle => 'Today\'s 10 questions';
+
+  @override
+  String menuDailyDone(int score, int total) {
+    return 'Done today: $score/$total';
+  }
+
+  @override
+  String get dailyIntro =>
+      'The same 10 questions for everyone: flags, map and capitals mixed. New every day.';
+
+  @override
+  String dailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+      one: '1-day streak',
+      zero: 'No streak yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyDoneToday(int score, int total) {
+    return 'Today\'s score: $score/$total. New questions tomorrow!';
+  }
+
+  @override
+  String get dailyCalendarTitle => 'Completed days';
+
+  @override
+  String dailyDayDone(String date, int score, int total) {
+    return '$date: $score/$total';
+  }
+
+  @override
+  String dailyDayOpen(String date) {
+    return '$date: not played';
+  }
 }
