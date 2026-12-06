@@ -30,65 +30,113 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 20,
-            children: [
-              _MenuSection(
-                label: l10n.menuSectionLearn,
-                color: colors.primary,
-                cards: [
-                  _MenuCard(
-                    icon: Icons.public,
-                    iconColor: colors.primary,
-                    title: l10n.menuExplore,
-                    subtitle: l10n.menuExploreSubtitle,
-                    route: Routes.explore,
-                  ),
-                  _MenuCard(
-                    icon: Icons.flag_outlined,
-                    iconColor: colors.primary,
-                    title: l10n.menuFlagsLearn,
-                    subtitle: l10n.menuFlagsLearnSubtitle,
-                    route: Routes.flagsLearn,
-                  ),
-                ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // Cards share the height; on short screens (or with large text)
+            // they get a fixed height and the menu scrolls instead.
+            final scale = MediaQuery.textScalerOf(context).scale(1);
+            final needed =
+                _cardCount * _MenuCard.minHeight * scale +
+                _sectionCount * 28 * scale +
+                (_sectionCount - 1) * 20 +
+                32;
+            final fill = constraints.maxHeight >= needed;
+            final menu = Padding(
+              padding: const EdgeInsets.all(16),
+              child: _MenuLayout(
+                fill: fill,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 20,
+                  children: _sections(l10n, colors),
+                ),
               ),
-              _MenuSection(
-                label: l10n.menuSectionPractice,
-                color: colors.tertiary,
-                cards: [
-                  _MenuCard(
-                    icon: Icons.travel_explore,
-                    iconColor: colors.tertiary,
-                    title: l10n.menuMapPractice,
-                    subtitle: l10n.menuMapPracticeSubtitle,
-                    route: Routes.mapPractice,
-                  ),
-                  _MenuCard(
-                    icon: Icons.quiz_outlined,
-                    iconColor: colors.tertiary,
-                    title: l10n.menuFlagPractice,
-                    subtitle: l10n.menuFlagPracticeSubtitle,
-                    route: Routes.flagPractice,
-                  ),
-                  _MenuCard(
-                    icon: Icons.hub_outlined,
-                    iconColor: colors.tertiary,
-                    title: l10n.menuNeighborPractice,
-                    subtitle: l10n.menuNeighborPracticeSubtitle,
-                    route: Routes.neighborPractice,
-                  ),
-                ],
-              ),
-            ],
-          ),
+            );
+            return fill ? menu : SingleChildScrollView(child: menu);
+          },
         ),
       ),
     );
   }
+
+  static const _sectionCount = 3;
+  static const _cardCount = 6;
+
+  List<Widget> _sections(AppLocalizations l10n, ColorScheme colors) => [
+    _MenuSection(
+      label: l10n.menuSectionLearn,
+      color: colors.primary,
+      cards: [
+        _MenuCard(
+          icon: Icons.public,
+          iconColor: colors.primary,
+          title: l10n.menuExplore,
+          subtitle: l10n.menuExploreSubtitle,
+          route: Routes.explore,
+        ),
+        _MenuCard(
+          icon: Icons.flag_outlined,
+          iconColor: colors.primary,
+          title: l10n.menuFlagsLearn,
+          subtitle: l10n.menuFlagsLearnSubtitle,
+          route: Routes.flagsLearn,
+        ),
+      ],
+    ),
+    _MenuSection(
+      label: l10n.menuSectionPractice,
+      color: colors.tertiary,
+      cards: [
+        _MenuCard(
+          icon: Icons.travel_explore,
+          iconColor: colors.tertiary,
+          title: l10n.menuMapPractice,
+          subtitle: l10n.menuMapPracticeSubtitle,
+          route: Routes.mapPractice,
+        ),
+        _MenuCard(
+          icon: Icons.quiz_outlined,
+          iconColor: colors.tertiary,
+          title: l10n.menuFlagPractice,
+          subtitle: l10n.menuFlagPracticeSubtitle,
+          route: Routes.flagPractice,
+        ),
+        _MenuCard(
+          icon: Icons.hub_outlined,
+          iconColor: colors.tertiary,
+          title: l10n.menuNeighborPractice,
+          subtitle: l10n.menuNeighborPracticeSubtitle,
+          route: Routes.neighborPractice,
+        ),
+      ],
+    ),
+    _MenuSection(
+      label: l10n.menuSectionFriends,
+      color: colors.secondary,
+      cards: [
+        _MenuCard(
+          icon: Icons.groups_outlined,
+          iconColor: colors.secondary,
+          title: l10n.menuParty,
+          subtitle: l10n.menuPartySubtitle,
+          route: Routes.party,
+        ),
+      ],
+    ),
+  ];
+}
+
+/// Tells the menu whether cards fill the screen or keep a fixed height.
+class _MenuLayout extends InheritedWidget {
+  const new({required this.fill, required super.child});
+
+  final bool fill;
+
+  static bool fillOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_MenuLayout>()?.fill ?? true;
+
+  @override
+  bool updateShouldNotify(_MenuLayout old) => old.fill != fill;
 }
 
 class _MenuSection extends StatelessWidget {
@@ -100,26 +148,28 @@ class _MenuSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 4),
-            child: Semantics(
-              header: true,
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(color: color),
-              ),
+    final column = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4),
+          child: Semantics(
+            header: true,
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(color: color),
             ),
           ),
-          ...cards,
-        ],
-      ),
+        ),
+        ...cards,
+      ],
     );
+    // Sections grow with their number of cards, so all cards match.
+    return _MenuLayout.fillOf(context)
+        ? Expanded(flex: cards.length * 10 + 3, child: column)
+        : column;
   }
 }
 
@@ -138,36 +188,43 @@ class _MenuCard extends StatelessWidget {
   final String subtitle;
   final String route;
 
+  /// Height of a card when the menu scrolls (and the least it needs).
+  static const double minHeight = 76;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Expanded(
-      child: Card.filled(
-        clipBehavior: Clip.antiAlias,
-        margin: EdgeInsets.zero,
-        child: InkWell(
-          onTap: () => context.push(route),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Row(
-              spacing: 20,
-              children: [
-                Icon(icon, size: 40, color: iconColor),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: theme.textTheme.titleLarge),
-                      Text(subtitle, style: theme.textTheme.bodyMedium),
-                    ],
-                  ),
+    final card = Card.filled(
+      clipBehavior: Clip.antiAlias,
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: () => context.push(route),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            spacing: 20,
+            children: [
+              Icon(icon, size: 40, color: iconColor),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleLarge),
+                    Text(subtitle, style: theme.textTheme.bodyMedium),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
+    return _MenuLayout.fillOf(context)
+        ? Expanded(child: card)
+        : SizedBox(
+            height: minHeight * MediaQuery.textScalerOf(context).scale(1),
+            child: card,
+          );
   }
 }

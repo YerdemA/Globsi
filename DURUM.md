@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-06_
 
 ## Önceki adım
-**Aşama 9 — Sınır Komşusu Modu** tamamlandı: motor + testler, çoklu seçimli soru ekranı, cevaptan sonra komşuların vurgulandığı küçük küre, tur özeti, istatistik, ana menü kartı.
+**Aşama 10 — Ekip Modu** tamamlandı: oyun motoru + testler, 50 soruluk TR/EN havuz, kurulum / rol / geri sayım / soru / oylama (pas) / Ajan tahmini / sonuç ekranları, ana menüde "Arkadaşlarla" bölümü.
 
 ## Şu an
-**Aşama 10 — Ekip Modu (Ajan / Subay).** Saf Dart oyun durumu, soru havuzu, rol dağıtma akışı, eleme (pas / eşitlik), Ajan'ın tahmini.
+**Aşama 11 — Öğrenmeyi derinleştirme.** Sıra: başkent pratiği → haritada bul → akıllı tekrar → günlük meydan okuma → seri ve rozetler → yeni soru tipleri.
 
 ## Sonraki adım
-Aşama 11 — Öğrenmeyi derinleştirme.
+Aşama 12 — Futbol Modu.
 
 ## Notlar
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
@@ -32,4 +32,5 @@ Aşama 11 — Öğrenmeyi derinleştirme.
 ## Kullanıcıdan beklenenler (izin / elle)
 - Gerçek telefonda kontrol: iki parmakla yakınlaştırma parmakların arasındaki noktaya göre doğal hissettiriyor mu? (Aşama 8)
 - Gerçek telefonda Sınır Komşusu Modu: özellikle Rusya ve Çin gibi 28 şıklı sorular rahat kullanılıyor mu? (Aşama 9)
+- Ekip Modu'nu gerçek bir grupla deneme: sorular eğlenceli mi, geri sayım yeterli mi, rol ekranı başkasına görünüyor mu? (Aşama 10)
 - Bilgi kartındaki ülke bilgilerine göz atma: özellikle elle düzeltilen diller ve para birimleri (`tool/country_facts_overrides.json`). Yanlış görünen bir şey varsa not et.

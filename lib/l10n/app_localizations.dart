@@ -859,6 +859,252 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{found} / {total} bulundu, {wrong} yanlış'**
   String summaryNeighborDetail(int found, int total, int wrong);
+
+  /// No description provided for @menuSectionFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlarla'**
+  String get menuSectionFriends;
+
+  /// No description provided for @menuParty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekip Modu'**
+  String get menuParty;
+
+  /// No description provided for @menuPartySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aranızdaki Ajanı bulun'**
+  String get menuPartySubtitle;
+
+  /// No description provided for @partyPlayersQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç kişi oynayacaksınız?'**
+  String get partyPlayersQuestion;
+
+  /// No description provided for @partyPlayersRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'{min}–{max} oyuncu'**
+  String partyPlayersRange(int min, int max);
+
+  /// No description provided for @partyDecrease.
+  ///
+  /// In tr, this message translates to:
+  /// **'Azalt'**
+  String get partyDecrease;
+
+  /// No description provided for @partyIncrease.
+  ///
+  /// In tr, this message translates to:
+  /// **'Artır'**
+  String get partyIncrease;
+
+  /// No description provided for @partyIncludeHard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor ülkeler de çıksın'**
+  String get partyIncludeHard;
+
+  /// No description provided for @partyHowTo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl oynanır?'**
+  String get partyHowTo;
+
+  /// No description provided for @partyRules.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir kişi gizlice Ajan olur, diğerleri Subay. Subaylar aynı ülkeyi görür, Ajan görmez.\nEkrana gelen soruları herkes sırayla, ülkenin adını söylemeden cevaplar.\n3. sorudan sonra her sorunun ardından oylama yapılır ve Ajan olduğu düşünülen kişi elenir. Oylar eşitse ya da emin değilseniz pas geçebilirsiniz.\nAjan elenirse ülkeyi tahmin eder: bilirse Ajan, bilemezse Subaylar kazanır. Tek Subay kalırsa Ajan kazanır.'**
+  String get partyRules;
+
+  /// No description provided for @partyThreePlayersNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'3 kişide ilk yanlış elemede Ajan kazanır.'**
+  String get partyThreePlayersNote;
+
+  /// No description provided for @partyIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonu kimse görmeyecek şekilde tutun. Sırayla her birinize bir rol verilecek.'**
+  String get partyIntro;
+
+  /// No description provided for @partyPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. oyuncu'**
+  String partyPlayer(int number);
+
+  /// No description provided for @partyRoleOfficer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Subaysın'**
+  String get partyRoleOfficer;
+
+  /// No description provided for @partyRoleOfficerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ajan hariç herkesin ülkesi bu. Soruları ülkeyi ele vermeden cevapla ve Ajanı bul.'**
+  String get partyRoleOfficerHint;
+
+  /// No description provided for @partyRoleAgent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ajansın'**
+  String get partyRoleAgent;
+
+  /// No description provided for @partyRoleAgentHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülkeyi bilmiyorsun. Diğerlerinin cevaplarından tahmin et ve belli etme. Elenirsen ülkeyi doğru tahmin ederek yine kazanabilirsin.'**
+  String get partyRoleAgentHint;
+
+  /// No description provided for @partyStartGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyuna Başla'**
+  String get partyStartGame;
+
+  /// No description provided for @partyPassPhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonu sıradaki oyuncuya ver'**
+  String get partyPassPhone;
+
+  /// No description provided for @partyQuestionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru {number}'**
+  String partyQuestionTitle(int number);
+
+  /// No description provided for @partyAnswerHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Herkes sırayla cevaplasın.'**
+  String get partyAnswerHint;
+
+  /// No description provided for @partyRemaining.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunda kalanlar: {players}'**
+  String partyRemaining(String players);
+
+  /// No description provided for @partyVoteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oylama zamanı'**
+  String get partyVoteTitle;
+
+  /// No description provided for @partyVoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ajan olduğunu düşündüğünüz kişiyi seçin. Oylar eşitse pas geçin.'**
+  String get partyVoteHint;
+
+  /// No description provided for @partyPass.
+  ///
+  /// In tr, this message translates to:
+  /// **'Pas / eşitlik'**
+  String get partyPass;
+
+  /// No description provided for @partyEliminateConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'{player} elensin mi?'**
+  String partyEliminateConfirm(String player);
+
+  /// No description provided for @partyEliminate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ele'**
+  String get partyEliminate;
+
+  /// No description provided for @partyWasOfficer.
+  ///
+  /// In tr, this message translates to:
+  /// **'{player} bir Subaydı.'**
+  String partyWasOfficer(String player);
+
+  /// No description provided for @partyWasAgent.
+  ///
+  /// In tr, this message translates to:
+  /// **'{player} Ajandı!'**
+  String partyWasAgent(String player);
+
+  /// No description provided for @partyAgentGuessHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son şans: ülkeyi doğru tahmin edersen kazanırsın.'**
+  String get partyAgentGuessHint;
+
+  /// No description provided for @partyGuessButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülkeyi seç'**
+  String get partyGuessButton;
+
+  /// No description provided for @partyOfficersWin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Subaylar kazandı!'**
+  String get partyOfficersWin;
+
+  /// No description provided for @partyAgentWins.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ajan kazandı!'**
+  String get partyAgentWins;
+
+  /// No description provided for @partyOneOfficerLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek Subay kaldı.'**
+  String get partyOneOfficerLeft;
+
+  /// No description provided for @partyAgentWas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ajan: {player}'**
+  String partyAgentWas(String player);
+
+  /// No description provided for @partyCountryWas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülke'**
+  String get partyCountryWas;
+
+  /// No description provided for @partyAgentGuessed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ajanın tahmini: {name}'**
+  String partyAgentGuessed(String name);
+
+  /// No description provided for @partyQuitTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyundan çıkılsın mı?'**
+  String get partyQuitTitle;
+
+  /// No description provided for @partyQuitBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun sona erecek.'**
+  String get partyQuitBody;
+
+  /// No description provided for @partyRoleHidden.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rol gizlendi.'**
+  String get partyRoleHidden;
+
+  /// No description provided for @partyShowRole.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rolü göster'**
+  String get partyShowRole;
 }
 
 class _AppLocalizationsDelegate

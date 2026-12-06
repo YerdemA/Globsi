@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/features/flags_learn/flags_learn_screen.dart';
 import 'package:globsi/features/globe/globe_screen.dart';
 import 'package:globsi/features/home/home_screen.dart';
+import 'package:globsi/features/party/party_screen.dart';
 import 'package:globsi/features/practice/flag_practice_screen.dart';
 import 'package:globsi/features/practice/map_practice_screen.dart';
 import 'package:globsi/features/practice/neighbor_practice_screen.dart';
@@ -17,6 +18,7 @@ abstract final class Routes {
   static const mapPractice = '/practice/map';
   static const flagPractice = '/practice/flags';
   static const neighborPractice = '/practice/neighbors';
+  static const party = '/party';
   static const settings = '/settings';
   static const stats = '/stats';
   static const privacy = '/settings/privacy';
@@ -53,6 +55,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'practice/neighbors',
             builder: (context, state) => const NeighborPracticeScreen(),
+          ),
+          GoRoute(
+            path: 'party',
+            builder: (context, state) => const PartyScreen(),
           ),
           GoRoute(
             path: 'stats',

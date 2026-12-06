@@ -475,4 +475,152 @@ class AppLocalizationsEn extends AppLocalizations {
   String summaryNeighborDetail(int found, int total, int wrong) {
     return 'Found $found of $total, $wrong wrong';
   }
+
+  @override
+  String get menuSectionFriends => 'With friends';
+
+  @override
+  String get menuParty => 'Team Mode';
+
+  @override
+  String get menuPartySubtitle => 'Find the agent among you';
+
+  @override
+  String get partyPlayersQuestion => 'How many players?';
+
+  @override
+  String partyPlayersRange(int min, int max) {
+    return '$min–$max players';
+  }
+
+  @override
+  String get partyDecrease => 'Fewer';
+
+  @override
+  String get partyIncrease => 'More';
+
+  @override
+  String get partyIncludeHard => 'Include hard countries';
+
+  @override
+  String get partyHowTo => 'How to play';
+
+  @override
+  String get partyRules =>
+      'One player secretly becomes the agent, the others are officers. The officers see the same country; the agent doesn\'t.\nEveryone answers the questions on screen in turn, without naming the country.\nAfter the 3rd question, every question ends with a vote and the suspected agent is out. If the vote is tied or you are unsure, you can pass.\nA caught agent guesses the country: a right guess wins for the agent, a wrong one for the officers. If only one officer is left, the agent wins.';
+
+  @override
+  String get partyThreePlayersNote =>
+      'With 3 players, the agent wins at the first wrong vote.';
+
+  @override
+  String get partyIntro =>
+      'Hold the phone so nobody else can see it. Each of you will get a role in turn.';
+
+  @override
+  String partyPlayer(int number) {
+    return 'Player $number';
+  }
+
+  @override
+  String get partyRoleOfficer => 'You are an officer';
+
+  @override
+  String get partyRoleOfficerHint =>
+      'This is everyone\'s country except the agent\'s. Answer without giving it away, and find the agent.';
+
+  @override
+  String get partyRoleAgent => 'You are the agent';
+
+  @override
+  String get partyRoleAgentHint =>
+      'You don\'t know the country. Work it out from the others\' answers and don\'t give yourself away. If you are voted out, a right guess still wins.';
+
+  @override
+  String get partyStartGame => 'Start the game';
+
+  @override
+  String get partyPassPhone => 'Pass the phone to the next player';
+
+  @override
+  String partyQuestionTitle(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get partyAnswerHint => 'Everyone answers in turn.';
+
+  @override
+  String partyRemaining(String players) {
+    return 'Still playing: $players';
+  }
+
+  @override
+  String get partyVoteTitle => 'Time to vote';
+
+  @override
+  String get partyVoteHint =>
+      'Pick who you think is the agent. If the vote is tied, pass.';
+
+  @override
+  String get partyPass => 'Pass / tie';
+
+  @override
+  String partyEliminateConfirm(String player) {
+    return 'Vote out $player?';
+  }
+
+  @override
+  String get partyEliminate => 'Vote out';
+
+  @override
+  String partyWasOfficer(String player) {
+    return '$player was an officer.';
+  }
+
+  @override
+  String partyWasAgent(String player) {
+    return '$player was the agent!';
+  }
+
+  @override
+  String get partyAgentGuessHint =>
+      'Last chance: guess the country right to win.';
+
+  @override
+  String get partyGuessButton => 'Pick the country';
+
+  @override
+  String get partyOfficersWin => 'The officers win!';
+
+  @override
+  String get partyAgentWins => 'The agent wins!';
+
+  @override
+  String get partyOneOfficerLeft => 'Only one officer is left.';
+
+  @override
+  String partyAgentWas(String player) {
+    return 'The agent: $player';
+  }
+
+  @override
+  String get partyCountryWas => 'The country';
+
+  @override
+  String partyAgentGuessed(String name) {
+    return 'The agent\'s guess: $name';
+  }
+
+  @override
+  String get partyQuitTitle => 'Leave the game?';
+
+  @override
+  String get partyQuitBody => 'The game will end.';
+
+  @override
+  String get partyRoleHidden => 'Role hidden.';
+
+  @override
+  String get partyShowRole => 'Show role';
 }

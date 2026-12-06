@@ -175,19 +175,21 @@ Tek telefonla, elden ele oynanan çevrimdışı bir grup oyunu.
 - 3 kişilik oyunda ilk elemede bir Subay giderse oyun hemen Ajan'ın zaferiyle biter. Bu kurala uygundur, ama oyuncu sayısı ekranında kısaca belirtilmeli.
 
 **Görevler:**
-- [ ] Saf Dart oyun durumu (`features/party/engine/`): rol dağıtımı (enjekte `Random`), soru sırası, eleme ve kazanma koşulu. Birim testli.
-- [ ] Soru havuzu: ülkeden bağımsız, sözlü cevaplanabilen en az 40 soru (TR/EN, ARB veya `assets/data/party_questions.json`). Sorular Ajan'ı zorlayacak kadar ülkeye özgü olmalı, ama Subay'ın ülkeyi açık etmesini gerektirmemeli.
-- [ ] Ülke havuzu: varsayılan olarak zorluk 1–2 (herkesin bir şey söyleyebileceği ülkeler). İsteğe bağlı kıta ve zorluk filtresi.
-- [ ] Gizlilik ayrıntıları: geri sayımda ve uygulama arka plana alındığında rol gizlenir. Rol ekranında yanlışlıkla iki kez basılmasın diye kısa bir kilit konur. Geri tuşu onay ister.
-- [ ] Eleme ekranı: oyuncular numarayla (isteğe bağlı isimle) listelenir. Seçilen kişinin rolünü uygulama açıklar, böylece elenen kişi yalan söyleyemez.
-- [ ] Ajan'ın tahmin ekranı: elenince ülke arama listesinden tek seçim, ardından sonuç.
-- [ ] Oyun sonu ekranı: kazanan taraf, Ajan'ın kim olduğu ve ülke. "Tekrar oyna" seçeneği aynı oyuncu sayısıyla başlar.
-- [ ] Ana menüye üçüncü bölüm: **Arkadaşlarla** (Ekip Modu)
+- [x] Saf Dart oyun durumu (`features/party/engine/`): rol dağıtımı (enjekte `Random`), soru sırası, eleme ve kazanma koşulu. Birim testli.
+- [x] Soru havuzu: ülkeden bağımsız, sözlü cevaplanabilen en az 40 soru (TR/EN, ARB veya `assets/data/party_questions.json`). Sorular Ajan'ı zorlayacak kadar ülkeye özgü olmalı, ama Subay'ın ülkeyi açık etmesini gerektirmemeli.
+- [x] Ülke havuzu: varsayılan olarak zorluk 1–2; "Zor ülkeler de çıksın" anahtarı (kıta filtresi sonraya bırakıldı).
+- [x] Gizlilik ayrıntıları: geri sayımda ve uygulama arka plana alındığında rol gizlenir. Rol ekranında yanlışlıkla iki kez basılmasın diye kısa bir kilit konur. Geri tuşu onay ister.
+- [x] Eleme ekranı: oyuncular numarayla listelenir (isimler sonraya bırakıldı). Seçilen kişinin rolünü uygulama açıklar, böylece elenen kişi yalan söyleyemez.
+- [x] Ajan'ın tahmin ekranı: elenince ülke arama listesinden tek seçim, ardından sonuç.
+- [x] Oyun sonu ekranı: kazanan taraf, Ajan'ın kim olduğu ve ülke. "Tekrar oyna" seçeneği aynı oyuncu sayısıyla başlar.
+- [x] Ana menüye üçüncü bölüm: **Arkadaşlarla** (Ekip Modu)
 
 **Kararlar (2026-12-06):**
 - Oylama uygulama dışında sözlü yapılır. Uygulamaya yalnızca elenen kişi girilir, rolünü uygulama açıklar.
 - Ajan elendiğinde ülkeyi tahmin etme hakkı vardır. Ülkeyi Aşama 8'deki ülke arama listesinden seçer (şıklı değil, böylece şans payı olmaz). Doğru bilirse Ajan kazanır, bilemezse Subaylar kazanır.
 - Eleme turunda "pas" hakkı vardır: grup kimseyi elemeden sonraki soruya geçebilir. Oylarda eşitlik çıkarsa da pas sayılır. Eleme ekranında oyuncu listesinin yanında "Pas / eşitlik" seçeneği bulunur.
+
+> Durum (2026-12-06): Tamam. Uygulama: `features/party/` (motor `engine/party_game.dart`, sorular `assets/data/party_questions.json`, 50 soru). Oyuncu isimleri ve kıta filtresi ileride eklenebilir. Gerçek grupla elle denenmeli.
 
 **Kabul:** 3, 4 ve 12 oyunculu oyunlar baştan sona sorunsuz oynanıyor. Rol hiçbir geçiş anında başka oyuncuya görünmüyor. Kazanma koşulları (Ajan'ın tahmini dahil) testlerle doğrulanmış.
 

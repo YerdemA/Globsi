@@ -449,4 +449,152 @@ class AppLocalizationsTr extends AppLocalizations {
   String summaryNeighborDetail(int found, int total, int wrong) {
     return '$found / $total bulundu, $wrong yanlış';
   }
+
+  @override
+  String get menuSectionFriends => 'Arkadaşlarla';
+
+  @override
+  String get menuParty => 'Ekip Modu';
+
+  @override
+  String get menuPartySubtitle => 'Aranızdaki Ajanı bulun';
+
+  @override
+  String get partyPlayersQuestion => 'Kaç kişi oynayacaksınız?';
+
+  @override
+  String partyPlayersRange(int min, int max) {
+    return '$min–$max oyuncu';
+  }
+
+  @override
+  String get partyDecrease => 'Azalt';
+
+  @override
+  String get partyIncrease => 'Artır';
+
+  @override
+  String get partyIncludeHard => 'Zor ülkeler de çıksın';
+
+  @override
+  String get partyHowTo => 'Nasıl oynanır?';
+
+  @override
+  String get partyRules =>
+      'Bir kişi gizlice Ajan olur, diğerleri Subay. Subaylar aynı ülkeyi görür, Ajan görmez.\nEkrana gelen soruları herkes sırayla, ülkenin adını söylemeden cevaplar.\n3. sorudan sonra her sorunun ardından oylama yapılır ve Ajan olduğu düşünülen kişi elenir. Oylar eşitse ya da emin değilseniz pas geçebilirsiniz.\nAjan elenirse ülkeyi tahmin eder: bilirse Ajan, bilemezse Subaylar kazanır. Tek Subay kalırsa Ajan kazanır.';
+
+  @override
+  String get partyThreePlayersNote =>
+      '3 kişide ilk yanlış elemede Ajan kazanır.';
+
+  @override
+  String get partyIntro =>
+      'Telefonu kimse görmeyecek şekilde tutun. Sırayla her birinize bir rol verilecek.';
+
+  @override
+  String partyPlayer(int number) {
+    return '$number. oyuncu';
+  }
+
+  @override
+  String get partyRoleOfficer => 'Subaysın';
+
+  @override
+  String get partyRoleOfficerHint =>
+      'Ajan hariç herkesin ülkesi bu. Soruları ülkeyi ele vermeden cevapla ve Ajanı bul.';
+
+  @override
+  String get partyRoleAgent => 'Ajansın';
+
+  @override
+  String get partyRoleAgentHint =>
+      'Ülkeyi bilmiyorsun. Diğerlerinin cevaplarından tahmin et ve belli etme. Elenirsen ülkeyi doğru tahmin ederek yine kazanabilirsin.';
+
+  @override
+  String get partyStartGame => 'Oyuna Başla';
+
+  @override
+  String get partyPassPhone => 'Telefonu sıradaki oyuncuya ver';
+
+  @override
+  String partyQuestionTitle(int number) {
+    return 'Soru $number';
+  }
+
+  @override
+  String get partyAnswerHint => 'Herkes sırayla cevaplasın.';
+
+  @override
+  String partyRemaining(String players) {
+    return 'Oyunda kalanlar: $players';
+  }
+
+  @override
+  String get partyVoteTitle => 'Oylama zamanı';
+
+  @override
+  String get partyVoteHint =>
+      'Ajan olduğunu düşündüğünüz kişiyi seçin. Oylar eşitse pas geçin.';
+
+  @override
+  String get partyPass => 'Pas / eşitlik';
+
+  @override
+  String partyEliminateConfirm(String player) {
+    return '$player elensin mi?';
+  }
+
+  @override
+  String get partyEliminate => 'Ele';
+
+  @override
+  String partyWasOfficer(String player) {
+    return '$player bir Subaydı.';
+  }
+
+  @override
+  String partyWasAgent(String player) {
+    return '$player Ajandı!';
+  }
+
+  @override
+  String get partyAgentGuessHint =>
+      'Son şans: ülkeyi doğru tahmin edersen kazanırsın.';
+
+  @override
+  String get partyGuessButton => 'Ülkeyi seç';
+
+  @override
+  String get partyOfficersWin => 'Subaylar kazandı!';
+
+  @override
+  String get partyAgentWins => 'Ajan kazandı!';
+
+  @override
+  String get partyOneOfficerLeft => 'Tek Subay kaldı.';
+
+  @override
+  String partyAgentWas(String player) {
+    return 'Ajan: $player';
+  }
+
+  @override
+  String get partyCountryWas => 'Ülke';
+
+  @override
+  String partyAgentGuessed(String name) {
+    return 'Ajanın tahmini: $name';
+  }
+
+  @override
+  String get partyQuitTitle => 'Oyundan çıkılsın mı?';
+
+  @override
+  String get partyQuitBody => 'Oyun sona erecek.';
+
+  @override
+  String get partyRoleHidden => 'Rol gizlendi.';
+
+  @override
+  String get partyShowRole => 'Rolü göster';
 }

@@ -169,6 +169,15 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 
 ---
 
+## 6.1 Ekip Modu (Ajan / Subay)
+
+- Tek telefonla elden ele oynanan çevrimdışı grup oyunu: `features/party/`. Motor saf Dart: `engine/party_game.dart` (`PartyGame`, değişmez durum, `Random` enjekte).
+- 3–12 oyuncu. Bir kişi Ajan, kalanlar Subay; Subaylar aynı ülkeyi (ad + bayrak) görür, Ajan görmez. Roller sırayla gösterilir, arada 5 saniyelik boş geri sayım olur; uygulama arka plana giderse rol gizlenir.
+- Sorular `assets/data/party_questions.json` (TR/EN, ülkeden bağımsız). Havuz bitince sıra baştan döner.
+- 3. sorudan sonra her sorunun ardından eleme. Oylama sözlü yapılır, uygulamaya yalnızca elenen girilir ve rolü uygulama açıklar. **Pas** hakkı vardır; oy eşitliği de pas sayılır.
+- Ajan elenirse ülkeyi arama listesinden tahmin eder: bilirse Ajan, bilemezse Subaylar kazanır. Tek Subay kalırsa Ajan kazanır.
+- Ülke havuzu varsayılan zorluk 1–2, isteğe bağlı zorlar da. İstatistik tutulmaz, reklam gösterilmez.
+
 ## 7. İstatistik (yalnızca cihazda)
 
 - Ülke ve mod bazında doğru/yanlış sayıları
@@ -201,7 +210,7 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 - Tema: Ayarlar'dan sistem/açık/koyu (`features/settings/theme_mode_provider.dart`).
 - Açılış: Android splash'ten devam eden kısa animasyon, dokununca geçilir, uygulama her başladığında oynar (`features/intro/intro_overlay.dart`). Sistem animasyonları kapalıysa atlanır.
 - Ad yazısı: `core/ui/globsi_wordmark.dart` (o harfi gezegen gibi yuvarlak, üstünde yıldız; ek yazı tipi yok).
-- Ana menü: iki bölüm, Öğren (Keşfet, Bayrakları Öğren) ve Pratik Yap (Harita Pratiği, Bayrak Pratiği) + ayarlar ikonu.
+- Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Harita Pratiği, Bayrak Pratiği, Sınır Komşuları) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
 - Tüm metinler ARB dosyalarından gelir. Koda sabit Türkçe/İngilizce metin yazılmaz.
 - Ülke adı sıralaması dile göre yapılır (Türkçe sıralamada Ç, Ğ, İ, Ö, Ş, Ü doğru konumda olmalı). Dart'ta yerel collation olmadığı için `core/data/name_collation.dart` kullanılır.
 - Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir.
