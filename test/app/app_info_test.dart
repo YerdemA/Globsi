@@ -30,7 +30,7 @@ void main() {
       final text = File(PrivacyPolicyScreen.assetFor(lang)).readAsStringSync();
       expect(text, contains('AdMob'));
       expect(text, contains('https://policies.google.com/'));
-      expect(text.split('\n').where((l) => l.startsWith('## ')).length, 5);
+      expect(text.split('\n').where((l) => l.startsWith('## ')).length, 6);
     }
   });
 

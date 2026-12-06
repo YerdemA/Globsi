@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-Son güncelleme: 6 Aralık 2026
+Son güncelleme: 7 Aralık 2026
 
 Globsi, Yusuf Erdem Aykaç tarafından geliştirilen ve çevrimdışı çalışan bir coğrafya öğrenme uygulamasıdır. Bu politika, uygulamayı kullanırken hangi verilerin işlendiğini açıklar.
 
@@ -13,7 +13,11 @@ Globsi hesap oluşturmanızı istemez ve sizden ad, e-posta gibi kişisel bilgil
 - Harita, bayrak, ülke bilgisi ve futbolcu verileri uygulamanın içindedir; bunlar için internet bağlantısı kullanılmaz.
 - Ekip Modu'nda oyuncu adı istenmez ve oyun sonuçları saklanmaz.
 
-## Reklamlar
+## Web sürümü
+
+Globsi'nin tarayıcıda çalışan sürümü (yerdema.github.io/Globsi/app/) reklam göstermez ve reklam kimliği kullanmaz. İstatistikleriniz ve tercihleriniz yalnızca tarayıcınızın yerel depolama alanında tutulur, hiçbir sunucuya gönderilmez. Tarayıcınızda bu sitenin verilerini sildiğinizde hepsi silinir. Uygulama dosyaları, çevrimdışı çalışabilmesi için tarayıcınızın önbelleğine kaydedilir. Sayfa GitHub Pages üzerinden sunulur; GitHub, sunucu güvenliği için IP adresi gibi erişim kayıtlarını tutabilir: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+
+## Reklamlar (Android uygulaması)
 
 Globsi, Google LLC'nin hizmeti olan Google AdMob aracılığıyla reklam gösterir. Reklam göstermek için internet bağlantısı kullanılır.
 

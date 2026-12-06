@@ -292,19 +292,21 @@ Aşama 6 ve 7'den taşınan maddeler buradadır.
 ## Aşama 16 — Web yayınına hazırlık (bilgisayar ve iOS için)
 Hedef: GitHub Pages üzerinden ücretsiz, iOS Safari'de ana ekrana eklenebilen (PWA) bir sürüm. Repo herkese açık olduğu için Pages ücretsizdir.
 
-- [ ] `flutter create --platforms web .` ile web hedefinin eklenmesi
-- [ ] Platform engelleri:
+- [x] `flutter create --platforms web .` ile web hedefinin eklenmesi
+- [x] Platform engelleri:
   - `google_mobile_ads` yalnızca Android/iOS'u destekler. Web'de reklam servisi koşullu import ile boş bir uygulamaya bağlanır; web sürümü reklamsızdır.
   - `Isolate.run` web'de çalışmaz (`globe_providers.dart`). Web'de `compute` veya doğrudan çağrı kullanılır.
   - UMP onay akışı web'de devre dışı bırakılır.
-- [ ] Masaüstü kontrolleri: fare tekerleğiyle yakınlaştırma, sürükleme, klavyeyle şık seçme (1–4 tuşları)
+- [x] Masaüstü kontrolleri: fare tekerleğiyle yakınlaştırma, sürükleme, klavyeyle şık seçme (1–4 tuşları)
 - [ ] Performans: CanvasKit/skwasm ile `CustomPainter` ölçümü (masaüstü Chrome ve iPhone Safari)
-- [ ] Gizlilik politikasına web bölümü (reklam yok, veri yalnızca tarayıcıda)
-- [ ] Dağıtım: GitHub Actions ile `flutter build web --release --base-href /Globsi/app/`.
+- [x] Gizlilik politikasına web bölümü (reklam yok, veri yalnızca tarayıcıda)
+- [x] Dağıtım: GitHub Actions ile `flutter build web --release --base-href /Globsi/app/`.
   - Pages şu an `main` / `/docs` klasöründen yayın yapıyor ve gizlilik politikası adresi (`/Globsi/privacy-policy/`) uygulamada sabit. Bu adres bozulmamalı.
   - Öneri: Pages kaynağı "GitHub Actions" yapılır; iş akışı `docs/` içeriğini ve web derlemesini (`/app/` altına) birlikte yayınlar.
-- [ ] PWA manifesti, ikonlar (logo geometrisinden), çevrimdışı önbellek
-- [ ] README'ye web bağlantısı
+- [x] PWA manifesti, ikonlar (logo geometrisinden), çevrimdışı önbellek
+- [x] README'ye web bağlantısı
+
+> Durum (2026-12-07): Kod tarafı tamam. Web derlemesi çalışıyor, dosyalar yerel bir Pages kopyasında doğru adreslerden sunuluyor, gizlilik politikası adresi korunuyor. Tarayıcı eklentisi bağlı olmadığı için uygulama Chrome'da açılıp oynanamadı. Performans ölçümü (masaüstü Chrome, iPhone Safari) ile Pages kaynağının "GitHub Actions" yapılması kullanıcıya bırakıldı. İş akışı yalnızca `main`'e gönderimde çalışır (dalı birleştirmek izin ister).
 
 **Kabul:** `https://yerdema.github.io/Globsi/app/` adresinde uygulama masaüstü Chrome'da ve iPhone Safari'de açılıyor. Küre akıcı, tüm modlar oynanabiliyor ve gizlilik politikası adresi hâlâ çalışıyor.
 

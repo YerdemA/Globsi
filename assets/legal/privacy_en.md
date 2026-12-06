@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 6 December 2026
+Last updated: 7 December 2026
 
 Globsi is an offline geography learning app developed by Yusuf Erdem Aykaç. This policy explains what data is processed when you use the app.
 
@@ -13,7 +13,11 @@ Globsi does not ask you to create an account and does not collect personal infor
 - Map, flag, country and footballer data are bundled with the app; no internet connection is used for them.
 - Team Mode asks for no player names and keeps no game results.
 
-## Advertising
+## Web version
+
+The browser version of Globsi (yerdema.github.io/Globsi/app/) shows no ads and uses no advertising ID. Your statistics and preferences are kept only in your browser's local storage and are never sent to a server. Clearing this site's data in your browser deletes them. The app's files are saved in your browser's cache so it can work offline. The page is served by GitHub Pages; GitHub may keep access logs such as IP addresses for security: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+
+## Advertising (Android app)
 
 Globsi shows ads through Google AdMob, a service of Google LLC. An internet connection is used to show ads.
 

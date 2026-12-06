@@ -4,7 +4,7 @@ Globsi, Android için çevrimdışı çalışan bir coğrafya öğrenme uygulama
 
 - **Geliştirici:** Yusuf Erdem Aykaç (GitHub: `YerdemA`)
 - **Paket adı:** `com.yerdema.globsi`
-- **Platform:** Yalnızca Android (ilk sürüm), minSdk 26 (Android 8.0; yalnızca vektör adaptif ikon)
+- **Platform:** Android (minSdk 26, Android 8.0; yalnızca vektör adaptif ikon) ve web (GitHub Pages, PWA, reklamsız; `/Globsi/app/`)
 - **Diller:** Türkçe (varsayılan) + İngilizce
 - **Hedef:** Küçük APK boyutu, akıcı performans, sade ve anlaşılır arayüz, kullanıcıyı rahatsız etmeyen reklam
 
@@ -211,6 +211,14 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 8. Manuel test listesi: `docs/ADS_TEST_CHECKLIST.md`.
 
 ---
+
+## 8.1 Web sürümü
+
+- Reklam servisi koşullu import ile seçilir: `core/ads/ad_platform.dart` (AdMob) / `ad_platform_web.dart` (`NoAdService`). Web'de `google_mobile_ads` derlenmez, onay formu yoktur.
+- Isolate yok: geometri hazırlığı `compute` ile (web'de aynı iş parçacığında).
+- Masaüstü: fare tekerleği küreyi yakınlaştırır; soru ekranlarında 1–4 şık seçer, Enter onaylar/devam eder (`features/practice/question_keys.dart`).
+- PWA: `web/manifest.json`, simgeler logo geometrisinden (`tool/store/render_store_assets_test.dart`), çevrimdışı önbellek `web/offline_sw.js`; Flutter'ın kendi service worker'ı `web/flutter_bootstrap.js` ile kapalı.
+- Dağıtım: `.github/workflows/pages.yml` (`docs/` kökte, uygulama `/app/` altında; gizlilik politikası adresi değişmez).
 
 ## 9. Arayüz ve tasarım
 

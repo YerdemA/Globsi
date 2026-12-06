@@ -88,6 +88,28 @@ void main() {
     );
   });
 
+  // Web app (PWA) icons and favicon. Maskable icons keep the adaptive-icon
+  // padding, since browsers crop them to a circle or rounded square.
+  for (final (name, size, zoom) in [
+    ('web/icons/Icon-192.png', 192.0, 1.45),
+    ('web/icons/Icon-512.png', 512.0, 1.45),
+    ('web/icons/Icon-maskable-192.png', 192.0, 1.0),
+    ('web/icons/Icon-maskable-512.png', 512.0, 1.0),
+    ('web/favicon.png', 32.0, 1.45),
+  ]) {
+    testWidgets('web icon $name', (tester) async {
+      await _render(
+        tester,
+        CustomPaint(
+          size: Size.square(size),
+          painter: AppLogoPainter(zoom: zoom),
+        ),
+        Size.square(size),
+        name,
+      );
+    });
+  }
+
   testWidgets('feature graphic 1024×500', (tester) async {
     await _render(
       tester,

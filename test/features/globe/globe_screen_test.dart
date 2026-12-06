@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -9,6 +10,7 @@ import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/globe/globe_screen.dart';
+import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -89,6 +91,23 @@ void main() {
     await tester.tapAt(center + const Offset(0, 28));
     await tester.pumpAndSettle();
     expect(find.text('Türkiye'), findsNothing);
+  });
+
+  testWidgets('the mouse wheel zooms the globe', (tester) async {
+    await pumpScreen(tester);
+    final controller = tester
+        .widget<GlobeView>(find.byType(GlobeView))
+        .controller;
+    final before = controller.camera.zoom;
+    final pointer = TestPointer(1, PointerDeviceKind.mouse);
+    final center = tester.getCenter(find.byType(GlobeView));
+    await tester.sendEventToBinding(pointer.hover(center));
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, -300)));
+    await tester.pump();
+    expect(controller.camera.zoom, closeTo(before * 2, 1e-9));
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, 300)));
+    await tester.pump();
+    expect(controller.camera.zoom, closeTo(before, 1e-9));
   });
 
   testWidgets('searching a country selects it on the globe', (tester) async {

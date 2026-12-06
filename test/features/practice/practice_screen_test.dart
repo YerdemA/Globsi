@@ -283,6 +283,28 @@ void main() {
     expect(find.text('Question 2 of 10'), findsOneWidget);
   });
 
+  testWidgets('keys 1-4 answer and Enter moves on (web, desktop)', (
+    tester,
+  ) async {
+    await pumpPractice(tester, PracticeMode.flag);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 10'), findsOneWidget);
+    // Enter does nothing before an answer.
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Continue'), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+    await tester.pumpAndSettle();
+    final buttons = tester
+        .widgetList<OptionButton>(find.byType(OptionButton))
+        .toList();
+    expect(buttons[1].feedback, isNot(OptionFeedback.none));
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Question 2 of 10'), findsOneWidget);
+  });
+
   testWidgets('football: players as options, their country once answered', (
     tester,
   ) async {

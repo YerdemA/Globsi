@@ -1,3 +1,7 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
+
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/geo/globe_hit_test.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
@@ -80,6 +84,17 @@ class _GlobeViewState extends State<GlobeView> {
     }
   }
 
+  /// Mouse wheel (web and desktop): zoom about the pointer.
+  void _onPointerSignal(PointerSignalEvent event) {
+    if (event is! PointerScrollEvent || event.scrollDelta.dy == 0) return;
+    final (x, y) = _layout.toDisk(event.localPosition);
+    widget.controller.zoomAbout(
+      math.pow(2, -event.scrollDelta.dy / 300).toDouble(),
+      x,
+      y,
+    );
+  }
+
   void _onScaleEnd(ScaleEndDetails details) {
     if (_pointers > 1) return;
     final v = details.velocity.pixelsPerSecond;
@@ -129,13 +144,16 @@ class _GlobeViewState extends State<GlobeView> {
           _size = constraints.biggest;
           return RepaintBoundary(
             child: widget.interactive
-                ? GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onScaleStart: _onScaleStart,
-                    onScaleUpdate: _onScaleUpdate,
-                    onScaleEnd: _onScaleEnd,
-                    onTapUp: widget.onCountryTap == null ? null : _onTapUp,
-                    child: painter,
+                ? Listener(
+                    onPointerSignal: _onPointerSignal,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onScaleStart: _onScaleStart,
+                      onScaleUpdate: _onScaleUpdate,
+                      onScaleEnd: _onScaleEnd,
+                      onTapUp: widget.onCountryTap == null ? null : _onTapUp,
+                      child: painter,
+                    ),
                   )
                 : painter,
           );

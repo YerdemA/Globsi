@@ -8,6 +8,7 @@ import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
+import 'package:globsi/features/practice/question_keys.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -241,37 +242,44 @@ class QuestionView extends StatelessWidget {
       ),
     );
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // Landscape phones, tablets and desktop: picture on the left,
-        // question and options on the right.
-        if (SplitLayout.isWide(constraints)) {
-          return SplitLayout.row(
-            constraints,
-            picture: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  picture((child, {factor = 1}) => Expanded(child: child)),
-                ],
+    return QuestionKeys(
+      options: [
+        if (choice == null)
+          for (final option in question.options) () => onAnswer(option.id),
+      ],
+      onEnter: choice == null ? null : onContinue,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Landscape phones, tablets and desktop: picture on the left,
+          // question and options on the right.
+          if (SplitLayout.isWide(constraints)) {
+            return SplitLayout.row(
+              constraints,
+              picture: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    picture((child, {factor = 1}) => Expanded(child: child)),
+                  ],
+                ),
               ),
-            ),
-            side: [...headerParts, answers],
-          );
-        }
-        return FillOrScroll(
-          builder: (context, scrolls, pictureHeight) {
-            Widget fill(Widget child, {double factor = 1}) => scrolls
-                ? SizedBox(height: pictureHeight * factor, child: child)
-                : Expanded(child: child);
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [...headerParts, picture(fill), answers],
+              side: [...headerParts, answers],
             );
-          },
-        );
-      },
+          }
+          return FillOrScroll(
+            builder: (context, scrolls, pictureHeight) {
+              Widget fill(Widget child, {double factor = 1}) => scrolls
+                  ? SizedBox(height: pictureHeight * factor, child: child)
+                  : Expanded(child: child);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [...headerParts, picture(fill), answers],
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

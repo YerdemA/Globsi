@@ -9,6 +9,7 @@ import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/option_button.dart';
+import 'package:globsi/features/practice/question_keys.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -256,21 +257,28 @@ class _FindQuestionViewState extends State<FindQuestionView>
       ),
     );
 
-    return LayoutBuilder(
-      builder: (context, constraints) => SplitLayout.isWide(constraints)
-          ? SplitLayout.row(
-              constraints,
-              picture: globe,
-              side: [...header, footer],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ...header,
-                Expanded(child: globe),
-                footer,
-              ],
-            ),
+    return QuestionKeys(
+      onEnter: choice != null
+          ? widget.onContinue
+          : _picked == null
+          ? null
+          : () => widget.onAnswer(_picked!),
+      child: LayoutBuilder(
+        builder: (context, constraints) => SplitLayout.isWide(constraints)
+            ? SplitLayout.row(
+                constraints,
+                picture: globe,
+                side: [...header, footer],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ...header,
+                  Expanded(child: globe),
+                  footer,
+                ],
+              ),
+      ),
     );
   }
 }

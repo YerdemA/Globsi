@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Replaced by `flutter build web --base-href`; the app is served from
+       /Globsi/app/ on GitHub Pages. -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Döndürülebilir kürede ülkeleri ve bayrakları öğren. Learn countries and flags on a spinning globe.">
+  <meta name="theme-color" content="#14194A">
+
+  <!-- Add to Home Screen on iPhone (Safari) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Globsi">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Globsi</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    /* Shown until Flutter draws its first frame (same color as the app's
+       splash). */
+    html, body { margin: 0; height: 100%; background: #14194A; }
+  </style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Works offline after the first visit (see offline_sw.js).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('offline_sw.js');
+      });
+    }
+  </script>
+</body>
+</html>

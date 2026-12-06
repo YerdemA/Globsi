@@ -1,0 +1,65 @@
+# Publishes GitHub Pages: docs/ at the site root (privacy policy keeps its
+# address, /Globsi/privacy-policy/) and the web app at /Globsi/app/.
+#
+# Needs Settings > Pages > Source: "GitHub Actions" (instead of the main
+# branch's /docs folder).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter test
+
+      - name: Build the web app
+        run: >
+          flutter build web --release
+          --web-content-hash
+          --no-web-resources-cdn
+          --base-href /Globsi/app/
+
+      - name: Put the site together
+        run: |
+          mkdir -p _site
+          cp -r docs/. _site/
+          cp -r build/web _site/app
+          # Serve files as they are (no Jekyll processing).
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

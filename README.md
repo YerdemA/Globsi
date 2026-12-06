@@ -1,6 +1,6 @@
 # Globsi
 
-Android için çevrimdışı çalışan coğrafya öğrenme uygulaması: döndürülebilir
+Android ve web için çevrimdışı çalışan coğrafya öğrenme uygulaması: döndürülebilir
 küre, bayrak öğrenme, harita ve bayrak pratiği. Proje kararları
 [`CLAUDE.md`](CLAUDE.md), aşamalı plan [`docs/ROADMAP.md`](docs/ROADMAP.md)
 içindedir.
@@ -13,6 +13,24 @@ flutter analyze
 flutter test
 flutter run
 ```
+
+## Web sürümü
+
+Tarayıcıda (bilgisayar ve iPhone Safari, ana ekrana eklenebilir):
+**https://yerdema.github.io/Globsi/app/** — reklamsız, ilk açılıştan sonra
+çevrimdışı çalışır.
+
+`main` dalına her gönderimde `.github/workflows/pages.yml` testleri çalıştırır,
+web sürümünü derler ve `docs/` ile birlikte GitHub Pages'e yayınlar (Settings >
+Pages > Source: GitHub Actions olmalı). Yerelde:
+
+```bash
+flutter build web --release --web-content-hash --no-web-resources-cdn --base-href /Globsi/app/
+```
+
+Git Bash'te yolun bozulmaması için komutun başına `MSYS_NO_PATHCONV=1` ekle.
+Web'de reklam servisi `lib/core/ads/ad_platform_web.dart` (reklamsız), çevrimdışı
+önbellek `web/offline_sw.js`.
 
 ## Yayın
 
