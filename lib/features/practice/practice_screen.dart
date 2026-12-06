@@ -18,6 +18,7 @@ import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/find_question_view.dart';
+import 'package:globsi/features/practice/football_data.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/features/practice/practice_setup_view.dart';
 import 'package:globsi/features/practice/question_view.dart';
@@ -78,6 +79,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     mode: widget.mode,
     random: _random,
     weight: (c) => ref.read(reviewProvider).weight(widget.mode.name, c.id),
+    players: widget.mode == PracticeMode.football
+        ? ref.read(footballersProvider).value ?? const {}
+        : const {},
   );
 
   void _start(CountryCatalog catalog) {
@@ -182,21 +186,28 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     final geometry = widget.mode.usesGlobe
         ? ref.watch(globeGeometryProvider)
         : null;
+    final players = widget.mode == PracticeMode.football
+        ? ref.watch(footballersProvider)
+        : null;
     // Question types of one menu entry share its title.
     final title = (widget.mode.variants.firstOrNull ?? widget.mode).label(l10n);
 
     final Widget body;
-    if (catalog.hasError || (geometry?.hasError ?? false)) {
+    if (catalog.hasError ||
+        (geometry?.hasError ?? false) ||
+        (players?.hasError ?? false)) {
       body = Center(
         child: FilledButton(
           onPressed: () => ref
             ..invalidate(countryCatalogProvider)
-            ..invalidate(geoDatasetProvider),
+            ..invalidate(geoDatasetProvider)
+            ..invalidate(footballersProvider),
           child: Text(l10n.retry),
         ),
       );
     } else if (catalog.value case final catalog?
-        when geometry == null || geometry.hasValue) {
+        when (geometry == null || geometry.hasValue) &&
+            (players == null || players.hasValue)) {
       body = _buildPhase(catalog, geometry?.value);
     } else {
       body = const Center(child: CircularProgressIndicator());
@@ -229,9 +240,13 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
         filter: _filter,
         poolSize: _generator(catalog).pool.length,
         showSimilarChoices: widget.mode.hasSimilarChoices,
-        note: widget.mode == PracticeMode.oddNeighbor
-            ? AppLocalizations.of(context).oddNeighborNote
-            : null,
+        note: switch (widget.mode) {
+          PracticeMode.oddNeighbor => AppLocalizations.of(
+            context,
+          ).oddNeighborNote,
+          PracticeMode.football => AppLocalizations.of(context).footballNote,
+          _ => null,
+        },
         mode: widget.mode,
         onTypeChanged: widget.onTypeChanged,
         onChanged: _setFilter,
@@ -250,7 +265,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
               (
                 country: q.asked,
                 detail: l10n.summaryYourAnswer(
-                  optionLabel(widget.mode, round.choices[i], language),
+                  optionLabel(widget.mode, q, round.choices[i], language),
                 ),
               ),
         ],

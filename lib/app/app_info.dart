@@ -55,8 +55,8 @@ Wikimedia Commons and are in the public domain.''',
   yield const LicenseEntryWithLineBreaks(
     ['Wikidata'],
     '''
-Population, area, currency and official language data are from Wikidata
-(wikidata.org), available under CC0 1.0 (public domain dedication), with
-hand corrections.''',
+Population, area, currency and official language data, and the
+footballer names of Football mode, are from Wikidata (wikidata.org),
+available under CC0 1.0 (public domain dedication), with hand corrections.''',
   );
 }

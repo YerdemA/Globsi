@@ -22,6 +22,7 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.neighbors => l10n.menuNeighborPractice,
     PracticeMode.flagPick => l10n.modeFlagPick,
     PracticeMode.oddNeighbor => l10n.modeOddNeighbor,
+    PracticeMode.football => l10n.menuFootball,
   };
 
   /// Short name among the question types of one screen ([variants]).
@@ -53,6 +54,7 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.neighbors => Icons.hub_outlined,
     PracticeMode.flagPick => Icons.grid_view,
     PracticeMode.oddNeighbor => Icons.block,
+    PracticeMode.football => Icons.sports_soccer,
   };
 
   /// Whether the "similar options" switch applies.

@@ -19,6 +19,9 @@ enum PracticeMode {
 
   /// Which of four countries is not a neighbour of the shown one?
   oddNeighbor,
+
+  /// Which of four footballers played for the shown country?
+  football,
 }
 
 enum DifficultyFilter {

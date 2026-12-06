@@ -24,6 +24,18 @@ Bu liste uygulamadaki Ayarlar > Hakkında bölümünde de gösterilir.
   içindedir (ana dillerin öne alınması, eski para birimlerinin çıkarılması,
   Türkçe adlar, birkaç hatalı değer).
 
+
+## Futbolcular — Wikidata
+
+- Kaynak: [Wikidata](https://www.wikidata.org/): mesleği futbolcu olan
+  kişilerin "spor için ülke" (P1532) değeri ve İngilizce adı.
+  `tool/fetch_footballers.dart` ile çekilir; ülke başına en çok Wikipedia
+  dilinde maddesi olan 8 oyuncu seçilir.
+- Lisans: CC0 1.0 (kamu malı adaması).
+- Yalnızca isimler kullanılır; fotoğraf, kulüp veya federasyon logosu yoktur.
+- Değişiklikler: `tool/footballers_overrides.json` (çıkarılan ülkeler ve
+  oyuncular, elle eklenenler). Birleşik Krallık'ın tek bir milli takımı
+  olmadığı için dışarıda bırakıldı.
 ## Bayraklar — flag-icons
 
 - Kaynak: [lipis/flag-icons](https://github.com/lipis/flag-icons) v7.6.0,

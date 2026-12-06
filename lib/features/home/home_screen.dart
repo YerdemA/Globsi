@@ -65,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
   }
 
   static const _sectionCount = 3;
-  static const _cardCount = 9;
+  static const _cardCount = 10;
 
   /// "Today's 10 questions", or today's score once played.
   static String _dailySubtitle(WidgetRef ref, AppLocalizations l10n) {
@@ -145,6 +145,13 @@ class HomeScreen extends ConsumerWidget {
           title: l10n.menuNeighborPractice,
           subtitle: l10n.menuNeighborPracticeSubtitle,
           route: Routes.neighborPractice,
+        ),
+        _MenuCard(
+          icon: Icons.sports_soccer,
+          iconColor: colors.tertiary,
+          title: l10n.menuFootball,
+          subtitle: l10n.menuFootballSubtitle,
+          route: Routes.footballPractice,
         ),
       ],
     ),

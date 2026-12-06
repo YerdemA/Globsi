@@ -208,7 +208,7 @@
   "settingsAbout": "Hakkında",
   "privacyPolicy": "Gizlilik politikası",
   "aboutDescription": "Küreyi keşfet, bayrakları öğren ve kendini harita ve bayrak pratiğiyle sına. Globsi internet olmadan çalışır; reklamlar için bağlantı kullanılır.",
-  "aboutDataSources": "Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.",
+  "aboutDataSources": "Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi, dil ve futbolcular: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.",
   "menuNeighborPractice": "Sınır Komşuları",
   "menuNeighborPracticeSubtitle": "Bu ülkenin komşuları hangileri?",
   "neighborQuestion": "Kara sınırı komşularını seç",
@@ -355,5 +355,9 @@
   "@flagOption": {"placeholders": {"number": {"type": "int"}}},
   "flagPickWrong": "Yanlış. Seçtiğin bayrak: {name}",
   "@flagPickWrong": {"placeholders": {"name": {"type": "String"}}},
-  "oddNeighborNote": "En az üç kara komşusu olan ülkeler sorulur."
+  "oddNeighborNote": "En az üç kara komşusu olan ülkeler sorulur.",
+  "menuFootball": "Futbol",
+  "menuFootballSubtitle": "Hangi futbolcu bu ülkenin?",
+  "footballQuestion": "Hangisi bu ülkenin milli takımında oynadı?",
+  "footballNote": "Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata'dan."
 }

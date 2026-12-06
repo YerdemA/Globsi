@@ -1,0 +1,5327 @@
+[
+  {
+    "id": "Q350483",
+    "name": "Ildefons Lima",
+    "country": "AD"
+  },
+  {
+    "id": "Q374197",
+    "name": "Koldo Álvarez",
+    "country": "AD"
+  },
+  {
+    "id": "Q359613",
+    "name": "Óscar Sonejee",
+    "country": "AD"
+  },
+  {
+    "id": "Q597670",
+    "name": "Antoni Lima Solá",
+    "country": "AD"
+  },
+  {
+    "id": "Q952221",
+    "name": "Marc Vales",
+    "country": "AD"
+  },
+  {
+    "id": "Q983691",
+    "name": "Josep Gómes",
+    "country": "AD"
+  },
+  {
+    "id": "Q1364412",
+    "name": "Josep Ayala",
+    "country": "AD"
+  },
+  {
+    "id": "Q976321",
+    "name": "Márcio Vieira",
+    "country": "AD"
+  },
+  {
+    "id": "Q1089907",
+    "name": "Ali Mabkhout",
+    "country": "AE"
+  },
+  {
+    "id": "Q359830",
+    "name": "Adnan Al Talyani",
+    "country": "AE"
+  },
+  {
+    "id": "Q3814925",
+    "name": "Khalid Eisa",
+    "country": "AE"
+  },
+  {
+    "id": "Q2160925",
+    "name": "Ahmed Khalil",
+    "country": "AE"
+  },
+  {
+    "id": "Q18637649",
+    "name": "Fábio Lima",
+    "country": "AE"
+  },
+  {
+    "id": "Q403437",
+    "name": "Ismail Matar",
+    "country": "AE"
+  },
+  {
+    "id": "Q386555",
+    "name": "Amer Abdulrahman",
+    "country": "AE"
+  },
+  {
+    "id": "Q1770561",
+    "name": "Caio Canedo",
+    "country": "AE"
+  },
+  {
+    "id": "Q16910049",
+    "name": "Amredin Sharifi",
+    "country": "AF"
+  },
+  {
+    "id": "Q27107129",
+    "name": "Maziar Kouhyar",
+    "country": "AF"
+  },
+  {
+    "id": "Q317121",
+    "name": "Abdul Ghani Assar",
+    "country": "AF"
+  },
+  {
+    "id": "Q476470",
+    "name": "Mikele Leigertwood",
+    "country": "AG"
+  },
+  {
+    "id": "Q3810348",
+    "name": "Josh Parker",
+    "country": "AG"
+  },
+  {
+    "id": "Q144402",
+    "name": "Zaine Francis-Angol",
+    "country": "AG"
+  },
+  {
+    "id": "Q733564",
+    "name": "Rudi Vata",
+    "country": "AL"
+  },
+  {
+    "id": "Q5367516",
+    "name": "Elseid Hysaj",
+    "country": "AL"
+  },
+  {
+    "id": "Q2015958",
+    "name": "Armando Sadiku",
+    "country": "AL"
+  },
+  {
+    "id": "Q87347516",
+    "name": "Armando Broja",
+    "country": "AL"
+  },
+  {
+    "id": "Q1523030",
+    "name": "Etrit Berisha",
+    "country": "AL"
+  },
+  {
+    "id": "Q17399584",
+    "name": "Thomas Strakosha",
+    "country": "AL"
+  },
+  {
+    "id": "Q666169",
+    "name": "Taulant Xhaka",
+    "country": "AL"
+  },
+  {
+    "id": "Q106313163",
+    "name": "Kristjan Asllani",
+    "country": "AL"
+  },
+  {
+    "id": "Q196219",
+    "name": "Henrikh Mkhitaryan",
+    "country": "AM"
+  },
+  {
+    "id": "Q718626",
+    "name": "Khoren Oganesian",
+    "country": "AM"
+  },
+  {
+    "id": "Q959978",
+    "name": "Gevorg Ghazaryan",
+    "country": "AM"
+  },
+  {
+    "id": "Q471357",
+    "name": "Edgar Manucharyan",
+    "country": "AM"
+  },
+  {
+    "id": "Q541542",
+    "name": "Aras Özbiliz",
+    "country": "AM"
+  },
+  {
+    "id": "Q352445",
+    "name": "Apoula Edel",
+    "country": "AM"
+  },
+  {
+    "id": "Q738610",
+    "name": "Sargis Hovsepyan",
+    "country": "AM"
+  },
+  {
+    "id": "Q5981956",
+    "name": "Lucas Zelarayán",
+    "country": "AM"
+  },
+  {
+    "id": "Q362312",
+    "name": "Flávio Amado",
+    "country": "AO"
+  },
+  {
+    "id": "Q424407",
+    "name": "Akwá",
+    "country": "AO"
+  },
+  {
+    "id": "Q4865527",
+    "name": "Bartolomeu Jacinto Quissanga",
+    "country": "AO"
+  },
+  {
+    "id": "Q533602",
+    "name": "João Ricardo",
+    "country": "AO"
+  },
+  {
+    "id": "Q5964146",
+    "name": "Hélder Costa",
+    "country": "AO"
+  },
+  {
+    "id": "Q247454",
+    "name": "Zé Kalanga",
+    "country": "AO"
+  },
+  {
+    "id": "Q521218",
+    "name": "André Macanga",
+    "country": "AO"
+  },
+  {
+    "id": "Q725439",
+    "name": "Mateus Galiano da Costa",
+    "country": "AO"
+  },
+  {
+    "id": "Q615",
+    "name": "Lionel Messi",
+    "country": "AR"
+  },
+  {
+    "id": "Q17515",
+    "name": "Diego Maradona",
+    "country": "AR"
+  },
+  {
+    "id": "Q119562",
+    "name": "Sergio Agüero",
+    "country": "AR"
+  },
+  {
+    "id": "Q251683",
+    "name": "Ángel Di María",
+    "country": "AR"
+  },
+  {
+    "id": "Q166317",
+    "name": "Paulo Dybala",
+    "country": "AR"
+  },
+  {
+    "id": "Q50600",
+    "name": "Carlos Tevez",
+    "country": "AR"
+  },
+  {
+    "id": "Q483846",
+    "name": "Gonzalo Higuaín",
+    "country": "AR"
+  },
+  {
+    "id": "Q161571",
+    "name": "Javier Mascherano",
+    "country": "AR"
+  },
+  {
+    "id": "Q31981",
+    "name": "David Alaba",
+    "country": "AT"
+  },
+  {
+    "id": "Q295065",
+    "name": "Ivica Vastić",
+    "country": "AT"
+  },
+  {
+    "id": "Q313575",
+    "name": "Marko Arnautović",
+    "country": "AT"
+  },
+  {
+    "id": "Q157126",
+    "name": "Ernst Happel",
+    "country": "AT"
+  },
+  {
+    "id": "Q472300",
+    "name": "Marcel Sabitzer",
+    "country": "AT"
+  },
+  {
+    "id": "Q131529",
+    "name": "Hans Krankl",
+    "country": "AT"
+  },
+  {
+    "id": "Q471837",
+    "name": "Mario Haas",
+    "country": "AT"
+  },
+  {
+    "id": "Q352017",
+    "name": "Josef Bican",
+    "country": "AT"
+  },
+  {
+    "id": "Q187238",
+    "name": "Tim Cahill",
+    "country": "AU"
+  },
+  {
+    "id": "Q247965",
+    "name": "Mark Milligan",
+    "country": "AU"
+  },
+  {
+    "id": "Q159057",
+    "name": "Mark Schwarzer",
+    "country": "AU"
+  },
+  {
+    "id": "Q215358",
+    "name": "Lucas Neill",
+    "country": "AU"
+  },
+  {
+    "id": "Q321330",
+    "name": "Mile Jedinak",
+    "country": "AU"
+  },
+  {
+    "id": "Q311559",
+    "name": "Joshua Kennedy",
+    "country": "AU"
+  },
+  {
+    "id": "Q1336203",
+    "name": "Graham Arnold",
+    "country": "AU"
+  },
+  {
+    "id": "Q5393901",
+    "name": "Mitchell Duke",
+    "country": "AU"
+  },
+  {
+    "id": "Q311856",
+    "name": "Gurban Gurbanov",
+    "country": "AZ"
+  },
+  {
+    "id": "Q729634",
+    "name": "Rashad Sadygov",
+    "country": "AZ"
+  },
+  {
+    "id": "Q24036675",
+    "name": "Mahir Emreli",
+    "country": "AZ"
+  },
+  {
+    "id": "Q5817591",
+    "name": "Eddy Silvestre Pascual Israfilov",
+    "country": "AZ"
+  },
+  {
+    "id": "Q2004349",
+    "name": "Maksim Medvedev",
+    "country": "AZ"
+  },
+  {
+    "id": "Q579037",
+    "name": "Ruslan Abishov",
+    "country": "AZ"
+  },
+  {
+    "id": "Q2020114",
+    "name": "Alakbar Mammadov",
+    "country": "AZ"
+  },
+  {
+    "id": "Q279950",
+    "name": "Rauf Aliyev",
+    "country": "AZ"
+  },
+  {
+    "id": "Q153786",
+    "name": "Edin Džeko",
+    "country": "BA"
+  },
+  {
+    "id": "Q146907",
+    "name": "Miralem Pjanić",
+    "country": "BA"
+  },
+  {
+    "id": "Q127914",
+    "name": "Sead Kolašinac",
+    "country": "BA"
+  },
+  {
+    "id": "Q155604",
+    "name": "Vedad Ibišević",
+    "country": "BA"
+  },
+  {
+    "id": "Q431368",
+    "name": "Asmir Begović",
+    "country": "BA"
+  },
+  {
+    "id": "Q153387",
+    "name": "Hasan Salihamidžić",
+    "country": "BA"
+  },
+  {
+    "id": "Q158243",
+    "name": "Zvjezdan Misimović",
+    "country": "BA"
+  },
+  {
+    "id": "Q195455",
+    "name": "Edin Mujčin",
+    "country": "BA"
+  },
+  {
+    "id": "Q431236",
+    "name": "Nick Blackman",
+    "country": "BB"
+  },
+  {
+    "id": "Q2000565",
+    "name": "Paul Ifill",
+    "country": "BB"
+  },
+  {
+    "id": "Q15711010",
+    "name": "Hallam Hope",
+    "country": "BB"
+  },
+  {
+    "id": "Q357984",
+    "name": "Kevin De Bruyne",
+    "country": "BE"
+  },
+  {
+    "id": "Q214204",
+    "name": "Eden Hazard",
+    "country": "BE"
+  },
+  {
+    "id": "Q313316",
+    "name": "Romelu Lukaku",
+    "country": "BE"
+  },
+  {
+    "id": "Q73360",
+    "name": "Thibaut Courtois",
+    "country": "BE"
+  },
+  {
+    "id": "Q201381",
+    "name": "Vincent Kompany",
+    "country": "BE"
+  },
+  {
+    "id": "Q4254043",
+    "name": "Divock Origi",
+    "country": "BE"
+  },
+  {
+    "id": "Q184177",
+    "name": "Thomas Vermaelen",
+    "country": "BE"
+  },
+  {
+    "id": "Q128840",
+    "name": "Toby Alderweireld",
+    "country": "BE"
+  },
+  {
+    "id": "Q44266",
+    "name": "Wilfried Sanou",
+    "country": "BF"
+  },
+  {
+    "id": "Q828627",
+    "name": "Bertrand Traoré",
+    "country": "BF"
+  },
+  {
+    "id": "Q56433997",
+    "name": "Edmond Tapsoba",
+    "country": "BF"
+  },
+  {
+    "id": "Q439430",
+    "name": "Charles Kaboré",
+    "country": "BF"
+  },
+  {
+    "id": "Q438606",
+    "name": "Bakary Koné",
+    "country": "BF"
+  },
+  {
+    "id": "Q434436",
+    "name": "Jonathan Pitroipa",
+    "country": "BF"
+  },
+  {
+    "id": "Q108000402",
+    "name": "Dango Ouattara",
+    "country": "BF"
+  },
+  {
+    "id": "Q67175861",
+    "name": "Issa Kaboré",
+    "country": "BF"
+  },
+  {
+    "id": "Q187125",
+    "name": "Hristo Stoichkov",
+    "country": "BG"
+  },
+  {
+    "id": "Q170235",
+    "name": "Dimitar Berbatov",
+    "country": "BG"
+  },
+  {
+    "id": "Q166263",
+    "name": "Stiliyan Petrov",
+    "country": "BG"
+  },
+  {
+    "id": "Q206644",
+    "name": "Martin Petrov",
+    "country": "BG"
+  },
+  {
+    "id": "Q1190731",
+    "name": "Ilian Stoyanov",
+    "country": "BG"
+  },
+  {
+    "id": "Q47765",
+    "name": "Kiril Metkov",
+    "country": "BG"
+  },
+  {
+    "id": "Q313380",
+    "name": "Krasimir Balakov",
+    "country": "BG"
+  },
+  {
+    "id": "Q342411",
+    "name": "Emil Kostadinov",
+    "country": "BG"
+  },
+  {
+    "id": "Q2228531",
+    "name": "Sayed Mohammed Jaffer",
+    "country": "BH"
+  },
+  {
+    "id": "Q527718",
+    "name": "Ismail Abdul-Latif",
+    "country": "BH"
+  },
+  {
+    "id": "Q18922691",
+    "name": "Abdulla Yusuf Helal",
+    "country": "BH"
+  },
+  {
+    "id": "Q277652",
+    "name": "A'ala Hubail",
+    "country": "BH"
+  },
+  {
+    "id": "Q977122",
+    "name": "Jaycee John Okwunwanne",
+    "country": "BH"
+  },
+  {
+    "id": "Q4164632",
+    "name": "Salman Isa",
+    "country": "BH"
+  },
+  {
+    "id": "Q60476080",
+    "name": "Mohamed Marhoon",
+    "country": "BH"
+  },
+  {
+    "id": "Q1141219",
+    "name": "Sayed Mohamed Adnan",
+    "country": "BH"
+  },
+  {
+    "id": "Q7399978",
+    "name": "Saido Berahino",
+    "country": "BI"
+  },
+  {
+    "id": "Q26343",
+    "name": "Gaël Bigirimana",
+    "country": "BI"
+  },
+  {
+    "id": "Q983865",
+    "name": "Saidi Ntibazonkiza",
+    "country": "BI"
+  },
+  {
+    "id": "Q39301940",
+    "name": "Youssouf Ndayishimiye",
+    "country": "BI"
+  },
+  {
+    "id": "Q21064219",
+    "name": "Steve Mounié",
+    "country": "BJ"
+  },
+  {
+    "id": "Q16010041",
+    "name": "Jordan Adeoti",
+    "country": "BJ"
+  },
+  {
+    "id": "Q36292992",
+    "name": "Olivier Verdon",
+    "country": "BJ"
+  },
+  {
+    "id": "Q15908493",
+    "name": "Jodel Dossou",
+    "country": "BJ"
+  },
+  {
+    "id": "Q2416218",
+    "name": "Réda Johnson",
+    "country": "BJ"
+  },
+  {
+    "id": "Q16236719",
+    "name": "Sessi D'Almeida",
+    "country": "BJ"
+  },
+  {
+    "id": "Q558955",
+    "name": "Julio César Baldivieso",
+    "country": "BO"
+  },
+  {
+    "id": "Q785320",
+    "name": "Edivaldo Hermoza",
+    "country": "BO"
+  },
+  {
+    "id": "Q370507",
+    "name": "Marcelo Martins Moreno",
+    "country": "BO"
+  },
+  {
+    "id": "Q246243",
+    "name": "Marco Etcheverry",
+    "country": "BO"
+  },
+  {
+    "id": "Q2331752",
+    "name": "Erwin Sánchez",
+    "country": "BO"
+  },
+  {
+    "id": "Q467979",
+    "name": "Jaime Moreno",
+    "country": "BO"
+  },
+  {
+    "id": "Q520731",
+    "name": "Juan Carlos Arce",
+    "country": "BO"
+  },
+  {
+    "id": "Q554944",
+    "name": "Juan Manuel Peña",
+    "country": "BO"
+  },
+  {
+    "id": "Q12897",
+    "name": "Pelé",
+    "country": "BR"
+  },
+  {
+    "id": "Q142794",
+    "name": "Neymar",
+    "country": "BR"
+  },
+  {
+    "id": "Q529207",
+    "name": "Ronaldo",
+    "country": "BR"
+  },
+  {
+    "id": "Q39444",
+    "name": "Ronaldinho",
+    "country": "BR"
+  },
+  {
+    "id": "Q531814",
+    "name": "Kaká",
+    "country": "BR"
+  },
+  {
+    "id": "Q172720",
+    "name": "Daniel Alves",
+    "country": "BR"
+  },
+  {
+    "id": "Q429039",
+    "name": "Roberto Carlos",
+    "country": "BR"
+  },
+  {
+    "id": "Q28973866",
+    "name": "Vinícius Júnior",
+    "country": "BR"
+  },
+  {
+    "id": "Q559940",
+    "name": "Dipsy Selolwane",
+    "country": "BW"
+  },
+  {
+    "id": "Q859775",
+    "name": "Modiri Marumo",
+    "country": "BW"
+  },
+  {
+    "id": "Q4118125",
+    "name": "Tshepo Motlhabankwe",
+    "country": "BW"
+  },
+  {
+    "id": "Q355825",
+    "name": "Sergei Aleinikov",
+    "country": "BY"
+  },
+  {
+    "id": "Q188542",
+    "name": "Aliaksandr Hleb",
+    "country": "BY"
+  },
+  {
+    "id": "Q446994",
+    "name": "Vitali Kutuzov",
+    "country": "BY"
+  },
+  {
+    "id": "Q2545997",
+    "name": "Egor Filipenko",
+    "country": "BY"
+  },
+  {
+    "id": "Q1299125",
+    "name": "Sergei Kornilenko",
+    "country": "BY"
+  },
+  {
+    "id": "Q503084",
+    "name": "Andrei Zygmantovich",
+    "country": "BY"
+  },
+  {
+    "id": "Q2310346",
+    "name": "Sergey Gotsmanov",
+    "country": "BY"
+  },
+  {
+    "id": "Q2570259",
+    "name": "Syarhey Kislyak",
+    "country": "BY"
+  },
+  {
+    "id": "Q1190145",
+    "name": "Deon McCaulay",
+    "country": "BZ"
+  },
+  {
+    "id": "Q28367255",
+    "name": "Mike Atkinson",
+    "country": "BZ"
+  },
+  {
+    "id": "Q19901615",
+    "name": "Tony Rocha",
+    "country": "BZ"
+  },
+  {
+    "id": "Q23540953",
+    "name": "Alphonso Davies",
+    "country": "CA"
+  },
+  {
+    "id": "Q262802",
+    "name": "Christine Sinclair",
+    "country": "CA"
+  },
+  {
+    "id": "Q56085180",
+    "name": "Jonathan David",
+    "country": "CA"
+  },
+  {
+    "id": "Q16935084",
+    "name": "Cyle Larin",
+    "country": "CA"
+  },
+  {
+    "id": "Q439030",
+    "name": "Atiba Hutchinson",
+    "country": "CA"
+  },
+  {
+    "id": "Q554053",
+    "name": "Issey Nakajima-Farran",
+    "country": "CA"
+  },
+  {
+    "id": "Q1360904",
+    "name": "Milan Borjan",
+    "country": "CA"
+  },
+  {
+    "id": "Q62016194",
+    "name": "Tajon Buchanan",
+    "country": "CA"
+  },
+  {
+    "id": "Q50137347",
+    "name": "Aaron Wan-Bissaka",
+    "country": "CD"
+  },
+  {
+    "id": "Q932982",
+    "name": "Cédric Bakambu",
+    "country": "CD"
+  },
+  {
+    "id": "Q28101965",
+    "name": "Yoane Wissa",
+    "country": "CD"
+  },
+  {
+    "id": "Q27019988",
+    "name": "Axel Tuanzebe",
+    "country": "CD"
+  },
+  {
+    "id": "Q3196721",
+    "name": "Chancel Mbemba",
+    "country": "CD"
+  },
+  {
+    "id": "Q4022527",
+    "name": "Yannick Bolasie",
+    "country": "CD"
+  },
+  {
+    "id": "Q342439",
+    "name": "Shabani Nonda",
+    "country": "CD"
+  },
+  {
+    "id": "Q16010783",
+    "name": "Arthur Masuaku",
+    "country": "CD"
+  },
+  {
+    "id": "Q724147",
+    "name": "Geoffrey Kondogbia",
+    "country": "CF"
+  },
+  {
+    "id": "Q18638190",
+    "name": "Cédric Yamberé",
+    "country": "CF"
+  },
+  {
+    "id": "Q47482438",
+    "name": "Goduine Koyalipou",
+    "country": "CF"
+  },
+  {
+    "id": "Q334554",
+    "name": "Christopher Samba",
+    "country": "CG"
+  },
+  {
+    "id": "Q974644",
+    "name": "Delvin N'Dinga",
+    "country": "CG"
+  },
+  {
+    "id": "Q116155",
+    "name": "Prince Oniangue",
+    "country": "CG"
+  },
+  {
+    "id": "Q3092708",
+    "name": "Férébory Doré",
+    "country": "CG"
+  },
+  {
+    "id": "Q18684644",
+    "name": "Marvin Baudry",
+    "country": "CG"
+  },
+  {
+    "id": "Q18811995",
+    "name": "Silvère Ganvoula",
+    "country": "CG"
+  },
+  {
+    "id": "Q252190",
+    "name": "Xherdan Shaqiri",
+    "country": "CH"
+  },
+  {
+    "id": "Q514427",
+    "name": "Granit Xhaka",
+    "country": "CH"
+  },
+  {
+    "id": "Q667596",
+    "name": "Yann Sommer",
+    "country": "CH"
+  },
+  {
+    "id": "Q208586",
+    "name": "Stephan Lichtsteiner",
+    "country": "CH"
+  },
+  {
+    "id": "Q283762",
+    "name": "Haris Seferovic",
+    "country": "CH"
+  },
+  {
+    "id": "Q666506",
+    "name": "Ricardo Rodriguez",
+    "country": "CH"
+  },
+  {
+    "id": "Q15956282",
+    "name": "Breel Embolo",
+    "country": "CH"
+  },
+  {
+    "id": "Q19938984",
+    "name": "Manuel Akanji",
+    "country": "CH"
+  },
+  {
+    "id": "Q48892",
+    "name": "Didier Drogba",
+    "country": "CI"
+  },
+  {
+    "id": "Q184277",
+    "name": "Yaya Touré",
+    "country": "CI"
+  },
+  {
+    "id": "Q147589",
+    "name": "Kolo Touré",
+    "country": "CI"
+  },
+  {
+    "id": "Q180462",
+    "name": "Salomon Kalou",
+    "country": "CI"
+  },
+  {
+    "id": "Q208025",
+    "name": "Gervinho",
+    "country": "CI"
+  },
+  {
+    "id": "Q299244",
+    "name": "Seydou Doumbia",
+    "country": "CI"
+  },
+  {
+    "id": "Q18044401",
+    "name": "Franck Kessié",
+    "country": "CI"
+  },
+  {
+    "id": "Q370339",
+    "name": "Wilfried Bony",
+    "country": "CI"
+  },
+  {
+    "id": "Q192671",
+    "name": "Arturo Vidal",
+    "country": "CL"
+  },
+  {
+    "id": "Q180553",
+    "name": "Alexis Sánchez",
+    "country": "CL"
+  },
+  {
+    "id": "Q313161",
+    "name": "Claudio Bravo",
+    "country": "CL"
+  },
+  {
+    "id": "Q329524",
+    "name": "Gary Medel",
+    "country": "CL"
+  },
+  {
+    "id": "Q192035",
+    "name": "Iván Zamorano",
+    "country": "CL"
+  },
+  {
+    "id": "Q296222",
+    "name": "Mauricio Isla",
+    "country": "CL"
+  },
+  {
+    "id": "Q313307",
+    "name": "Jean Beausejour",
+    "country": "CL"
+  },
+  {
+    "id": "Q2268949",
+    "name": "Eduardo Vargas",
+    "country": "CL"
+  },
+  {
+    "id": "Q1255625",
+    "name": "Samuel Eto'o",
+    "country": "CM"
+  },
+  {
+    "id": "Q168540",
+    "name": "Roger Milla",
+    "country": "CM"
+  },
+  {
+    "id": "Q116743",
+    "name": "Vincent Aboubakar",
+    "country": "CM"
+  },
+  {
+    "id": "Q309532",
+    "name": "Éric Maxim Choupo-Moting",
+    "country": "CM"
+  },
+  {
+    "id": "Q19116103",
+    "name": "Andrcu Onana",
+    "country": "CM"
+  },
+  {
+    "id": "Q189012",
+    "name": "Alex Song",
+    "country": "CM"
+  },
+  {
+    "id": "Q981355",
+    "name": "Patrick Mboma",
+    "country": "CM"
+  },
+  {
+    "id": "Q57567",
+    "name": "Joël Matip",
+    "country": "CM"
+  },
+  {
+    "id": "Q197665",
+    "name": "Zheng Zhi",
+    "country": "CN"
+  },
+  {
+    "id": "Q315305",
+    "name": "Dong Fangzhuo",
+    "country": "CN"
+  },
+  {
+    "id": "Q375487",
+    "name": "Sun Jihai",
+    "country": "CN"
+  },
+  {
+    "id": "Q4468223",
+    "name": "Wu Lei",
+    "country": "CN"
+  },
+  {
+    "id": "Q167154",
+    "name": "Jia Xiuquan",
+    "country": "CN"
+  },
+  {
+    "id": "Q219298",
+    "name": "Ai Kesen",
+    "country": "CN"
+  },
+  {
+    "id": "Q380269",
+    "name": "Hao Haidong",
+    "country": "CN"
+  },
+  {
+    "id": "Q15895665",
+    "name": "Tyias Browning",
+    "country": "CN"
+  },
+  {
+    "id": "Q368441",
+    "name": "James Rodríguez",
+    "country": "CO"
+  },
+  {
+    "id": "Q138172",
+    "name": "Radamel Falcao",
+    "country": "CO"
+  },
+  {
+    "id": "Q204089",
+    "name": "Carlos Valderrama",
+    "country": "CO"
+  },
+  {
+    "id": "Q28531111",
+    "name": "Luis Díaz",
+    "country": "CO"
+  },
+  {
+    "id": "Q436987",
+    "name": "David Ospina",
+    "country": "CO"
+  },
+  {
+    "id": "Q509374",
+    "name": "Juan Cuadrado",
+    "country": "CO"
+  },
+  {
+    "id": "Q16648816",
+    "name": "Yerry Mina",
+    "country": "CO"
+  },
+  {
+    "id": "Q237494",
+    "name": "René Higuita",
+    "country": "CO"
+  },
+  {
+    "id": "Q969423",
+    "name": "Keylor Navas",
+    "country": "CR"
+  },
+  {
+    "id": "Q318383",
+    "name": "Bryan Ruiz",
+    "country": "CR"
+  },
+  {
+    "id": "Q211126",
+    "name": "Paulo Wanchope",
+    "country": "CR"
+  },
+  {
+    "id": "Q356797",
+    "name": "Joel Campbell",
+    "country": "CR"
+  },
+  {
+    "id": "Q2208497",
+    "name": "Celso Borges",
+    "country": "CR"
+  },
+  {
+    "id": "Q2063279",
+    "name": "Óscar Duarte",
+    "country": "CR"
+  },
+  {
+    "id": "Q1511793",
+    "name": "Marco Ureña",
+    "country": "CR"
+  },
+  {
+    "id": "Q5931713",
+    "name": "Kenny Cunningham",
+    "country": "CR"
+  },
+  {
+    "id": "Q2058134",
+    "name": "José Magriñá",
+    "country": "CU"
+  },
+  {
+    "id": "Q2697559",
+    "name": "Héctor Socorro",
+    "country": "CU"
+  },
+  {
+    "id": "Q2058569",
+    "name": "Tomás Fernández",
+    "country": "CU"
+  },
+  {
+    "id": "Q787073",
+    "name": "Juan Tuñas",
+    "country": "CU"
+  },
+  {
+    "id": "Q2058183",
+    "name": "Manuel Chorens",
+    "country": "CU"
+  },
+  {
+    "id": "Q2058551",
+    "name": "Pedro Berges",
+    "country": "CU"
+  },
+  {
+    "id": "Q2481249",
+    "name": "José Antonio Rodríguez",
+    "country": "CU"
+  },
+  {
+    "id": "Q2697565",
+    "name": "Juan Alonzo",
+    "country": "CU"
+  },
+  {
+    "id": "Q3018091",
+    "name": "Vozinha",
+    "country": "CV"
+  },
+  {
+    "id": "Q1392925",
+    "name": "Ryan Mendes",
+    "country": "CV"
+  },
+  {
+    "id": "Q4621784",
+    "name": "Garry Mendes Rodrigues",
+    "country": "CV"
+  },
+  {
+    "id": "Q39082970",
+    "name": "Deroy Duarte",
+    "country": "CV"
+  },
+  {
+    "id": "Q124382289",
+    "name": "Sidny Lopes Cabral",
+    "country": "CV"
+  },
+  {
+    "id": "Q108395046",
+    "name": "Kevin Pina",
+    "country": "CV"
+  },
+  {
+    "id": "Q23541080",
+    "name": "Jamiro Monteiro",
+    "country": "CV"
+  },
+  {
+    "id": "Q20676495",
+    "name": "Laros Duarte",
+    "country": "CV"
+  },
+  {
+    "id": "Q351862",
+    "name": "Sotiris Kaiafas",
+    "country": "CY"
+  },
+  {
+    "id": "Q7191933",
+    "name": "Pieros Sotiriou",
+    "country": "CY"
+  },
+  {
+    "id": "Q462888",
+    "name": "Giannis Okkas",
+    "country": "CY"
+  },
+  {
+    "id": "Q556963",
+    "name": "Konstantinos Charalambidis",
+    "country": "CY"
+  },
+  {
+    "id": "Q444118",
+    "name": "Michalis Konstantinou",
+    "country": "CY"
+  },
+  {
+    "id": "Q19957957",
+    "name": "Grigoris Kastanos",
+    "country": "CY"
+  },
+  {
+    "id": "Q722034",
+    "name": "Efstathios Aloneftis",
+    "country": "CY"
+  },
+  {
+    "id": "Q2608275",
+    "name": "Giorgos Efrem",
+    "country": "CY"
+  },
+  {
+    "id": "Q483137",
+    "name": "Petr Čech",
+    "country": "CZ"
+  },
+  {
+    "id": "Q171295",
+    "name": "Pavel Nedvěd",
+    "country": "CZ"
+  },
+  {
+    "id": "Q29162",
+    "name": "Tomáš Rosický",
+    "country": "CZ"
+  },
+  {
+    "id": "Q180581",
+    "name": "Milan Baroš",
+    "country": "CZ"
+  },
+  {
+    "id": "Q16910257",
+    "name": "Patrik Schick",
+    "country": "CZ"
+  },
+  {
+    "id": "Q152340",
+    "name": "Jan Koller",
+    "country": "CZ"
+  },
+  {
+    "id": "Q193717",
+    "name": "Jaroslav Plašil",
+    "country": "CZ"
+  },
+  {
+    "id": "Q31376",
+    "name": "Ivan Hašek",
+    "country": "CZ"
+  },
+  {
+    "id": "Q83488",
+    "name": "Mesut Özil",
+    "country": "DE"
+  },
+  {
+    "id": "Q80471",
+    "name": "Miroslav Klose",
+    "country": "DE"
+  },
+  {
+    "id": "Q107365",
+    "name": "Manuel Neuer",
+    "country": "DE"
+  },
+  {
+    "id": "Q43666",
+    "name": "Thomas Müller",
+    "country": "DE"
+  },
+  {
+    "id": "Q43744",
+    "name": "Gerd Müller",
+    "country": "DE"
+  },
+  {
+    "id": "Q134976",
+    "name": "Lukas Podolski",
+    "country": "DE"
+  },
+  {
+    "id": "Q43682",
+    "name": "Philipp Lahm",
+    "country": "DE"
+  },
+  {
+    "id": "Q131234",
+    "name": "Toni Kroos",
+    "country": "DE"
+  },
+  {
+    "id": "Q188720",
+    "name": "Michael Laudrup",
+    "country": "DK"
+  },
+  {
+    "id": "Q294951",
+    "name": "Christian Eriksen",
+    "country": "DK"
+  },
+  {
+    "id": "Q182314",
+    "name": "Peter Schmeichel",
+    "country": "DK"
+  },
+  {
+    "id": "Q295797",
+    "name": "Kasper Schmeichel",
+    "country": "DK"
+  },
+  {
+    "id": "Q167240",
+    "name": "Nicklas Bendtner",
+    "country": "DK"
+  },
+  {
+    "id": "Q16063229",
+    "name": "Andreas Christensen",
+    "country": "DK"
+  },
+  {
+    "id": "Q208638",
+    "name": "Simon Kjær",
+    "country": "DK"
+  },
+  {
+    "id": "Q184205",
+    "name": "Daniel Agger",
+    "country": "DK"
+  },
+  {
+    "id": "Q10556350",
+    "name": "Mariano Díaz",
+    "country": "DO"
+  },
+  {
+    "id": "Q48568974",
+    "name": "Junior Firpo",
+    "country": "DO"
+  },
+  {
+    "id": "Q110244018",
+    "name": "Peter González",
+    "country": "DO"
+  },
+  {
+    "id": "Q97495594",
+    "name": "Edison Azcona",
+    "country": "DO"
+  },
+  {
+    "id": "Q116884106",
+    "name": "Edgar Pujol",
+    "country": "DO"
+  },
+  {
+    "id": "Q8338725",
+    "name": "Riyad Mahrez",
+    "country": "DZ"
+  },
+  {
+    "id": "Q334890",
+    "name": "Sofiane Feghouli",
+    "country": "DZ"
+  },
+  {
+    "id": "Q1347269",
+    "name": "Islam Slimani",
+    "country": "DZ"
+  },
+  {
+    "id": "Q19952334",
+    "name": "Luca Zidane",
+    "country": "DZ"
+  },
+  {
+    "id": "Q15410320",
+    "name": "Nabil Bentaleb",
+    "country": "DZ"
+  },
+  {
+    "id": "Q2876432",
+    "name": "Aïssa Mandi",
+    "country": "DZ"
+  },
+  {
+    "id": "Q30045780",
+    "name": "Amine Gouiri",
+    "country": "DZ"
+  },
+  {
+    "id": "Q17484446",
+    "name": "Ramy Bensebaini",
+    "country": "DZ"
+  },
+  {
+    "id": "Q174486",
+    "name": "Antonio Valencia",
+    "country": "EC"
+  },
+  {
+    "id": "Q2843080",
+    "name": "Enner Valencia",
+    "country": "EC"
+  },
+  {
+    "id": "Q87715532",
+    "name": "Moisés Caicedo",
+    "country": "EC"
+  },
+  {
+    "id": "Q101053044",
+    "name": "Piero Hincapié",
+    "country": "EC"
+  },
+  {
+    "id": "Q20994068",
+    "name": "Pervis Estupiñán",
+    "country": "EC"
+  },
+  {
+    "id": "Q87767569",
+    "name": "Willian Pacho",
+    "country": "EC"
+  },
+  {
+    "id": "Q468083",
+    "name": "Christian",
+    "country": "EC"
+  },
+  {
+    "id": "Q351473",
+    "name": "Felipe Caicedo",
+    "country": "EC"
+  },
+  {
+    "id": "Q458302",
+    "name": "Ragnar Klavan",
+    "country": "EE"
+  },
+  {
+    "id": "Q295452",
+    "name": "Mart Poom",
+    "country": "EE"
+  },
+  {
+    "id": "Q312412",
+    "name": "Andres Oper",
+    "country": "EE"
+  },
+  {
+    "id": "Q127347",
+    "name": "Jüri Lossmann",
+    "country": "EE"
+  },
+  {
+    "id": "Q98918607",
+    "name": "Karl Jakob Hein",
+    "country": "EE"
+  },
+  {
+    "id": "Q561065",
+    "name": "Konstantin Vassiljev",
+    "country": "EE"
+  },
+  {
+    "id": "Q707017",
+    "name": "Martin Reim",
+    "country": "EE"
+  },
+  {
+    "id": "Q370847",
+    "name": "Joel Lindpere",
+    "country": "EE"
+  },
+  {
+    "id": "Q1354960",
+    "name": "Mohamed Salah",
+    "country": "EG"
+  },
+  {
+    "id": "Q3318533",
+    "name": "Mohamed Elneny",
+    "country": "EG"
+  },
+  {
+    "id": "Q28065104",
+    "name": "Omar Marmoush",
+    "country": "EG"
+  },
+  {
+    "id": "Q523640",
+    "name": "Essam El-Hadary",
+    "country": "EG"
+  },
+  {
+    "id": "Q6734350",
+    "name": "Trézéguet",
+    "country": "EG"
+  },
+  {
+    "id": "Q456647",
+    "name": "Ahmed Elmohamady",
+    "country": "EG"
+  },
+  {
+    "id": "Q76866",
+    "name": "Mohamed Zidan",
+    "country": "EG"
+  },
+  {
+    "id": "Q2409638",
+    "name": "Ahmed Hegazi",
+    "country": "EG"
+  },
+  {
+    "id": "Q43729",
+    "name": "Andrés Iniesta",
+    "country": "ES"
+  },
+  {
+    "id": "Q113704154",
+    "name": "Lamine Yamal",
+    "country": "ES"
+  },
+  {
+    "id": "Q11584",
+    "name": "Iker Casillas",
+    "country": "ES"
+  },
+  {
+    "id": "Q17500",
+    "name": "Xavi Hernández",
+    "country": "ES"
+  },
+  {
+    "id": "Q164038",
+    "name": "Pep Guardiola",
+    "country": "ES"
+  },
+  {
+    "id": "Q42731",
+    "name": "Fernando Torres",
+    "country": "ES"
+  },
+  {
+    "id": "Q17507",
+    "name": "Gerard Piqué",
+    "country": "ES"
+  },
+  {
+    "id": "Q208104",
+    "name": "Xabi Alonso",
+    "country": "ES"
+  },
+  {
+    "id": "Q106088491",
+    "name": "Abubeker Nassir",
+    "country": "ET"
+  },
+  {
+    "id": "Q110237267",
+    "name": "Yared Bayeh",
+    "country": "ET"
+  },
+  {
+    "id": "Q2811267",
+    "name": "Shimelis Bekele",
+    "country": "ET"
+  },
+  {
+    "id": "Q209650",
+    "name": "Jari Litmanen",
+    "country": "FI"
+  },
+  {
+    "id": "Q192840",
+    "name": "Sami Hyypiä",
+    "country": "FI"
+  },
+  {
+    "id": "Q366753",
+    "name": "Teemu Pukki",
+    "country": "FI"
+  },
+  {
+    "id": "Q713627",
+    "name": "Lukas Hradecky",
+    "country": "FI"
+  },
+  {
+    "id": "Q296375",
+    "name": "Jussi Jääskeläinen",
+    "country": "FI"
+  },
+  {
+    "id": "Q127797",
+    "name": "Joel Pohjanpalo",
+    "country": "FI"
+  },
+  {
+    "id": "Q29497",
+    "name": "Carl Jenkinson",
+    "country": "FI"
+  },
+  {
+    "id": "Q128920",
+    "name": "Niklas Moisander",
+    "country": "FI"
+  },
+  {
+    "id": "Q1835",
+    "name": "Zinedine Zidane",
+    "country": "FR"
+  },
+  {
+    "id": "Q21621995",
+    "name": "Kylian Mbappé",
+    "country": "FR"
+  },
+  {
+    "id": "Q1912",
+    "name": "Karim Benzema",
+    "country": "FR"
+  },
+  {
+    "id": "Q4261",
+    "name": "Michel Platini",
+    "country": "FR"
+  },
+  {
+    "id": "Q45901",
+    "name": "Thierry Henry",
+    "country": "FR"
+  },
+  {
+    "id": "Q455462",
+    "name": "Antoine Griezmann",
+    "country": "FR"
+  },
+  {
+    "id": "Q129027",
+    "name": "Paul Pogba",
+    "country": "FR"
+  },
+  {
+    "id": "Q1918",
+    "name": "Franck Ribéry",
+    "country": "FR"
+  },
+  {
+    "id": "Q44977",
+    "name": "Pierre-Emerick Aubameyang",
+    "country": "GA"
+  },
+  {
+    "id": "Q13780454",
+    "name": "Mario Lemina",
+    "country": "GA"
+  },
+  {
+    "id": "Q2412438",
+    "name": "Bruno Ecuele Manga",
+    "country": "GA"
+  },
+  {
+    "id": "Q22162696",
+    "name": "Aaron Boupendza",
+    "country": "GA"
+  },
+  {
+    "id": "Q440409",
+    "name": "Willy Aubameyang",
+    "country": "GA"
+  },
+  {
+    "id": "Q4704631",
+    "name": "Guélor Kanga",
+    "country": "GA"
+  },
+  {
+    "id": "Q31951",
+    "name": "André Biyogo Poko",
+    "country": "GA"
+  },
+  {
+    "id": "Q381515",
+    "name": "Daniel Cousin",
+    "country": "GA"
+  },
+  {
+    "id": "Q42397677",
+    "name": "Shandon Baptiste",
+    "country": "GD"
+  },
+  {
+    "id": "Q2001138",
+    "name": "Shalrie Joseph",
+    "country": "GD"
+  },
+  {
+    "id": "Q15999943",
+    "name": "Aaron Pierre",
+    "country": "GD"
+  },
+  {
+    "id": "Q61780902",
+    "name": "Khvicha Kvaratskhelia",
+    "country": "GE"
+  },
+  {
+    "id": "Q192031",
+    "name": "Kakha Kaladze",
+    "country": "GE"
+  },
+  {
+    "id": "Q78541955",
+    "name": "Georges Mikautadze",
+    "country": "GE"
+  },
+  {
+    "id": "Q711893",
+    "name": "Mikheil Kavelashvili",
+    "country": "GE"
+  },
+  {
+    "id": "Q709320",
+    "name": "Davit Mujiri",
+    "country": "GE"
+  },
+  {
+    "id": "Q99529077",
+    "name": "Giorgi Mamardashvili",
+    "country": "GE"
+  },
+  {
+    "id": "Q314365",
+    "name": "Shota Arveladze",
+    "country": "GE"
+  },
+  {
+    "id": "Q353086",
+    "name": "Temur Ketsbaia",
+    "country": "GE"
+  },
+  {
+    "id": "Q969520",
+    "name": "Michael Essien",
+    "country": "GH"
+  },
+  {
+    "id": "Q193768",
+    "name": "Sulley Muntari",
+    "country": "GH"
+  },
+  {
+    "id": "Q516921",
+    "name": "André Ayew",
+    "country": "GH"
+  },
+  {
+    "id": "Q367861",
+    "name": "Jordan Ayew",
+    "country": "GH"
+  },
+  {
+    "id": "Q15963873",
+    "name": "Thomas Partey",
+    "country": "GH"
+  },
+  {
+    "id": "Q336916",
+    "name": "Abedi Pele",
+    "country": "GH"
+  },
+  {
+    "id": "Q298466",
+    "name": "Kwadwo Asamoah",
+    "country": "GH"
+  },
+  {
+    "id": "Q211151",
+    "name": "Stephen Appiah",
+    "country": "GH"
+  },
+  {
+    "id": "Q48573556",
+    "name": "Musa Barrow",
+    "country": "GM"
+  },
+  {
+    "id": "Q115399505",
+    "name": "Yankuba Minteh",
+    "country": "GM"
+  },
+  {
+    "id": "Q17619317",
+    "name": "Saidy Janko",
+    "country": "GM"
+  },
+  {
+    "id": "Q11885519",
+    "name": "Omar Colley",
+    "country": "GM"
+  },
+  {
+    "id": "Q106519991",
+    "name": "Ebrima Darboe",
+    "country": "GM"
+  },
+  {
+    "id": "Q62274353",
+    "name": "Ebrima Colley",
+    "country": "GM"
+  },
+  {
+    "id": "Q17180964",
+    "name": "Noah Sonko Sundberg",
+    "country": "GM"
+  },
+  {
+    "id": "Q26405960",
+    "name": "Assan Ceesay",
+    "country": "GM"
+  },
+  {
+    "id": "Q17325280",
+    "name": "Naby Keïta",
+    "country": "GN"
+  },
+  {
+    "id": "Q18637429",
+    "name": "Serhou Guirassy",
+    "country": "GN"
+  },
+  {
+    "id": "Q65205090",
+    "name": "Ilaix Moriba",
+    "country": "GN"
+  },
+  {
+    "id": "Q26897360",
+    "name": "Mouctar Diakhaby",
+    "country": "GN"
+  },
+  {
+    "id": "Q20859426",
+    "name": "Amadou Diawara",
+    "country": "GN"
+  },
+  {
+    "id": "Q350085",
+    "name": "Ismaël Bangoura",
+    "country": "GN"
+  },
+  {
+    "id": "Q17386145",
+    "name": "François Kamano",
+    "country": "GN"
+  },
+  {
+    "id": "Q3074150",
+    "name": "Florentin Pogba",
+    "country": "GN"
+  },
+  {
+    "id": "Q346708",
+    "name": "Javier Balboa",
+    "country": "GQ"
+  },
+  {
+    "id": "Q58821194",
+    "name": "Jesús Owono",
+    "country": "GQ"
+  },
+  {
+    "id": "Q2442188",
+    "name": "Vicente Engonga",
+    "country": "GQ"
+  },
+  {
+    "id": "Q13420410",
+    "name": "Carlos Akapo",
+    "country": "GQ"
+  },
+  {
+    "id": "Q432020",
+    "name": "Genoveva Añonman",
+    "country": "GQ"
+  },
+  {
+    "id": "Q18758211",
+    "name": "Pablo Ganet",
+    "country": "GQ"
+  },
+  {
+    "id": "Q18811452",
+    "name": "Iban Salvador",
+    "country": "GQ"
+  },
+  {
+    "id": "Q19757096",
+    "name": "Josete Miranda",
+    "country": "GQ"
+  },
+  {
+    "id": "Q188983",
+    "name": "Giorgos Karagounis",
+    "country": "GR"
+  },
+  {
+    "id": "Q192923",
+    "name": "Sokratis Papastathopoulos",
+    "country": "GR"
+  },
+  {
+    "id": "Q202404",
+    "name": "Giorgos Samaras",
+    "country": "GR"
+  },
+  {
+    "id": "Q295002",
+    "name": "Avraam Papadopoulos",
+    "country": "GR"
+  },
+  {
+    "id": "Q109417",
+    "name": "Aggelos Charisteas",
+    "country": "GR"
+  },
+  {
+    "id": "Q201776",
+    "name": "Vasilis Torosidis",
+    "country": "GR"
+  },
+  {
+    "id": "Q201879",
+    "name": "Dimitris Salpingidis",
+    "country": "GR"
+  },
+  {
+    "id": "Q201885",
+    "name": "Theofanis Gekas",
+    "country": "GR"
+  },
+  {
+    "id": "Q475730",
+    "name": "Carlos Ruiz",
+    "country": "GT"
+  },
+  {
+    "id": "Q327494",
+    "name": "Marco Pappa",
+    "country": "GT"
+  },
+  {
+    "id": "Q98899902",
+    "name": "Nicholas Hagen",
+    "country": "GT"
+  },
+  {
+    "id": "Q5042329",
+    "name": "Carlos Mané",
+    "country": "GW"
+  },
+  {
+    "id": "Q16914022",
+    "name": "Mama Samba Baldé",
+    "country": "GW"
+  },
+  {
+    "id": "Q66363735",
+    "name": "Norberto Bercique Gomes Betuncal",
+    "country": "GW"
+  },
+  {
+    "id": "Q7821342",
+    "name": "Toni Silva",
+    "country": "GW"
+  },
+  {
+    "id": "Q35083837",
+    "name": "Alfa Semedo",
+    "country": "GW"
+  },
+  {
+    "id": "Q3183279",
+    "name": "Jonas Mendes",
+    "country": "GW"
+  },
+  {
+    "id": "Q5483560",
+    "name": "Francisco Júnior",
+    "country": "GW"
+  },
+  {
+    "id": "Q16236383",
+    "name": "Nanú",
+    "country": "GW"
+  },
+  {
+    "id": "Q569028",
+    "name": "Leon Cort",
+    "country": "GY"
+  },
+  {
+    "id": "Q1037408",
+    "name": "Carl Cort",
+    "country": "GY"
+  },
+  {
+    "id": "Q3874292",
+    "name": "Neil Danns",
+    "country": "GY"
+  },
+  {
+    "id": "Q127982",
+    "name": "Saúl Martínez",
+    "country": "HN"
+  },
+  {
+    "id": "Q312064",
+    "name": "Maynor Figueroa",
+    "country": "HN"
+  },
+  {
+    "id": "Q212756",
+    "name": "David Suazo",
+    "country": "HN"
+  },
+  {
+    "id": "Q299503",
+    "name": "Wilson Palacios",
+    "country": "HN"
+  },
+  {
+    "id": "Q350415",
+    "name": "Emilio Izaguirre",
+    "country": "HN"
+  },
+  {
+    "id": "Q439899",
+    "name": "Noel Valladares",
+    "country": "HN"
+  },
+  {
+    "id": "Q922706",
+    "name": "Carlo Costly",
+    "country": "HN"
+  },
+  {
+    "id": "Q361044",
+    "name": "Amado Guevara",
+    "country": "HN"
+  },
+  {
+    "id": "Q483837",
+    "name": "Luka Modrić",
+    "country": "HR"
+  },
+  {
+    "id": "Q187171",
+    "name": "Mario Mandžukić",
+    "country": "HR"
+  },
+  {
+    "id": "Q161054",
+    "name": "Ivan Perišić",
+    "country": "HR"
+  },
+  {
+    "id": "Q349125",
+    "name": "Dejan Lovren",
+    "country": "HR"
+  },
+  {
+    "id": "Q189217",
+    "name": "Davor Šuker",
+    "country": "HR"
+  },
+  {
+    "id": "Q701297",
+    "name": "Mateo Kovačić",
+    "country": "HR"
+  },
+  {
+    "id": "Q184269",
+    "name": "Darijo Srna",
+    "country": "HR"
+  },
+  {
+    "id": "Q206306",
+    "name": "Vedran Ćorluka",
+    "country": "HR"
+  },
+  {
+    "id": "Q16916422",
+    "name": "Duckens Nazon",
+    "country": "HT"
+  },
+  {
+    "id": "Q58484930",
+    "name": "Wilson Isidor",
+    "country": "HT"
+  },
+  {
+    "id": "Q26251607",
+    "name": "Jean-Ricner Bellegarde",
+    "country": "HT"
+  },
+  {
+    "id": "Q2749342",
+    "name": "Johnny Placide",
+    "country": "HT"
+  },
+  {
+    "id": "Q301677",
+    "name": "Silvio Cator",
+    "country": "HT"
+  },
+  {
+    "id": "Q472493",
+    "name": "Emmanuel Sanon",
+    "country": "HT"
+  },
+  {
+    "id": "Q26251605",
+    "name": "Jean-Kévin Duverne",
+    "country": "HT"
+  },
+  {
+    "id": "Q20740578",
+    "name": "Carlens Arcus",
+    "country": "HT"
+  },
+  {
+    "id": "Q30134278",
+    "name": "Dominik Szoboszlai",
+    "country": "HU"
+  },
+  {
+    "id": "Q201534",
+    "name": "Flórián Albert",
+    "country": "HU"
+  },
+  {
+    "id": "Q295265",
+    "name": "Sándor Kocsis",
+    "country": "HU"
+  },
+  {
+    "id": "Q357507",
+    "name": "Péter Gulácsi",
+    "country": "HU"
+  },
+  {
+    "id": "Q166035",
+    "name": "Nándor Hidegkuti",
+    "country": "HU"
+  },
+  {
+    "id": "Q218943",
+    "name": "Zoltán Gera",
+    "country": "HU"
+  },
+  {
+    "id": "Q249572",
+    "name": "Ádám Szalai",
+    "country": "HU"
+  },
+  {
+    "id": "Q185649",
+    "name": "Miklós Fehér",
+    "country": "HU"
+  },
+  {
+    "id": "Q1157022",
+    "name": "Jordi Amat",
+    "country": "ID"
+  },
+  {
+    "id": "Q17602824",
+    "name": "Kevin Diks",
+    "country": "ID"
+  },
+  {
+    "id": "Q129878",
+    "name": "Sandy Walsh",
+    "country": "ID"
+  },
+  {
+    "id": "Q108508835",
+    "name": "Marselino Ferdinan",
+    "country": "ID"
+  },
+  {
+    "id": "Q52348645",
+    "name": "Jay Idzes",
+    "country": "ID"
+  },
+  {
+    "id": "Q38693736",
+    "name": "Egy Maulana Vikri",
+    "country": "ID"
+  },
+  {
+    "id": "Q19509874",
+    "name": "Calvin Verdonk",
+    "country": "ID"
+  },
+  {
+    "id": "Q56257847",
+    "name": "Maarten Paes",
+    "country": "ID"
+  },
+  {
+    "id": "Q184612",
+    "name": "Robbie Keane",
+    "country": "IE"
+  },
+  {
+    "id": "Q188632",
+    "name": "Roy Keane",
+    "country": "IE"
+  },
+  {
+    "id": "Q306351",
+    "name": "John O'Shea",
+    "country": "IE"
+  },
+  {
+    "id": "Q215812",
+    "name": "Shay Given",
+    "country": "IE"
+  },
+  {
+    "id": "Q316724",
+    "name": "Séamus Coleman",
+    "country": "IE"
+  },
+  {
+    "id": "Q208700",
+    "name": "Aiden McGeady",
+    "country": "IE"
+  },
+  {
+    "id": "Q221222",
+    "name": "Darron Gibson",
+    "country": "IE"
+  },
+  {
+    "id": "Q297964",
+    "name": "Shane Long",
+    "country": "IE"
+  },
+  {
+    "id": "Q171962",
+    "name": "Yochanan Vollach",
+    "country": "IL"
+  },
+  {
+    "id": "Q189449",
+    "name": "Yossi Benayoun",
+    "country": "IL"
+  },
+  {
+    "id": "Q736391",
+    "name": "Eran Zahavi",
+    "country": "IL"
+  },
+  {
+    "id": "Q276349",
+    "name": "Tal Ben Haim",
+    "country": "IL"
+  },
+  {
+    "id": "Q470376",
+    "name": "Mordechai Spiegler",
+    "country": "IL"
+  },
+  {
+    "id": "Q342364",
+    "name": "Ben Sahar",
+    "country": "IL"
+  },
+  {
+    "id": "Q350293",
+    "name": "Dudu Aouate",
+    "country": "IL"
+  },
+  {
+    "id": "Q28968069",
+    "name": "Manor Solomon",
+    "country": "IL"
+  },
+  {
+    "id": "Q561004",
+    "name": "Sunil Chhetri",
+    "country": "IN"
+  },
+  {
+    "id": "Q27942237",
+    "name": "Anirudh Thapa",
+    "country": "IN"
+  },
+  {
+    "id": "Q2489730",
+    "name": "Jeje Lalpekhlua",
+    "country": "IN"
+  },
+  {
+    "id": "Q3351390",
+    "name": "Chuni Goswami",
+    "country": "IN"
+  },
+  {
+    "id": "Q119801",
+    "name": "Sailen Manna",
+    "country": "IN"
+  },
+  {
+    "id": "Q4077304",
+    "name": "P. K. Banerjee",
+    "country": "IN"
+  },
+  {
+    "id": "Q21066439",
+    "name": "Aymen Hussein",
+    "country": "IQ"
+  },
+  {
+    "id": "Q107882685",
+    "name": "Zidane Iqbal",
+    "country": "IQ"
+  },
+  {
+    "id": "Q401433",
+    "name": "Ahmad Radhi",
+    "country": "IQ"
+  },
+  {
+    "id": "Q318780",
+    "name": "Younis Mahmoud",
+    "country": "IQ"
+  },
+  {
+    "id": "Q4724561",
+    "name": "Ali Adnan Kadhim",
+    "country": "IQ"
+  },
+  {
+    "id": "Q45935415",
+    "name": "Mohanad Ali",
+    "country": "IQ"
+  },
+  {
+    "id": "Q368870",
+    "name": "Hawar Mulla Mohammed",
+    "country": "IQ"
+  },
+  {
+    "id": "Q10526042",
+    "name": "Jalal Hasan",
+    "country": "IQ"
+  },
+  {
+    "id": "Q159622",
+    "name": "Ali Daei",
+    "country": "IR"
+  },
+  {
+    "id": "Q5298679",
+    "name": "Sardar Azmoun",
+    "country": "IR"
+  },
+  {
+    "id": "Q17070837",
+    "name": "Mehdi Taremi",
+    "country": "IR"
+  },
+  {
+    "id": "Q4406552",
+    "name": "Alireza Jahanbakhsh",
+    "country": "IR"
+  },
+  {
+    "id": "Q1367592",
+    "name": "Karim Ansarifard",
+    "country": "IR"
+  },
+  {
+    "id": "Q315008",
+    "name": "Javad Nekounam",
+    "country": "IR"
+  },
+  {
+    "id": "Q2762113",
+    "name": "Ehsan Hajsafi",
+    "country": "IR"
+  },
+  {
+    "id": "Q4726869",
+    "name": "Alireza Beiranvand",
+    "country": "IR"
+  },
+  {
+    "id": "Q187396",
+    "name": "Eiður Guðjohnsen",
+    "country": "IS"
+  },
+  {
+    "id": "Q59105",
+    "name": "Gylfi Sigurðsson",
+    "country": "IS"
+  },
+  {
+    "id": "Q40771",
+    "name": "Alfreð Finnbogason",
+    "country": "IS"
+  },
+  {
+    "id": "Q865680",
+    "name": "Birkir Bjarnason",
+    "country": "IS"
+  },
+  {
+    "id": "Q2067320",
+    "name": "Hannes Þór Halldórsson",
+    "country": "IS"
+  },
+  {
+    "id": "Q760734",
+    "name": "Ragnar Sigurðsson",
+    "country": "IS"
+  },
+  {
+    "id": "Q128936",
+    "name": "Kolbeinn Sigþórsson",
+    "country": "IS"
+  },
+  {
+    "id": "Q2602888",
+    "name": "Birkir Már Sævarsson",
+    "country": "IS"
+  },
+  {
+    "id": "Q20110",
+    "name": "Francesco Totti",
+    "country": "IT"
+  },
+  {
+    "id": "Q68060",
+    "name": "Gianluigi Buffon",
+    "country": "IT"
+  },
+  {
+    "id": "Q129700",
+    "name": "Mario Balotelli",
+    "country": "IT"
+  },
+  {
+    "id": "Q67964",
+    "name": "Roberto Baggio",
+    "country": "IT"
+  },
+  {
+    "id": "Q174614",
+    "name": "Carlo Ancelotti",
+    "country": "IT"
+  },
+  {
+    "id": "Q624",
+    "name": "Alessandro Del Piero",
+    "country": "IT"
+  },
+  {
+    "id": "Q43926",
+    "name": "Andrea Pirlo",
+    "country": "IT"
+  },
+  {
+    "id": "Q102027",
+    "name": "Fabio Cannavaro",
+    "country": "IT"
+  },
+  {
+    "id": "Q1392500",
+    "name": "Wes Morgan",
+    "country": "JM"
+  },
+  {
+    "id": "Q1966430",
+    "name": "Michail Antonio",
+    "country": "JM"
+  },
+  {
+    "id": "Q20890178",
+    "name": "Leon Bailey",
+    "country": "JM"
+  },
+  {
+    "id": "Q16239542",
+    "name": "Demarai Gray",
+    "country": "JM"
+  },
+  {
+    "id": "Q317754",
+    "name": "Ricardo Gardner",
+    "country": "JM"
+  },
+  {
+    "id": "Q57915853",
+    "name": "Khadija Shaw",
+    "country": "JM"
+  },
+  {
+    "id": "Q642785",
+    "name": "Ravel Morrison",
+    "country": "JM"
+  },
+  {
+    "id": "Q10572",
+    "name": "Adrian Mariappa",
+    "country": "JM"
+  },
+  {
+    "id": "Q27909473",
+    "name": "Musa Al-Taamari",
+    "country": "JO"
+  },
+  {
+    "id": "Q47105682",
+    "name": "Yazan Abu Arab",
+    "country": "JO"
+  },
+  {
+    "id": "Q107130635",
+    "name": "Ali Olwan",
+    "country": "JO"
+  },
+  {
+    "id": "Q124242129",
+    "name": "Abdallah Nasib",
+    "country": "JO"
+  },
+  {
+    "id": "Q124302622",
+    "name": "Nizar Al-Rashdan",
+    "country": "JO"
+  },
+  {
+    "id": "Q21621941",
+    "name": "Mahmoud Al-Mardi",
+    "country": "JO"
+  },
+  {
+    "id": "Q106173172",
+    "name": "Yazan Al-Naimat",
+    "country": "JO"
+  },
+  {
+    "id": "Q15983763",
+    "name": "Raja'i Ayed",
+    "country": "JO"
+  },
+  {
+    "id": "Q202054",
+    "name": "Keisuke Honda",
+    "country": "JP"
+  },
+  {
+    "id": "Q128725",
+    "name": "Hidetoshi Nakata",
+    "country": "JP"
+  },
+  {
+    "id": "Q154708",
+    "name": "Shinji Kagawa",
+    "country": "JP"
+  },
+  {
+    "id": "Q310612",
+    "name": "Shinji Okazaki",
+    "country": "JP"
+  },
+  {
+    "id": "Q776878",
+    "name": "Takumi Minamino",
+    "country": "JP"
+  },
+  {
+    "id": "Q164676",
+    "name": "Makoto Hasebe",
+    "country": "JP"
+  },
+  {
+    "id": "Q281734",
+    "name": "Yūto Nagatomo",
+    "country": "JP"
+  },
+  {
+    "id": "Q61886",
+    "name": "Takashi Inui",
+    "country": "JP"
+  },
+  {
+    "id": "Q459897",
+    "name": "Victor Wanyama",
+    "country": "KE"
+  },
+  {
+    "id": "Q21067115",
+    "name": "Michael Olunga",
+    "country": "KE"
+  },
+  {
+    "id": "Q29594877",
+    "name": "Joseph Okumu",
+    "country": "KE"
+  },
+  {
+    "id": "Q2073899",
+    "name": "Mirlan Murzaev",
+    "country": "KG"
+  },
+  {
+    "id": "Q7911371",
+    "name": "Valery Kichin",
+    "country": "KG"
+  },
+  {
+    "id": "Q16690399",
+    "name": "Akhlidin Israilov",
+    "country": "KG"
+  },
+  {
+    "id": "Q21623386",
+    "name": "Kairat Zhyrgalbek Uulu",
+    "country": "KG"
+  },
+  {
+    "id": "Q60839019",
+    "name": "Joel Kojo",
+    "country": "KG"
+  },
+  {
+    "id": "Q348764",
+    "name": "Kassim Abdallah",
+    "country": "KM"
+  },
+  {
+    "id": "Q3049854",
+    "name": "El Fardou Ben Nabouhane",
+    "country": "KM"
+  },
+  {
+    "id": "Q326020",
+    "name": "Rafidine Abdullah",
+    "country": "KM"
+  },
+  {
+    "id": "Q30051104",
+    "name": "Myziane Maolida",
+    "country": "KM"
+  },
+  {
+    "id": "Q5068315",
+    "name": "Chaker Alhadhur",
+    "country": "KM"
+  },
+  {
+    "id": "Q552322",
+    "name": "Youssouf M'Changama",
+    "country": "KM"
+  },
+  {
+    "id": "Q5474048",
+    "name": "Fouad Bachirou",
+    "country": "KM"
+  },
+  {
+    "id": "Q21623366",
+    "name": "Benjaloud Youssouf",
+    "country": "KM"
+  },
+  {
+    "id": "Q3940507",
+    "name": "Romaine Sawyers",
+    "country": "KN"
+  },
+  {
+    "id": "Q2307109",
+    "name": "Atiba Harris",
+    "country": "KN"
+  },
+  {
+    "id": "Q10535896",
+    "name": "Harry Panayiotou",
+    "country": "KN"
+  },
+  {
+    "id": "Q310673",
+    "name": "Jong Tae-se",
+    "country": "KP"
+  },
+  {
+    "id": "Q213110",
+    "name": "Ji Yun-nam",
+    "country": "KP"
+  },
+  {
+    "id": "Q312943",
+    "name": "An Yong-hak",
+    "country": "KP"
+  },
+  {
+    "id": "Q311934",
+    "name": "Hong Yong-jo",
+    "country": "KP"
+  },
+  {
+    "id": "Q318545",
+    "name": "Ri Myong-guk",
+    "country": "KP"
+  },
+  {
+    "id": "Q14135",
+    "name": "Ri Kwang-chon",
+    "country": "KP"
+  },
+  {
+    "id": "Q350394",
+    "name": "Cha Jong-hyok",
+    "country": "KP"
+  },
+  {
+    "id": "Q361030",
+    "name": "Pak Nam-chol",
+    "country": "KP"
+  },
+  {
+    "id": "Q439722",
+    "name": "Son Heung-min",
+    "country": "KR"
+  },
+  {
+    "id": "Q50603",
+    "name": "Park Ji-Sung",
+    "country": "KR"
+  },
+  {
+    "id": "Q313940",
+    "name": "Hong Myung-bo",
+    "country": "KR"
+  },
+  {
+    "id": "Q18551518",
+    "name": "Hwang Hee-chan",
+    "country": "KR"
+  },
+  {
+    "id": "Q313083",
+    "name": "Ki Sung-yueng",
+    "country": "KR"
+  },
+  {
+    "id": "Q210928",
+    "name": "Park Chu-young",
+    "country": "KR"
+  },
+  {
+    "id": "Q28699707",
+    "name": "Kim Min-jae",
+    "country": "KR"
+  },
+  {
+    "id": "Q16174734",
+    "name": "Lee Kang-in",
+    "country": "KR"
+  },
+  {
+    "id": "Q532893",
+    "name": "Bader Al-Mutawa",
+    "country": "KW"
+  },
+  {
+    "id": "Q2469886",
+    "name": "Fathi Kameel",
+    "country": "KW"
+  },
+  {
+    "id": "Q4017776",
+    "name": "Waleed Al-Jasem",
+    "country": "KW"
+  },
+  {
+    "id": "Q522811",
+    "name": "Faisal Al-Dakhil",
+    "country": "KW"
+  },
+  {
+    "id": "Q2016792",
+    "name": "Jasem Yaqoub",
+    "country": "KW"
+  },
+  {
+    "id": "Q4023099",
+    "name": "Yousef Nasser",
+    "country": "KW"
+  },
+  {
+    "id": "Q778771",
+    "name": "Ahmed Al-Tarabulsi",
+    "country": "KW"
+  },
+  {
+    "id": "Q2020201",
+    "name": "Naeem Saad",
+    "country": "KW"
+  },
+  {
+    "id": "Q981118",
+    "name": "Ruslan Baltiev",
+    "country": "KZ"
+  },
+  {
+    "id": "Q132861503",
+    "name": "Dastan Satpayev",
+    "country": "KZ"
+  },
+  {
+    "id": "Q50772739",
+    "name": "Baktiyor Zaynutdinov",
+    "country": "KZ"
+  },
+  {
+    "id": "Q970546",
+    "name": "Samat Smakov",
+    "country": "KZ"
+  },
+  {
+    "id": "Q442229",
+    "name": "Yuri Logvinenko",
+    "country": "KZ"
+  },
+  {
+    "id": "Q981145",
+    "name": "Sergei Khizhnichenko",
+    "country": "KZ"
+  },
+  {
+    "id": "Q1383931",
+    "name": "Nurbol Zhumaskaliyev",
+    "country": "KZ"
+  },
+  {
+    "id": "Q17265971",
+    "name": "Askhat Tagybergen",
+    "country": "KZ"
+  },
+  {
+    "id": "Q12302967",
+    "name": "Bassel Jradi",
+    "country": "LB"
+  },
+  {
+    "id": "Q1402153",
+    "name": "Fayez Chamsine",
+    "country": "LB"
+  },
+  {
+    "id": "Q4701618",
+    "name": "Akram Moghrabi",
+    "country": "LB"
+  },
+  {
+    "id": "Q315787",
+    "name": "Mario Frick",
+    "country": "LI"
+  },
+  {
+    "id": "Q455911",
+    "name": "Peter Jehle",
+    "country": "LI"
+  },
+  {
+    "id": "Q687813",
+    "name": "Sandro Wieser",
+    "country": "LI"
+  },
+  {
+    "id": "Q715517",
+    "name": "Michele Polverino",
+    "country": "LI"
+  },
+  {
+    "id": "Q3544918",
+    "name": "Nicolas Hasler",
+    "country": "LI"
+  },
+  {
+    "id": "Q949143",
+    "name": "Franz Burgmeier",
+    "country": "LI"
+  },
+  {
+    "id": "Q1342667",
+    "name": "Martin Stocklasa",
+    "country": "LI"
+  },
+  {
+    "id": "Q1603525",
+    "name": "Martin Büchel",
+    "country": "LI"
+  },
+  {
+    "id": "Q173139",
+    "name": "George Weah",
+    "country": "LR"
+  },
+  {
+    "id": "Q583258",
+    "name": "Christopher Wreh",
+    "country": "LR"
+  },
+  {
+    "id": "Q207078",
+    "name": "Zizi Roberts",
+    "country": "LR"
+  },
+  {
+    "id": "Q380028",
+    "name": "Deividas Šemberas",
+    "country": "LT"
+  },
+  {
+    "id": "Q381401",
+    "name": "Tomas Danilevičius",
+    "country": "LT"
+  },
+  {
+    "id": "Q380021",
+    "name": "Marius Stankevičius",
+    "country": "LT"
+  },
+  {
+    "id": "Q380024",
+    "name": "Edgaras Jankauskas",
+    "country": "LT"
+  },
+  {
+    "id": "Q458558",
+    "name": "Arminas Narbekovas",
+    "country": "LT"
+  },
+  {
+    "id": "Q458604",
+    "name": "Andrius Skerla",
+    "country": "LT"
+  },
+  {
+    "id": "Q983975",
+    "name": "Giedrius Arlauskis",
+    "country": "LT"
+  },
+  {
+    "id": "Q982988",
+    "name": "Saulius Mikoliūnas",
+    "country": "LT"
+  },
+  {
+    "id": "Q29043184",
+    "name": "Gerson Rodrigues",
+    "country": "LU"
+  },
+  {
+    "id": "Q454859",
+    "name": "Jeff Strasser",
+    "country": "LU"
+  },
+  {
+    "id": "Q50827917",
+    "name": "Leandro Barreiro",
+    "country": "LU"
+  },
+  {
+    "id": "Q710689",
+    "name": "Louis Pilot",
+    "country": "LU"
+  },
+  {
+    "id": "Q1351998",
+    "name": "Jonathan Joubert",
+    "country": "LU"
+  },
+  {
+    "id": "Q38306003",
+    "name": "Danel Sinani",
+    "country": "LU"
+  },
+  {
+    "id": "Q23671478",
+    "name": "Vincent Thill",
+    "country": "LU"
+  },
+  {
+    "id": "Q627831",
+    "name": "Daniel da Mota",
+    "country": "LU"
+  },
+  {
+    "id": "Q217038",
+    "name": "Māris Verpakovskis",
+    "country": "LV"
+  },
+  {
+    "id": "Q114954",
+    "name": "Artjoms Rudņevs",
+    "country": "LV"
+  },
+  {
+    "id": "Q362843",
+    "name": "Aleksandrs Cauņa",
+    "country": "LV"
+  },
+  {
+    "id": "Q362955",
+    "name": "Vitālijs Astafjevs",
+    "country": "LV"
+  },
+  {
+    "id": "Q38317",
+    "name": "Marians Pahars",
+    "country": "LV"
+  },
+  {
+    "id": "Q503189",
+    "name": "Andrejs Rubins",
+    "country": "LV"
+  },
+  {
+    "id": "Q357490",
+    "name": "Kaspars Gorkšs",
+    "country": "LV"
+  },
+  {
+    "id": "Q471507",
+    "name": "Vitālijs Maksimenko",
+    "country": "LV"
+  },
+  {
+    "id": "Q310406",
+    "name": "Al-Saadi Gaddafi",
+    "country": "LY"
+  },
+  {
+    "id": "Q16727312",
+    "name": "Almoatasembellah Mohamed",
+    "country": "LY"
+  },
+  {
+    "id": "Q4695287",
+    "name": "Ahmad Benali",
+    "country": "LY"
+  },
+  {
+    "id": "Q6891157",
+    "name": "Mohamed El Monir",
+    "country": "LY"
+  },
+  {
+    "id": "Q18635506",
+    "name": "Ismael Tajouri-Shradi",
+    "country": "LY"
+  },
+  {
+    "id": "Q327456",
+    "name": "Hakim Ziyech",
+    "country": "MA"
+  },
+  {
+    "id": "Q26973015",
+    "name": "Brahim Díaz",
+    "country": "MA"
+  },
+  {
+    "id": "Q3571952",
+    "name": "Yassine Bounou",
+    "country": "MA"
+  },
+  {
+    "id": "Q462779",
+    "name": "Medhi Benatia",
+    "country": "MA"
+  },
+  {
+    "id": "Q18428483",
+    "name": "Sofyan Amrabat",
+    "country": "MA"
+  },
+  {
+    "id": "Q26266244",
+    "name": "Noussair Mazraoui",
+    "country": "MA"
+  },
+  {
+    "id": "Q26262219",
+    "name": "Youssef En-Nesyri",
+    "country": "MA"
+  },
+  {
+    "id": "Q42010",
+    "name": "Marouane Chamakh",
+    "country": "MA"
+  },
+  {
+    "id": "Q2481331",
+    "name": "Artur Ioniță",
+    "country": "MD"
+  },
+  {
+    "id": "Q15924139",
+    "name": "Alexei Koșelev",
+    "country": "MD"
+  },
+  {
+    "id": "Q24450818",
+    "name": "Ion Nicolaescu",
+    "country": "MD"
+  },
+  {
+    "id": "Q1334302",
+    "name": "Serghei Cleșcenco",
+    "country": "MD"
+  },
+  {
+    "id": "Q2478694",
+    "name": "Gheorghe Andronic",
+    "country": "MD"
+  },
+  {
+    "id": "Q211849",
+    "name": "Vazha Tarkhnishvili",
+    "country": "MD"
+  },
+  {
+    "id": "Q15131481",
+    "name": "Henrique Luvannor",
+    "country": "MD"
+  },
+  {
+    "id": "Q16230083",
+    "name": "Cătălin Carp",
+    "country": "MD"
+  },
+  {
+    "id": "Q294541",
+    "name": "Stevan Jovetić",
+    "country": "ME"
+  },
+  {
+    "id": "Q192505",
+    "name": "Mirko Vučinić",
+    "country": "ME"
+  },
+  {
+    "id": "Q219884",
+    "name": "Stefan Savić",
+    "country": "ME"
+  },
+  {
+    "id": "Q944607",
+    "name": "Igor Burzanović",
+    "country": "ME"
+  },
+  {
+    "id": "Q16234793",
+    "name": "Adam Marušić",
+    "country": "ME"
+  },
+  {
+    "id": "Q442347",
+    "name": "Andrija Delibašić",
+    "country": "ME"
+  },
+  {
+    "id": "Q42673059",
+    "name": "Matija Sarkic",
+    "country": "ME"
+  },
+  {
+    "id": "Q13563769",
+    "name": "Uroš Đurđević",
+    "country": "ME"
+  },
+  {
+    "id": "Q436247",
+    "name": "Jérémy Morel",
+    "country": "MG"
+  },
+  {
+    "id": "Q2017930",
+    "name": "Anicet Andrianantenaina",
+    "country": "MG"
+  },
+  {
+    "id": "Q24005769",
+    "name": "Rayan Raveloson",
+    "country": "MG"
+  },
+  {
+    "id": "Q238163",
+    "name": "Goran Pandev",
+    "country": "MK"
+  },
+  {
+    "id": "Q26460",
+    "name": "Boban Babunski",
+    "country": "MK"
+  },
+  {
+    "id": "Q252304",
+    "name": "Stevica Ristić",
+    "country": "MK"
+  },
+  {
+    "id": "Q464412",
+    "name": "Goce Sedloski",
+    "country": "MK"
+  },
+  {
+    "id": "Q5231014",
+    "name": "David Babunski",
+    "country": "MK"
+  },
+  {
+    "id": "Q25409292",
+    "name": "Eljif Elmas",
+    "country": "MK"
+  },
+  {
+    "id": "Q486762",
+    "name": "Blazhe Ilijoski",
+    "country": "MK"
+  },
+  {
+    "id": "Q311362",
+    "name": "Darko Pančev",
+    "country": "MK"
+  },
+  {
+    "id": "Q191080",
+    "name": "Seydou Keita",
+    "country": "ML"
+  },
+  {
+    "id": "Q216557",
+    "name": "Mohamed Sissoko",
+    "country": "ML"
+  },
+  {
+    "id": "Q22683033",
+    "name": "Yves Bissouma",
+    "country": "ML"
+  },
+  {
+    "id": "Q26220864",
+    "name": "Amadou Haidara",
+    "country": "ML"
+  },
+  {
+    "id": "Q15906939",
+    "name": "Hamary Traoré",
+    "country": "ML"
+  },
+  {
+    "id": "Q13427925",
+    "name": "Abdoulaye Doucouré",
+    "country": "ML"
+  },
+  {
+    "id": "Q47490408",
+    "name": "Cheick Doucouré",
+    "country": "ML"
+  },
+  {
+    "id": "Q250978",
+    "name": "Djimi Traoré",
+    "country": "ML"
+  },
+  {
+    "id": "Q18206847",
+    "name": "Aboubakar Kamara",
+    "country": "MR"
+  },
+  {
+    "id": "Q21004708",
+    "name": "Aly Abeid",
+    "country": "MR"
+  },
+  {
+    "id": "Q988596",
+    "name": "El Hadji Ba",
+    "country": "MR"
+  },
+  {
+    "id": "Q304677",
+    "name": "Suliman Doukara",
+    "country": "MR"
+  },
+  {
+    "id": "Q304222",
+    "name": "Michael Mifsud",
+    "country": "MT"
+  },
+  {
+    "id": "Q522722",
+    "name": "André Schembri",
+    "country": "MT"
+  },
+  {
+    "id": "Q56043334",
+    "name": "Teddy Teuma",
+    "country": "MT"
+  },
+  {
+    "id": "Q951577",
+    "name": "Carmel Busuttil",
+    "country": "MT"
+  },
+  {
+    "id": "Q44225",
+    "name": "John Hutchinson",
+    "country": "MT"
+  },
+  {
+    "id": "Q680512",
+    "name": "Justin Haber",
+    "country": "MT"
+  },
+  {
+    "id": "Q745555",
+    "name": "Gilbert Agius",
+    "country": "MT"
+  },
+  {
+    "id": "Q505143",
+    "name": "Andrew Hogg",
+    "country": "MT"
+  },
+  {
+    "id": "Q3241452",
+    "name": "Lindsay Rose",
+    "country": "MU"
+  },
+  {
+    "id": "Q692568",
+    "name": "Jacques-Désiré Périatambée",
+    "country": "MU"
+  },
+  {
+    "id": "Q25713986",
+    "name": "Gary Noël",
+    "country": "MU"
+  },
+  {
+    "id": "Q24450597",
+    "name": "Tabitha Chawinga",
+    "country": "MW"
+  },
+  {
+    "id": "Q107708356",
+    "name": "Asimenye Simwaka",
+    "country": "MW"
+  },
+  {
+    "id": "Q2700603",
+    "name": "Moses Chavula",
+    "country": "MW"
+  },
+  {
+    "id": "Q165125",
+    "name": "Javier Hernández",
+    "country": "MX"
+  },
+  {
+    "id": "Q215522",
+    "name": "Guillermo Ochoa",
+    "country": "MX"
+  },
+  {
+    "id": "Q186330",
+    "name": "Rafael Márquez",
+    "country": "MX"
+  },
+  {
+    "id": "Q47950",
+    "name": "Carlos Vela",
+    "country": "MX"
+  },
+  {
+    "id": "Q562337",
+    "name": "Giovani dos Santos",
+    "country": "MX"
+  },
+  {
+    "id": "Q194311",
+    "name": "Javier Aguirre",
+    "country": "MX"
+  },
+  {
+    "id": "Q1925465",
+    "name": "Raúl Jiménez",
+    "country": "MX"
+  },
+  {
+    "id": "Q19364",
+    "name": "Andrés Guardado",
+    "country": "MX"
+  },
+  {
+    "id": "Q1943172",
+    "name": "Mokhtar Dahari",
+    "country": "MY"
+  },
+  {
+    "id": "Q18426129",
+    "name": "Dion Cools",
+    "country": "MY"
+  },
+  {
+    "id": "Q2744475",
+    "name": "Ignacio Insa Bohigues",
+    "country": "MY"
+  },
+  {
+    "id": "Q26898381",
+    "name": "La’Vere Corbin-Ong",
+    "country": "MY"
+  },
+  {
+    "id": "Q1144041",
+    "name": "Mohd Safee Mohd Sali",
+    "country": "MY"
+  },
+  {
+    "id": "Q21622092",
+    "name": "Mohd Faisal Abdul Halim",
+    "country": "MY"
+  },
+  {
+    "id": "Q68224510",
+    "name": "Luqman Hakim Shamsudin",
+    "country": "MY"
+  },
+  {
+    "id": "Q228807",
+    "name": "Maria Mutola",
+    "country": "MZ"
+  },
+  {
+    "id": "Q24451748",
+    "name": "Reinildo Mandava",
+    "country": "MZ"
+  },
+  {
+    "id": "Q1750375",
+    "name": "Mexer",
+    "country": "MZ"
+  },
+  {
+    "id": "Q67671549",
+    "name": "Geny Catamo",
+    "country": "MZ"
+  },
+  {
+    "id": "Q2661492",
+    "name": "Tico-Tico",
+    "country": "MZ"
+  },
+  {
+    "id": "Q60870405",
+    "name": "Alfons Amade",
+    "country": "MZ"
+  },
+  {
+    "id": "Q16233912",
+    "name": "Deon Kavendji",
+    "country": "NA"
+  },
+  {
+    "id": "Q20745120",
+    "name": "Ryan Nyambe",
+    "country": "NA"
+  },
+  {
+    "id": "Q7176875",
+    "name": "Peter Shalulile",
+    "country": "NA"
+  },
+  {
+    "id": "Q16920341",
+    "name": "Oumarou Balé",
+    "country": "NE"
+  },
+  {
+    "id": "Q27243375",
+    "name": "Ali Mohamed",
+    "country": "NE"
+  },
+  {
+    "id": "Q3072427",
+    "name": "Lassina Abdoul Karim",
+    "country": "NE"
+  },
+  {
+    "id": "Q166984",
+    "name": "Mikel John Obi",
+    "country": "NG"
+  },
+  {
+    "id": "Q25253293",
+    "name": "Victor Osimhen",
+    "country": "NG"
+  },
+  {
+    "id": "Q401418",
+    "name": "Ahmed Musa",
+    "country": "NG"
+  },
+  {
+    "id": "Q202410",
+    "name": "Yakubu",
+    "country": "NG"
+  },
+  {
+    "id": "Q295637",
+    "name": "Victor Moses",
+    "country": "NG"
+  },
+  {
+    "id": "Q207548",
+    "name": "Obafemi Martins",
+    "country": "NG"
+  },
+  {
+    "id": "Q21091691",
+    "name": "Alex Iwobi",
+    "country": "NG"
+  },
+  {
+    "id": "Q599675",
+    "name": "Nwankwo Kanu",
+    "country": "NG"
+  },
+  {
+    "id": "Q17163",
+    "name": "Johan Cruyff",
+    "country": "NL"
+  },
+  {
+    "id": "Q2339",
+    "name": "Robin van Persie",
+    "country": "NL"
+  },
+  {
+    "id": "Q43913",
+    "name": "Arjen Robben",
+    "country": "NL"
+  },
+  {
+    "id": "Q483629",
+    "name": "Marco van Basten",
+    "country": "NL"
+  },
+  {
+    "id": "Q482955",
+    "name": "Edwin van der Sar",
+    "country": "NL"
+  },
+  {
+    "id": "Q124086",
+    "name": "Wesley Sneijder",
+    "country": "NL"
+  },
+  {
+    "id": "Q185389",
+    "name": "Dennis Bergkamp",
+    "country": "NL"
+  },
+  {
+    "id": "Q45626",
+    "name": "Ruud van Nistelrooy",
+    "country": "NL"
+  },
+  {
+    "id": "Q28967995",
+    "name": "Erling Haaland",
+    "country": "NO"
+  },
+  {
+    "id": "Q18976",
+    "name": "Ole Gunnar Solskjær",
+    "country": "NO"
+  },
+  {
+    "id": "Q16902219",
+    "name": "Martin Ødegaard",
+    "country": "NO"
+  },
+  {
+    "id": "Q189827",
+    "name": "John Arne Riise",
+    "country": "NO"
+  },
+  {
+    "id": "Q13784739",
+    "name": "Alexander Sørloth",
+    "country": "NO"
+  },
+  {
+    "id": "Q192986",
+    "name": "John Carew",
+    "country": "NO"
+  },
+  {
+    "id": "Q129118",
+    "name": "Ada Hegerberg",
+    "country": "NO"
+  },
+  {
+    "id": "Q1071098",
+    "name": "Frode Johnsen",
+    "country": "NO"
+  },
+  {
+    "id": "Q124043",
+    "name": "Wynton Rufer",
+    "country": "NZ"
+  },
+  {
+    "id": "Q371040",
+    "name": "Michael McGlinchey",
+    "country": "NZ"
+  },
+  {
+    "id": "Q74548",
+    "name": "Chris Wood",
+    "country": "NZ"
+  },
+  {
+    "id": "Q208557",
+    "name": "Ryan Nelsen",
+    "country": "NZ"
+  },
+  {
+    "id": "Q215481",
+    "name": "Shane Smeltz",
+    "country": "NZ"
+  },
+  {
+    "id": "Q64031850",
+    "name": "Elijah Just",
+    "country": "NZ"
+  },
+  {
+    "id": "Q329483",
+    "name": "Ivan Vicelich",
+    "country": "NZ"
+  },
+  {
+    "id": "Q462503",
+    "name": "Tommy Smith",
+    "country": "NZ"
+  },
+  {
+    "id": "Q181046",
+    "name": "Jorge Dely Valdés",
+    "country": "PA"
+  },
+  {
+    "id": "Q2714776",
+    "name": "Jaime Penedo",
+    "country": "PA"
+  },
+  {
+    "id": "Q2499879",
+    "name": "Felipe Baloy",
+    "country": "PA"
+  },
+  {
+    "id": "Q2759958",
+    "name": "Aníbal Godoy",
+    "country": "PA"
+  },
+  {
+    "id": "Q3731469",
+    "name": "Eric Davis",
+    "country": "PA"
+  },
+  {
+    "id": "Q1457192",
+    "name": "Luis Tejada",
+    "country": "PA"
+  },
+  {
+    "id": "Q20090660",
+    "name": "Fidel Escobar",
+    "country": "PA"
+  },
+  {
+    "id": "Q2565181",
+    "name": "Román Torres",
+    "country": "PA"
+  },
+  {
+    "id": "Q108153171",
+    "name": "Joao Grimaldo",
+    "country": "PE"
+  },
+  {
+    "id": "Q107674650",
+    "name": "Percy Liza",
+    "country": "PE"
+  },
+  {
+    "id": "Q109397",
+    "name": "Claudio Pizarro",
+    "country": "PE"
+  },
+  {
+    "id": "Q156802",
+    "name": "Paolo Guerrero",
+    "country": "PE"
+  },
+  {
+    "id": "Q106956631",
+    "name": "Jhilmar Lora",
+    "country": "PE"
+  },
+  {
+    "id": "Q110321491",
+    "name": "Jesús Castillo",
+    "country": "PE"
+  },
+  {
+    "id": "Q311403",
+    "name": "Teófilo Cubillas",
+    "country": "PE"
+  },
+  {
+    "id": "Q295311",
+    "name": "Jefferson Farfán",
+    "country": "PE"
+  },
+  {
+    "id": "Q16539067",
+    "name": "David Browne",
+    "country": "PG"
+  },
+  {
+    "id": "Q11692781",
+    "name": "Daniel Joe",
+    "country": "PG"
+  },
+  {
+    "id": "Q24809835",
+    "name": "Patrick Aisa",
+    "country": "PG"
+  },
+  {
+    "id": "Q240008",
+    "name": "Phil Younghusband",
+    "country": "PH"
+  },
+  {
+    "id": "Q622022",
+    "name": "Neil Etheridge",
+    "country": "PH"
+  },
+  {
+    "id": "Q17180912",
+    "name": "Daisuke Sato",
+    "country": "PH"
+  },
+  {
+    "id": "Q19842644",
+    "name": "Gerrit Holtmann",
+    "country": "PH"
+  },
+  {
+    "id": "Q251654",
+    "name": "Ángel Guirado",
+    "country": "PH"
+  },
+  {
+    "id": "Q12321753",
+    "name": "Kevin Ray Mendoza Hansen",
+    "country": "PH"
+  },
+  {
+    "id": "Q115805434",
+    "name": "Abdullah Iqbal",
+    "country": "PK"
+  },
+  {
+    "id": "Q6932342",
+    "name": "Muhammad Adil",
+    "country": "PK"
+  },
+  {
+    "id": "Q7397653",
+    "name": "Saddam Hussain",
+    "country": "PK"
+  },
+  {
+    "id": "Q151269",
+    "name": "Robert Lewandowski",
+    "country": "PL"
+  },
+  {
+    "id": "Q188997",
+    "name": "Wojciech Szczęsny",
+    "country": "PL"
+  },
+  {
+    "id": "Q68039",
+    "name": "Zbigniew Boniek",
+    "country": "PL"
+  },
+  {
+    "id": "Q40596",
+    "name": "Łukasz Fabiański",
+    "country": "PL"
+  },
+  {
+    "id": "Q137231",
+    "name": "Arkadiusz Milik",
+    "country": "PL"
+  },
+  {
+    "id": "Q484766",
+    "name": "Tomasz Kuszczak",
+    "country": "PL"
+  },
+  {
+    "id": "Q63180",
+    "name": "Kamil Glik",
+    "country": "PL"
+  },
+  {
+    "id": "Q190651",
+    "name": "Jerzy Dudek",
+    "country": "PL"
+  },
+  {
+    "id": "Q51880273",
+    "name": "Wessam Abou Ali",
+    "country": "PS"
+  },
+  {
+    "id": "Q58008560",
+    "name": "Oday Dabbagh",
+    "country": "PS"
+  },
+  {
+    "id": "Q6110097",
+    "name": "Ataa Jaber",
+    "country": "PS"
+  },
+  {
+    "id": "Q11571",
+    "name": "Cristiano Ronaldo",
+    "country": "PT"
+  },
+  {
+    "id": "Q162043",
+    "name": "Eusébio",
+    "country": "PT"
+  },
+  {
+    "id": "Q483145",
+    "name": "Luís Figo",
+    "country": "PT"
+  },
+  {
+    "id": "Q485697",
+    "name": "Pepe",
+    "country": "PT"
+  },
+  {
+    "id": "Q482947",
+    "name": "Nani",
+    "country": "PT"
+  },
+  {
+    "id": "Q19518278",
+    "name": "Diogo Jota",
+    "country": "PT"
+  },
+  {
+    "id": "Q4979316",
+    "name": "Bruno Fernandes",
+    "country": "PT"
+  },
+  {
+    "id": "Q659634",
+    "name": "Deco",
+    "country": "PT"
+  },
+  {
+    "id": "Q216312",
+    "name": "José Luis Chilavert",
+    "country": "PY"
+  },
+  {
+    "id": "Q264228",
+    "name": "Francisco Arce",
+    "country": "PY"
+  },
+  {
+    "id": "Q157584",
+    "name": "Nelson Valdez",
+    "country": "PY"
+  },
+  {
+    "id": "Q213437",
+    "name": "Óscar Cardozo",
+    "country": "PY"
+  },
+  {
+    "id": "Q154623",
+    "name": "Lucas Barrios",
+    "country": "PY"
+  },
+  {
+    "id": "Q197567",
+    "name": "Guido Alvarenga",
+    "country": "PY"
+  },
+  {
+    "id": "Q1824697",
+    "name": "Ángel Ortiz",
+    "country": "PY"
+  },
+  {
+    "id": "Q1033783",
+    "name": "Gustavo Gómez",
+    "country": "PY"
+  },
+  {
+    "id": "Q21011188",
+    "name": "Almoez Ali",
+    "country": "QA"
+  },
+  {
+    "id": "Q5679556",
+    "name": "Hassan Al Haidos",
+    "country": "QA"
+  },
+  {
+    "id": "Q18705783",
+    "name": "Mohammed Muntari",
+    "country": "QA"
+  },
+  {
+    "id": "Q19882804",
+    "name": "Akram Afif",
+    "country": "QA"
+  },
+  {
+    "id": "Q602311",
+    "name": "Lucas Mendes",
+    "country": "QA"
+  },
+  {
+    "id": "Q3603354",
+    "name": "Abdelkarim Hassan",
+    "country": "QA"
+  },
+  {
+    "id": "Q3944165",
+    "name": "Saad Al Sheeb",
+    "country": "QA"
+  },
+  {
+    "id": "Q3812986",
+    "name": "Karim Boudiaf",
+    "country": "QA"
+  },
+  {
+    "id": "Q189892",
+    "name": "Gheorghe Hagi",
+    "country": "RO"
+  },
+  {
+    "id": "Q202645",
+    "name": "Adrian Mutu",
+    "country": "RO"
+  },
+  {
+    "id": "Q342698",
+    "name": "Mircea Lucescu",
+    "country": "RO"
+  },
+  {
+    "id": "Q210491",
+    "name": "Cristian Chivu",
+    "country": "RO"
+  },
+  {
+    "id": "Q221614",
+    "name": "Bogdan Lobonț",
+    "country": "RO"
+  },
+  {
+    "id": "Q197661",
+    "name": "Pavel Badea",
+    "country": "RO"
+  },
+  {
+    "id": "Q439309",
+    "name": "Costel Pantilimon",
+    "country": "RO"
+  },
+  {
+    "id": "Q476817",
+    "name": "Gabriel Popescu",
+    "country": "RO"
+  },
+  {
+    "id": "Q163564",
+    "name": "Nemanja Vidić",
+    "country": "RS"
+  },
+  {
+    "id": "Q181921",
+    "name": "Branislav Ivanović",
+    "country": "RS"
+  },
+  {
+    "id": "Q84086",
+    "name": "Aleksandar Mitrovic",
+    "country": "RS"
+  },
+  {
+    "id": "Q23762815",
+    "name": "Dušan Vlahović",
+    "country": "RS"
+  },
+  {
+    "id": "Q211451",
+    "name": "Aleksandar Kolarov",
+    "country": "RS"
+  },
+  {
+    "id": "Q192640",
+    "name": "Dejan Stanković",
+    "country": "RS"
+  },
+  {
+    "id": "Q297603",
+    "name": "Nemanja Matić",
+    "country": "RS"
+  },
+  {
+    "id": "Q16979983",
+    "name": "Luka Jović",
+    "country": "RS"
+  },
+  {
+    "id": "Q47230",
+    "name": "Andrey Arshavin",
+    "country": "RU"
+  },
+  {
+    "id": "Q20469",
+    "name": "Alan Dzagoev",
+    "country": "RU"
+  },
+  {
+    "id": "Q203002",
+    "name": "Igor Akinfeev",
+    "country": "RU"
+  },
+  {
+    "id": "Q201866",
+    "name": "Aleksandr Kerzhakov",
+    "country": "RU"
+  },
+  {
+    "id": "Q168029",
+    "name": "Roman Pavlyuchenko",
+    "country": "RU"
+  },
+  {
+    "id": "Q184261",
+    "name": "Yuri Zhirkov",
+    "country": "RU"
+  },
+  {
+    "id": "Q713439",
+    "name": "Artem Dzyuba",
+    "country": "RU"
+  },
+  {
+    "id": "Q213980",
+    "name": "Sergei Ignashevich",
+    "country": "RU"
+  },
+  {
+    "id": "Q55596662",
+    "name": "Djihad Bizimana",
+    "country": "RW"
+  },
+  {
+    "id": "Q454493",
+    "name": "Hamad Ndikumana",
+    "country": "RW"
+  },
+  {
+    "id": "Q85422258",
+    "name": "Joy-Lance Mickels",
+    "country": "RW"
+  },
+  {
+    "id": "Q3945419",
+    "name": "Salem Al-Dawsari",
+    "country": "SA"
+  },
+  {
+    "id": "Q7405407",
+    "name": "Salman Al-Faraj",
+    "country": "SA"
+  },
+  {
+    "id": "Q299555",
+    "name": "Sami Al-Jaber",
+    "country": "SA"
+  },
+  {
+    "id": "Q312179",
+    "name": "Mohamed Al-Deayea",
+    "country": "SA"
+  },
+  {
+    "id": "Q446181",
+    "name": "Majed Abdullah",
+    "country": "SA"
+  },
+  {
+    "id": "Q4116187",
+    "name": "Fahad Al-Muwallad",
+    "country": "SA"
+  },
+  {
+    "id": "Q1120791",
+    "name": "Osama Hawsawi",
+    "country": "SA"
+  },
+  {
+    "id": "Q328750",
+    "name": "Yasser Al-Qahtani",
+    "country": "SA"
+  },
+  {
+    "id": "Q126436400",
+    "name": "Gessime Yassine",
+    "country": "SD"
+  },
+  {
+    "id": "Q2165909",
+    "name": "Ali Gagarin",
+    "country": "SD"
+  },
+  {
+    "id": "Q3336214",
+    "name": "Nasr El-Deen Abbas",
+    "country": "SD"
+  },
+  {
+    "id": "Q46896",
+    "name": "Zlatan Ibrahimović",
+    "country": "SE"
+  },
+  {
+    "id": "Q10560",
+    "name": "Freddie Ljungberg",
+    "country": "SE"
+  },
+  {
+    "id": "Q23759917",
+    "name": "Alexander Isak",
+    "country": "SE"
+  },
+  {
+    "id": "Q179334",
+    "name": "Henrik Larsson",
+    "country": "SE"
+  },
+  {
+    "id": "Q47075606",
+    "name": "Viktor Gyökeres",
+    "country": "SE"
+  },
+  {
+    "id": "Q218369",
+    "name": "Sven-Göran Eriksson",
+    "country": "SE"
+  },
+  {
+    "id": "Q4125587",
+    "name": "Victor Lindelöf",
+    "country": "SE"
+  },
+  {
+    "id": "Q83638",
+    "name": "Sebastian Larsson",
+    "country": "SE"
+  },
+  {
+    "id": "Q7561004",
+    "name": "Song Ui-young",
+    "country": "SG"
+  },
+  {
+    "id": "Q21622194",
+    "name": "Perry Ng",
+    "country": "SG"
+  },
+  {
+    "id": "Q1017292",
+    "name": "John Wilkinson",
+    "country": "SG"
+  },
+  {
+    "id": "Q2058682",
+    "name": "Jan Oblak",
+    "country": "SI"
+  },
+  {
+    "id": "Q213085",
+    "name": "Milivoje Novaković",
+    "country": "SI"
+  },
+  {
+    "id": "Q207127",
+    "name": "Zlatan Ljubijankič",
+    "country": "SI"
+  },
+  {
+    "id": "Q350345",
+    "name": "Nejc Pečnik",
+    "country": "SI"
+  },
+  {
+    "id": "Q361024",
+    "name": "Branko Ilić",
+    "country": "SI"
+  },
+  {
+    "id": "Q26276",
+    "name": "Klemen Lavrič",
+    "country": "SI"
+  },
+  {
+    "id": "Q26315",
+    "name": "Željko Milinovič",
+    "country": "SI"
+  },
+  {
+    "id": "Q213112",
+    "name": "Valter Birsa",
+    "country": "SI"
+  },
+  {
+    "id": "Q201825",
+    "name": "Marek Hamšík",
+    "country": "SK"
+  },
+  {
+    "id": "Q192913",
+    "name": "Martin Škrtel",
+    "country": "SK"
+  },
+  {
+    "id": "Q314093",
+    "name": "Juraj Kucka",
+    "country": "SK"
+  },
+  {
+    "id": "Q344759",
+    "name": "Ľubomír Moravčík",
+    "country": "SK"
+  },
+  {
+    "id": "Q891520",
+    "name": "Milan Škriniar",
+    "country": "SK"
+  },
+  {
+    "id": "Q47536",
+    "name": "Ľubomír Luhový",
+    "country": "SK"
+  },
+  {
+    "id": "Q510401",
+    "name": "Martin Dúbravka",
+    "country": "SK"
+  },
+  {
+    "id": "Q207403",
+    "name": "Róbert Vittek",
+    "country": "SK"
+  },
+  {
+    "id": "Q26192",
+    "name": "Steven Caulker",
+    "country": "SL"
+  },
+  {
+    "id": "Q1737891",
+    "name": "Kei Kamara",
+    "country": "SL"
+  },
+  {
+    "id": "Q27671274",
+    "name": "Mustapha Bundu",
+    "country": "SL"
+  },
+  {
+    "id": "Q4724420",
+    "name": "Alhaji Kamara",
+    "country": "SL"
+  },
+  {
+    "id": "Q130457678",
+    "name": "Abdulay Juma Bah",
+    "country": "SL"
+  },
+  {
+    "id": "Q716103",
+    "name": "Mohamed Bangura",
+    "country": "SL"
+  },
+  {
+    "id": "Q342354",
+    "name": "Andy Selva",
+    "country": "SM"
+  },
+  {
+    "id": "Q68043",
+    "name": "Massimo Bonini",
+    "country": "SM"
+  },
+  {
+    "id": "Q478513",
+    "name": "Manuel Poggiali",
+    "country": "SM"
+  },
+  {
+    "id": "Q724545",
+    "name": "Davide Gualtieri",
+    "country": "SM"
+  },
+  {
+    "id": "Q594188",
+    "name": "Aldo Simoncini",
+    "country": "SM"
+  },
+  {
+    "id": "Q1154493",
+    "name": "Matteo Vitaioli",
+    "country": "SM"
+  },
+  {
+    "id": "Q369808",
+    "name": "Danilo Rinaldi",
+    "country": "SM"
+  },
+  {
+    "id": "Q56488891",
+    "name": "Nicola Nanni",
+    "country": "SM"
+  },
+  {
+    "id": "Q209942",
+    "name": "Sadio Mané",
+    "country": "SN"
+  },
+  {
+    "id": "Q46679",
+    "name": "Idrissa Gueye",
+    "country": "SN"
+  },
+  {
+    "id": "Q296341",
+    "name": "Demba Ba",
+    "country": "SN"
+  },
+  {
+    "id": "Q27736107",
+    "name": "Édouard Mendy",
+    "country": "SN"
+  },
+  {
+    "id": "Q26522",
+    "name": "Mbaye Niang",
+    "country": "SN"
+  },
+  {
+    "id": "Q26924482",
+    "name": "Ismaïla Sarr",
+    "country": "SN"
+  },
+  {
+    "id": "Q100144350",
+    "name": "Nicolas Jackson",
+    "country": "SN"
+  },
+  {
+    "id": "Q988626",
+    "name": "El Hadji Diouf",
+    "country": "SN"
+  },
+  {
+    "id": "Q687372",
+    "name": "Ryan Donk",
+    "country": "SR"
+  },
+  {
+    "id": "Q795450",
+    "name": "Mitchell Donald",
+    "country": "SR"
+  },
+  {
+    "id": "Q889593",
+    "name": "Virgil Misidjan",
+    "country": "SR"
+  },
+  {
+    "id": "Q919421",
+    "name": "Diego Biseswar",
+    "country": "SR"
+  },
+  {
+    "id": "Q13033770",
+    "name": "Warner Hahn",
+    "country": "SR"
+  },
+  {
+    "id": "Q16069223",
+    "name": "Sean Klaiber",
+    "country": "SR"
+  },
+  {
+    "id": "Q23817858",
+    "name": "Danilho Doekhi",
+    "country": "SR"
+  },
+  {
+    "id": "Q129061",
+    "name": "Stefano Denswil",
+    "country": "SR"
+  },
+  {
+    "id": "Q167116",
+    "name": "Jaime Rodríguez Jiménez",
+    "country": "SV"
+  },
+  {
+    "id": "Q762497",
+    "name": "Mágico González",
+    "country": "SV"
+  },
+  {
+    "id": "Q3782788",
+    "name": "José María Rivas",
+    "country": "SV"
+  },
+  {
+    "id": "Q430468",
+    "name": "Mauricio Alonso Rodríguez",
+    "country": "SV"
+  },
+  {
+    "id": "Q655797",
+    "name": "Norberto Huezo",
+    "country": "SV"
+  },
+  {
+    "id": "Q641672",
+    "name": "Luis Ramírez Zapata",
+    "country": "SV"
+  },
+  {
+    "id": "Q1138843",
+    "name": "Raúl Magaña",
+    "country": "SV"
+  },
+  {
+    "id": "Q1998492",
+    "name": "Ever Hernández",
+    "country": "SV"
+  },
+  {
+    "id": "Q7089627",
+    "name": "Omar Al Somah",
+    "country": "SY"
+  },
+  {
+    "id": "Q16236257",
+    "name": "Omar Khribin",
+    "country": "SY"
+  },
+  {
+    "id": "Q20014965",
+    "name": "Ezequiel Ham",
+    "country": "SY"
+  },
+  {
+    "id": "Q6758674",
+    "name": "Mardik Mardikian",
+    "country": "SY"
+  },
+  {
+    "id": "Q100328348",
+    "name": "Aiham Ousou",
+    "country": "SY"
+  },
+  {
+    "id": "Q19518001",
+    "name": "Casimir Ninga",
+    "country": "TD"
+  },
+  {
+    "id": "Q55956377",
+    "name": "Marius Mouandilmadji",
+    "country": "TD"
+  },
+  {
+    "id": "Q83918307",
+    "name": "Ahmad Ngouyamsa",
+    "country": "TD"
+  },
+  {
+    "id": "Q386876",
+    "name": "Emmanuel Adebayor",
+    "country": "TG"
+  },
+  {
+    "id": "Q245969",
+    "name": "Kossi Agassa",
+    "country": "TG"
+  },
+  {
+    "id": "Q311163",
+    "name": "Moustapha Salifou",
+    "country": "TG"
+  },
+  {
+    "id": "Q445477",
+    "name": "Alaixys Romao",
+    "country": "TG"
+  },
+  {
+    "id": "Q353258",
+    "name": "Mohamed Kader",
+    "country": "TG"
+  },
+  {
+    "id": "Q218730",
+    "name": "Floyd Ayité",
+    "country": "TG"
+  },
+  {
+    "id": "Q380365",
+    "name": "Adekanmi Olufadé",
+    "country": "TG"
+  },
+  {
+    "id": "Q15819920",
+    "name": "Ihlas Bebou",
+    "country": "TG"
+  },
+  {
+    "id": "Q3196760",
+    "name": "Chanathip Songkrasin",
+    "country": "TH"
+  },
+  {
+    "id": "Q304901",
+    "name": "Teerasil Dangda",
+    "country": "TH"
+  },
+  {
+    "id": "Q6577868",
+    "name": "Thitipan Puangchan",
+    "country": "TH"
+  },
+  {
+    "id": "Q452596",
+    "name": "Kawin Thamsatchanan",
+    "country": "TH"
+  },
+  {
+    "id": "Q31080531",
+    "name": "Nicholas Mickelson",
+    "country": "TH"
+  },
+  {
+    "id": "Q20559270",
+    "name": "Tanaboon Kesarat",
+    "country": "TH"
+  },
+  {
+    "id": "Q6639946",
+    "name": "Sarach Yooyen",
+    "country": "TH"
+  },
+  {
+    "id": "Q19664395",
+    "name": "Tristan Do",
+    "country": "TH"
+  },
+  {
+    "id": "Q24258837",
+    "name": "Rustam Emomali",
+    "country": "TJ"
+  },
+  {
+    "id": "Q5437902",
+    "name": "Fatkhullo Fatkhuloev",
+    "country": "TJ"
+  },
+  {
+    "id": "Q496306",
+    "name": "Valeri Sarychev",
+    "country": "TJ"
+  },
+  {
+    "id": "Q557336",
+    "name": "Ruslan Mingazov",
+    "country": "TM"
+  },
+  {
+    "id": "Q2641888",
+    "name": "Wahyt Orazsähedow",
+    "country": "TM"
+  },
+  {
+    "id": "Q4063940",
+    "name": "Arslanmyrat Amanow",
+    "country": "TM"
+  },
+  {
+    "id": "Q19364807",
+    "name": "Ahmet Ataýew",
+    "country": "TM"
+  },
+  {
+    "id": "Q16636036",
+    "name": "Ferjani Sassi",
+    "country": "TN"
+  },
+  {
+    "id": "Q96755704",
+    "name": "Hannibal Mejbri",
+    "country": "TN"
+  },
+  {
+    "id": "Q2409513",
+    "name": "Youssef Msakni",
+    "country": "TN"
+  },
+  {
+    "id": "Q265654",
+    "name": "Hatem Trabelsi",
+    "country": "TN"
+  },
+  {
+    "id": "Q26405549",
+    "name": "Dylan Bronn",
+    "country": "TN"
+  },
+  {
+    "id": "Q19956607",
+    "name": "Yassine Meriah",
+    "country": "TN"
+  },
+  {
+    "id": "Q331918",
+    "name": "Radhi Jaïdi",
+    "country": "TN"
+  },
+  {
+    "id": "Q793138",
+    "name": "Aymen Mathlouthi",
+    "country": "TN"
+  },
+  {
+    "id": "Q487459",
+    "name": "Arda Turan",
+    "country": "TR"
+  },
+  {
+    "id": "Q192974",
+    "name": "Hakan Şükür",
+    "country": "TR"
+  },
+  {
+    "id": "Q763465",
+    "name": "Hakan Çalhanoğlu",
+    "country": "TR"
+  },
+  {
+    "id": "Q75857",
+    "name": "Nuri Şahin",
+    "country": "TR"
+  },
+  {
+    "id": "Q201900",
+    "name": "Rüştü Reçber",
+    "country": "TR"
+  },
+  {
+    "id": "Q44118",
+    "name": "Hamit Altıntop",
+    "country": "TR"
+  },
+  {
+    "id": "Q202569",
+    "name": "Emre Belözoğlu",
+    "country": "TR"
+  },
+  {
+    "id": "Q262203",
+    "name": "Fatih Terim",
+    "country": "TR"
+  },
+  {
+    "id": "Q192175",
+    "name": "Dwight Yorke",
+    "country": "TT"
+  },
+  {
+    "id": "Q166658",
+    "name": "Silvio Spann",
+    "country": "TT"
+  },
+  {
+    "id": "Q312983",
+    "name": "Kenwyne Jones",
+    "country": "TT"
+  },
+  {
+    "id": "Q318103",
+    "name": "Shaka Hislop",
+    "country": "TT"
+  },
+  {
+    "id": "Q445801",
+    "name": "Stern John",
+    "country": "TT"
+  },
+  {
+    "id": "Q319164",
+    "name": "Justin Hoyte",
+    "country": "TT"
+  },
+  {
+    "id": "Q3677",
+    "name": "Dennis Lawrence",
+    "country": "TT"
+  },
+  {
+    "id": "Q281713",
+    "name": "Jlloyd Samuel",
+    "country": "TT"
+  },
+  {
+    "id": "Q3303586",
+    "name": "Mbwana Samatta",
+    "country": "TZ"
+  },
+  {
+    "id": "Q17745626",
+    "name": "Amahl Pellegrino",
+    "country": "TZ"
+  },
+  {
+    "id": "Q108513776",
+    "name": "Novatus Dismas",
+    "country": "TZ"
+  },
+  {
+    "id": "Q1994240",
+    "name": "Nizar Khalfan",
+    "country": "TZ"
+  },
+  {
+    "id": "Q41244",
+    "name": "Andriy Shevchenko",
+    "country": "UA"
+  },
+  {
+    "id": "Q186691",
+    "name": "Oleh Blokhin",
+    "country": "UA"
+  },
+  {
+    "id": "Q319368",
+    "name": "Oleh Protasov",
+    "country": "UA"
+  },
+  {
+    "id": "Q310328",
+    "name": "Andriy Yarmolenko",
+    "country": "UA"
+  },
+  {
+    "id": "Q19636859",
+    "name": "Oleksandr Zinchenko",
+    "country": "UA"
+  },
+  {
+    "id": "Q44181",
+    "name": "Anatolii Tymoshchuk",
+    "country": "UA"
+  },
+  {
+    "id": "Q219976",
+    "name": "Oleksandr Shovkovskyi",
+    "country": "UA"
+  },
+  {
+    "id": "Q215297",
+    "name": "Andriy Pyatov",
+    "country": "UA"
+  },
+  {
+    "id": "Q19957755",
+    "name": "Farouk Miya",
+    "country": "UG"
+  },
+  {
+    "id": "Q740847",
+    "name": "Denis Onyango",
+    "country": "UG"
+  },
+  {
+    "id": "Q696437",
+    "name": "Ibrahim Sekagya",
+    "country": "UG"
+  },
+  {
+    "id": "Q6828319",
+    "name": "Micheal Azira",
+    "country": "UG"
+  },
+  {
+    "id": "Q20982443",
+    "name": "Robert Odongkara",
+    "country": "UG"
+  },
+  {
+    "id": "Q26251805",
+    "name": "Bevis Mugabi",
+    "country": "UG"
+  },
+  {
+    "id": "Q260725",
+    "name": "Megan Rapinoe",
+    "country": "US"
+  },
+  {
+    "id": "Q222086",
+    "name": "Mia Hamm",
+    "country": "US"
+  },
+  {
+    "id": "Q233510",
+    "name": "Alex Morgan",
+    "country": "US"
+  },
+  {
+    "id": "Q22279773",
+    "name": "Christian Pulisic",
+    "country": "US"
+  },
+  {
+    "id": "Q200785",
+    "name": "Tim Howard",
+    "country": "US"
+  },
+  {
+    "id": "Q202237",
+    "name": "Landon Donovan",
+    "country": "US"
+  },
+  {
+    "id": "Q201860",
+    "name": "Clint Dempsey",
+    "country": "US"
+  },
+  {
+    "id": "Q208425",
+    "name": "Michael Bradley",
+    "country": "US"
+  },
+  {
+    "id": "Q26517",
+    "name": "Luis Suárez",
+    "country": "UY"
+  },
+  {
+    "id": "Q261534",
+    "name": "Diego Forlán",
+    "country": "UY"
+  },
+  {
+    "id": "Q167790",
+    "name": "Edinson Cavani",
+    "country": "UY"
+  },
+  {
+    "id": "Q214903",
+    "name": "Diego Godín",
+    "country": "UY"
+  },
+  {
+    "id": "Q203749",
+    "name": "Fernando Muslera",
+    "country": "UY"
+  },
+  {
+    "id": "Q194107",
+    "name": "Martín Cáceres",
+    "country": "UY"
+  },
+  {
+    "id": "Q46372260",
+    "name": "Darwin Núñez",
+    "country": "UY"
+  },
+  {
+    "id": "Q18817134",
+    "name": "Rodrigo Bentancur",
+    "country": "UY"
+  },
+  {
+    "id": "Q111479885",
+    "name": "Abdukodir Khusanov",
+    "country": "UZ"
+  },
+  {
+    "id": "Q20641483",
+    "name": "Eldor Shomurodov",
+    "country": "UZ"
+  },
+  {
+    "id": "Q488893",
+    "name": "Ravshan Irmatov",
+    "country": "UZ"
+  },
+  {
+    "id": "Q117280421",
+    "name": "Abbosbek Fayzullaev",
+    "country": "UZ"
+  },
+  {
+    "id": "Q5477400",
+    "name": "Fozil Musaev",
+    "country": "UZ"
+  },
+  {
+    "id": "Q495418",
+    "name": "Server Djeparov",
+    "country": "UZ"
+  },
+  {
+    "id": "Q60043576",
+    "name": "Dostonbek Tursunov",
+    "country": "UZ"
+  },
+  {
+    "id": "Q559470",
+    "name": "Odil Ahmedov",
+    "country": "UZ"
+  },
+  {
+    "id": "Q357613",
+    "name": "Salomón Rondón",
+    "country": "VE"
+  },
+  {
+    "id": "Q210279",
+    "name": "Tomás Rincón",
+    "country": "VE"
+  },
+  {
+    "id": "Q313143",
+    "name": "Juan Arango",
+    "country": "VE"
+  },
+  {
+    "id": "Q20994432",
+    "name": "Yangel Herrera",
+    "country": "VE"
+  },
+  {
+    "id": "Q596146",
+    "name": "Roberto Rosales",
+    "country": "VE"
+  },
+  {
+    "id": "Q359179",
+    "name": "Miku",
+    "country": "VE"
+  },
+  {
+    "id": "Q2072675",
+    "name": "Josef Martínez",
+    "country": "VE"
+  },
+  {
+    "id": "Q358432",
+    "name": "José Manuel Rey",
+    "country": "VE"
+  },
+  {
+    "id": "Q460346",
+    "name": "Lê Công Vinh",
+    "country": "VN"
+  },
+  {
+    "id": "Q983685",
+    "name": "Dương Hồng Sơn",
+    "country": "VN"
+  },
+  {
+    "id": "Q7022778",
+    "name": "Nguyen Anh Duc",
+    "country": "VN"
+  },
+  {
+    "id": "Q55956044",
+    "name": "Arijanet Muric",
+    "country": "XK"
+  },
+  {
+    "id": "Q15620192",
+    "name": "Vedat Muriqi",
+    "country": "XK"
+  },
+  {
+    "id": "Q381205",
+    "name": "Albert Bunjaku",
+    "country": "XK"
+  },
+  {
+    "id": "Q42303600",
+    "name": "Edon Zhegrova",
+    "country": "XK"
+  },
+  {
+    "id": "Q16467589",
+    "name": "Arbër Zeneli",
+    "country": "XK"
+  },
+  {
+    "id": "Q1362503",
+    "name": "Erton Fejzullahu",
+    "country": "XK"
+  },
+  {
+    "id": "Q26994738",
+    "name": "Ibrahim Drešević",
+    "country": "XK"
+  },
+  {
+    "id": "Q16212864",
+    "name": "Bernard Berisha",
+    "country": "XK"
+  },
+  {
+    "id": "Q193488",
+    "name": "Steven Pienaar",
+    "country": "ZA"
+  },
+  {
+    "id": "Q214233",
+    "name": "Benni McCarthy",
+    "country": "ZA"
+  },
+  {
+    "id": "Q207647",
+    "name": "Siphiwe Tshabalala",
+    "country": "ZA"
+  },
+  {
+    "id": "Q182549",
+    "name": "Aaron Mokoena",
+    "country": "ZA"
+  },
+  {
+    "id": "Q216707",
+    "name": "Itumeleng Khune",
+    "country": "ZA"
+  },
+  {
+    "id": "Q215438",
+    "name": "Bernard Parker",
+    "country": "ZA"
+  },
+  {
+    "id": "Q214891",
+    "name": "Bongani Khumalo",
+    "country": "ZA"
+  },
+  {
+    "id": "Q105520386",
+    "name": "Jayden Adams",
+    "country": "ZA"
+  },
+  {
+    "id": "Q20810726",
+    "name": "Patson Daka",
+    "country": "ZM"
+  },
+  {
+    "id": "Q202254",
+    "name": "Emmanuel Mayuka",
+    "country": "ZM"
+  },
+  {
+    "id": "Q350278",
+    "name": "Christopher Katongo",
+    "country": "ZM"
+  },
+  {
+    "id": "Q60634124",
+    "name": "Barbra Banda",
+    "country": "ZM"
+  },
+  {
+    "id": "Q29588856",
+    "name": "Enock Mwepu",
+    "country": "ZM"
+  },
+  {
+    "id": "Q28873084",
+    "name": "Fashion Sakala",
+    "country": "ZM"
+  },
+  {
+    "id": "Q706471",
+    "name": "Kennedy Mweene",
+    "country": "ZM"
+  },
+  {
+    "id": "Q374939",
+    "name": "Jacob Mulenga",
+    "country": "ZM"
+  },
+  {
+    "id": "Q326502",
+    "name": "Benjani Mwaruwari",
+    "country": "ZW"
+  },
+  {
+    "id": "Q20981290",
+    "name": "Tino Kadewere",
+    "country": "ZW"
+  },
+  {
+    "id": "Q17492941",
+    "name": "Marvelous Nakamba",
+    "country": "ZW"
+  },
+  {
+    "id": "Q24007041",
+    "name": "Marshall Munetsi",
+    "country": "ZW"
+  },
+  {
+    "id": "Q922689",
+    "name": "Knowledge Musona",
+    "country": "ZW"
+  },
+  {
+    "id": "Q2561554",
+    "name": "Peter Ndlovu",
+    "country": "ZW"
+  },
+  {
+    "id": "Q3879966",
+    "name": "Nyasha Mushekwi",
+    "country": "ZW"
+  },
+  {
+    "id": "Q99371646",
+    "name": "Jordan Zemura",
+    "country": "ZW"
+  }
+]

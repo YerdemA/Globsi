@@ -393,7 +393,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutDataSources =>
-      'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.';
+      'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi, dil ve futbolcular: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.';
 
   @override
   String get menuNeighborPractice => 'Sınır Komşuları';
@@ -813,4 +813,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get oddNeighborNote => 'En az üç kara komşusu olan ülkeler sorulur.';
+
+  @override
+  String get menuFootball => 'Futbol';
+
+  @override
+  String get menuFootballSubtitle => 'Hangi futbolcu bu ülkenin?';
+
+  @override
+  String get footballQuestion => 'Hangisi bu ülkenin milli takımında oynadı?';
+
+  @override
+  String get footballNote =>
+      'Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata\'dan.';
 }

@@ -155,7 +155,7 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
               (
                 country: q.question.answer,
                 detail: l10n.summaryYourAnswer(
-                  optionLabel(q.mode, round.choices[i], language),
+                  optionLabel(q.mode, q.question, round.choices[i], language),
                 ),
               ),
         ],

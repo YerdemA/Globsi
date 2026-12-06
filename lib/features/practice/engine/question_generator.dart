@@ -11,6 +11,7 @@ class Question {
     required this.options,
     this.openAnswer = false,
     this.subject,
+    this.optionLabels,
   });
 
   final Country answer;
@@ -20,6 +21,10 @@ class Question {
   /// odd-neighbour question asks about [subject]; [answer] is the option
   /// that is not its neighbour).
   final Country? subject;
+
+  /// How options are shown when not by country (football: a player of
+  /// each option's country), by country id.
+  final Map<String, String>? optionLabels;
 
   /// The country the question is about: statistics and smart repetition
   /// count it.
@@ -38,6 +43,7 @@ class QuestionGenerator {
     required this.mode,
     Random? random,
     this.weight,
+    this.players = const {},
   }) : _all = countries,
        _byId = {for (final c in countries) c.id: c},
        _random = random ?? Random(),
@@ -45,7 +51,9 @@ class QuestionGenerator {
          for (final c in countries)
            if (filter.matches(c) &&
                (mode != PracticeMode.oddNeighbor ||
-                   c.neighbors.length >= optionCount - 1))
+                   c.neighbors.length >= optionCount - 1) &&
+               (mode != PracticeMode.football ||
+                   (players[c.id]?.isNotEmpty ?? false)))
              c,
        ];
 
@@ -61,6 +69,10 @@ class QuestionGenerator {
   /// Countries the filter allows to be asked about (for the odd-neighbour
   /// question: those with at least three neighbours).
   final List<Country> pool;
+
+  /// Footballer names by country id, for [PracticeMode.football]: only
+  /// countries with players are asked or offered.
+  final Map<String, List<String>> players;
 
   /// Relative chance of each country being asked (smart repetition); all
   /// equal when `null`. Must be positive.
@@ -83,8 +95,22 @@ class QuestionGenerator {
       openAnswer: true,
     ),
     PracticeMode.oddNeighbor => _oddNeighborFor(country),
+    PracticeMode.football => _footballFor(country),
     _ => Question(answer: country, options: _optionsFor(country)),
   };
+
+  /// Four countries with players; each is shown as one of its players.
+  Question _footballFor(Country country) {
+    final options = _optionsFor(country);
+    return Question(
+      answer: country,
+      options: options,
+      optionLabels: {
+        for (final o in options)
+          o.id: players[o.id]![_random.nextInt(players[o.id]!.length)],
+      },
+    );
+  }
 
   /// Three of [subject]'s neighbours and one country that is not.
   Question _oddNeighborFor(Country subject) {
@@ -147,6 +173,10 @@ class QuestionGenerator {
       for (final c in list) {
         if (chosen.length >= optionCount) return;
         if (clashes(c)) continue;
+        if (mode == PracticeMode.football &&
+            !(players[c.id]?.isNotEmpty ?? false)) {
+          continue;
+        }
         if (seen.add(c.id)) chosen.add(c);
       }
     }

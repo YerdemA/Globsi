@@ -412,7 +412,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutDataSources =>
-      'Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page.';
+      'Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency, languages and footballers: Wikidata (CC0). Details on the licenses page.';
 
   @override
   String get menuNeighborPractice => 'Neighbours';
@@ -841,4 +841,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get oddNeighborNote =>
       'Only countries with at least three land neighbours are asked.';
+
+  @override
+  String get menuFootball => 'Football';
+
+  @override
+  String get menuFootballSubtitle => 'Which player is from this country?';
+
+  @override
+  String get footballQuestion =>
+      'Who played for this country\'s national team?';
+
+  @override
+  String get footballNote =>
+      'Only countries with player data are asked. Player data from Wikidata.';
 }

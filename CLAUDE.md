@@ -82,6 +82,7 @@ test/
 ### 4.1 Kaynaklar ve lisanslar
 - **Sınırlar:** Natural Earth Admin-0, **1:50m** ölçeği (kamu malı). Geometri `map_subunits` katmanından, Golan/Abhazya/Güney Osetya iç hatları `breakaway_disputed_areas` katmanından, etiket noktaları `countries` katmanından alınır. 1:110m küçük ülkeleri içermediği için kullanılmaz.
 - **Bayraklar:** `lipis/flag-icons` SVG seti (MIT), v7.6.0. Yalnızca ihtiyaç duyulan 4x3 SVG'ler kopyalanır (`tool/copy_flags.dart`). Sette olmayan KKTC, Somaliland, Abhazya ve Güney Osetya bayrakları Wikimedia Commons'tan (kamu malı) alınıp `tool/flags_extra/` içinde tutulur.
+- **Futbolcular:** Wikidata (CC0), `tool/fetch_footballers.dart`.
 - **Ülke bilgileri:** Nüfus (ve yılı), yüzölçümü, para birimleri ve resmî diller Wikidata'dan (CC0) `tool/fetch_country_facts.dart` ile çekilir. Elle düzeltmeler `tool/country_facts_overrides.json` içindedir ve Wikidata'nın önüne geçer; diller ana dil önce sıralanır, kartta ilk 3 gösterilir.
 - Tüm kaynaklar `docs/ATTRIBUTIONS.md` dosyasında ve uygulamanın Ayarlar > Hakkında bölümünde belirtilir.
 
@@ -170,6 +171,7 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - **Haritada bul** (`find`): ülke adı verilir, kullanıcı küreye dokunup onaylar (`Question.openAnswer`, şık yok, "benzer şıklar" yok). Cevaptan sonra küre doğru ülkeye döner.
 - **Günlük meydan okuma** (`engine/daily_challenge.dart`, `daily_screen.dart`): tohum `yyyymmdd`, 4 bayrak + 3 harita + 3 başkent sorusu, şık üretimi "benzer şıklar" açık; akıllı tekrar ağırlığı kullanılmaz (herkese aynı sorular). Günde ilk sonuç saklanır (`daily` anahtarı), tekrar oynanmaz. Banner yalnızca özet ekranında olur, interstitial gösterilmez. Takvim ve günlük seri giriş ekranındadır.
 - **Soru tipleri:** Bayrak Pratiği'nde "Bayrağı tanı" (`flag`) / "Bayrağı seç" (`flagPick`, ad verilir, 2×2 bayrak; şıklar ekran okuyucuya numarayla okunur), Sınır Komşuları'nda "Tüm komşular" (`neighbors`) / "Komşu olmayan" (`oddNeighbor`: 3 komşu + 1 komşu olmayan; benzer şıklar açıkken komşunun komşusu). Seçici kurulum ekranında, son seçim `practiceType.<grup>` ile hatırlanır. `Question.asked` istatistikte sayılan ülkedir (komşu olmayan sorusunda `subject`).
+- **Futbol** (`football`): bayrak + ülke adı, şıklar dört ülkenin birer futbolcusu (`Question.optionLabels`); cevaptan sonra her oyuncunun ülkesi yazılır. Havuz yalnızca oyuncusu olan ülkeler. Veri `assets/data/footballers.json` (`tool/fetch_footballers.dart`, Wikidata P1532; düzeltmeler `tool/footballers_overrides.json`). Fotoğraf/logo yok.
 - **Sınır Komşusu Modu** (`engine/neighbor_round.dart`): kara komşusu olmayanlar sorulmaz; şık sayısı 2 × komşu (en az 4), yanlış şıklar önce komşuların komşuları, sonra en yakın ülkeler. Puan `doğru / (komşu + yanlış)`; tur skoru ve istatistikte "doğru" tam isabettir. "Benzer şıklar" bu modda yoktur.
 
 ---
@@ -216,7 +218,7 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 - Tema: Ayarlar'dan sistem/açık/koyu (`features/settings/theme_mode_provider.dart`).
 - Açılış: Android splash'ten devam eden kısa animasyon, dokununca geçilir, uygulama her başladığında oynar (`features/intro/intro_overlay.dart`). Sistem animasyonları kapalıysa atlanır.
 - Ad yazısı: `core/ui/globsi_wordmark.dart` (o harfi gezegen gibi yuvarlak, üstünde yıldız; ek yazı tipi yok).
-- Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Günlük Meydan Okuma, Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
+- Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Günlük Meydan Okuma, Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları, Futbol) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
 - Tüm metinler ARB dosyalarından gelir. Koda sabit Türkçe/İngilizce metin yazılmaz.
 - Ülke adı sıralaması dile göre yapılır (Türkçe sıralamada Ç, Ğ, İ, Ö, Ş, Ü doğru konumda olmalı). Dart'ta yerel collation olmadığı için `core/data/name_collation.dart` kullanılır.
 - Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir.
@@ -247,6 +249,7 @@ flutter analyze
 flutter test
 dart run tool/build_geo_data.dart
 dart run tool/fetch_country_facts.dart   # ağ gerekir; Wikidata
+dart run tool/fetch_footballers.dart     # ağ gerekir; Wikidata
 flutter gen-l10n
 flutter run --release
 flutter build appbundle --release

@@ -3,6 +3,7 @@ import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
+import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
@@ -36,6 +37,14 @@ class QuestionView extends StatelessWidget {
     final question = state.current;
     final answer = question.answer;
     final choice = state.currentChoice;
+
+    // Footballers get their country once answered.
+    String answeredLabel(Question question, Country option) {
+      final label = optionLabel(mode, question, option, language);
+      return mode == PracticeMode.football && choice != null
+          ? '$label · ${option.name.resolve(language)}'
+          : label;
+    }
 
     OptionFeedback feedbackFor(String id) {
       if (choice == null) return OptionFeedback.none;
@@ -75,7 +84,7 @@ class QuestionView extends StatelessWidget {
           ),
         ),
       ),
-      PracticeMode.capital => Center(
+      PracticeMode.capital || PracticeMode.football => Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -147,6 +156,7 @@ class QuestionView extends StatelessWidget {
               PracticeMode.capital => l10n.capitalQuestion,
               PracticeMode.flagPick => l10n.flagPickQuestion,
               PracticeMode.oddNeighbor => l10n.oddNeighborQuestion,
+              PracticeMode.football => l10n.footballQuestion,
               _ => l10n.flagQuestion,
             },
             style: theme.textTheme.titleLarge,
@@ -188,7 +198,7 @@ class QuestionView extends StatelessWidget {
                   for (final option in question.options)
                     OptionButton(
                       key: ValueKey(option.id),
-                      label: optionLabel(mode, option, language),
+                      label: answeredLabel(question, option),
                       feedback: feedbackFor(option.id),
                       onPressed: choice == null
                           ? () => onAnswer(option.id)
@@ -201,7 +211,9 @@ class QuestionView extends StatelessWidget {
                         ? l10n.answerCorrect
                         : mode == PracticeMode.flagPick
                         ? l10n.flagPickWrong(choice.name.resolve(language))
-                        : l10n.answerWrong(optionLabel(mode, answer, language)),
+                        : l10n.answerWrong(
+                            optionLabel(mode, question, answer, language),
+                          ),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: state.isCurrentCorrect
@@ -232,12 +244,18 @@ class QuestionView extends StatelessWidget {
   }
 }
 
-/// How an option is written: the capital in capital practice, otherwise
-/// the country name.
-String optionLabel(PracticeMode mode, Country country, String language) =>
-    mode == PracticeMode.capital
-    ? country.capital.resolve(language)
-    : country.name.resolve(language);
+/// How an option of [question] is written: its own label (a footballer),
+/// the capital in capital practice, otherwise the country name.
+String optionLabel(
+  PracticeMode mode,
+  Question question,
+  Country country,
+  String language,
+) =>
+    question.optionLabels?[country.id] ??
+    (mode == PracticeMode.capital
+        ? country.capital.resolve(language)
+        : country.name.resolve(language));
 
 /// Four flags to choose from (2 × 2). Options are announced by number so
 /// screen readers do not give the answer away; names appear once answered.

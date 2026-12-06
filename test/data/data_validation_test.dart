@@ -118,6 +118,45 @@ void main() {
     });
   });
 
+  group('footballers.json', () {
+    final players = (jsonDecode(
+      File('assets/data/footballers.json').readAsStringSync(),
+    ) as List).cast<Map<String, Object?>>();
+    final perCountry = <String, int>{};
+    for (final p in players) {
+      perCountry.update(
+        p['country']! as String,
+        (n) => n + 1,
+        ifAbsent: () => 1,
+      );
+    }
+
+    test('every player has a known country, an id and a Latin name', () {
+      final latin = RegExp(r"^[A-Za-zÀ-ɏḀ-ỿ' .\-’]+$");
+      for (final p in players) {
+        expect(ids, contains(p['country']), reason: '$p');
+        expect(p['id'], matches(RegExp(r'^Q\d+$')), reason: '$p');
+        expect(p['name'], matches(latin), reason: '$p');
+      }
+    });
+
+    test('no name or player twice', () {
+      final names = players.map((p) => p['name']).toList();
+      expect(names.toSet(), hasLength(names.length));
+      final idsSeen = players.map((p) => p['id']).toList();
+      expect(idsSeen.toSet(), hasLength(idsSeen.length));
+    });
+
+    test('at least 100 countries, each with 3 to 10 players', () {
+      expect(perCountry.length, greaterThanOrEqualTo(100));
+      for (final MapEntry(:key, :value) in perCountry.entries) {
+        expect(value, inInclusiveRange(3, 10), reason: key);
+      }
+      // The United Kingdom has no national team of its own.
+      expect(perCountry, isNot(contains('GB')));
+    });
+  });
+
   group('flags', () {
     test('each flag file is named after its country code', () {
       for (final c in countries) {

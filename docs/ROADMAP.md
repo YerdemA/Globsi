@@ -211,13 +211,15 @@ Benzer uygulamaların kullanıcıyı geri getiren özellikleri. Hepsi cihazda ç
 
 ## Aşama 12 — Futbol Modu
 Bir bayrak gösterilir, kullanıcı 4 futbolcudan hangisinin o ülkenin milli takımında oynadığını bulur.
-- [ ] Veri: `assets/data/footballers.json` (ad, milli takım ülke kodu, isteğe bağlı mevki). Ülke başına 3–10 tanınmış oyuncu, elle seçilir.
+- [x] Veri: `assets/data/footballers.json` (ad, milli takım ülke kodu, isteğe bağlı mevki). Ülke başına 3–10 tanınmış oyuncu, elle seçilir.
   - Kaynak: Wikidata (CC0). Gerekirse Wikidata'dan aday listesi çeken bir `tool/` betiği yazılır ve son liste elle ayıklanır.
   - **Fotoğraf ve kulüp/federasyon logoları kullanılmaz** (telif ve marka hakkı). Yalnızca isim kullanılır.
-- [ ] Ölçüt: oyuncunun temsil ettiği milli takım esas alınır, doğum yeri değil (ör. çifte vatandaşlar).
-- [ ] Havuz yalnızca oyuncusu olan ülkelerden oluşur (FIFA üyesi olmayan KKTC, Abhazya, Somaliland vb. doğal olarak dışarıda kalır). Yanlış şıklar diğer ülkelerin oyuncularıdır; "benzer şıklar" açıkken aynı kıtadan seçilir.
-- [ ] Mevcut motor, filtreler, tur özeti ve istatistik
-- [ ] Veri doğrulama testi: her oyuncunun ülke kodu geçerli, aynı isim iki kez yok
+- [x] Ölçüt: oyuncunun temsil ettiği milli takım esas alınır, doğum yeri değil (ör. çifte vatandaşlar).
+- [x] Havuz yalnızca oyuncusu olan ülkelerden oluşur (FIFA üyesi olmayan KKTC, Abhazya, Somaliland vb. doğal olarak dışarıda kalır). Yanlış şıklar diğer ülkelerin oyuncularıdır; "benzer şıklar" açıkken aynı kıtadan seçilir.
+- [x] Mevcut motor, filtreler, tur özeti ve istatistik
+- [x] Veri doğrulama testi: her oyuncunun ülke kodu geçerli, aynı isim iki kez yok
+
+> Durum (2026-12-06): Tamam. `tool/fetch_footballers.dart` Wikidata'dan "spor için ülke" (P1532) ile çeker; ülke başına Wikipedia dil sayısına göre en tanınmış 8 oyuncu (az oyunculu ülkelerde eşik düşer, en az 3). Birden çok ülkesi olan, Latin harfli adı olmayan ve Amerikan futbolu oyuncusu olarak da işaretli kişiler elenir. Sonuç: 156 ülke, 1065 oyuncu. Birleşik Krallık dışarıda (tek milli takımı yok). Liste otomatik seçildi; elle göz atılması kullanıcıya bırakıldı. Mevki bilgisi eklenmedi.
 
 **Kabul:** En az 100 ülke için oyuncu verisi var, tüm filtre kombinasyonlarında tur tamamlanıyor, kaynaklar `ATTRIBUTIONS.md`'de.
 

@@ -7,6 +7,7 @@ import 'package:globsi/core/data/country.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
+import 'package:globsi/features/practice/football_data.dart';
 
 void main() {
   final countries = [
@@ -244,6 +245,52 @@ void main() {
         }
       }
       expect(lookAlikes, greaterThan(0));
+    });
+
+    test('football: options are countries with players, shown by name', () {
+      final players = parseFootballers(
+        File('assets/data/footballers.json').readAsStringSync(),
+      );
+      for (final similar in [true, false]) {
+        final g = QuestionGenerator(
+          countries: countries,
+          filter: PracticeFilter(similarChoices: similar),
+          mode: PracticeMode.football,
+          random: Random(2),
+          players: players,
+        );
+        expect(g.pool.length, players.length);
+        // Every filter combination still gives a full set of options.
+        for (final continent in Continent.values) {
+          for (final difficulty in DifficultyFilter.values) {
+            final filtered = QuestionGenerator(
+              countries: countries,
+              filter: PracticeFilter(
+                continents: {continent},
+                difficulty: difficulty,
+                similarChoices: similar,
+              ),
+              mode: PracticeMode.football,
+              random: Random(5),
+              players: players,
+            );
+            for (final q in filtered.generateRound()) {
+              expect(q.options.map((o) => o.id).toSet(), hasLength(4));
+              expect(players, contains(q.answer.id));
+            }
+          }
+        }
+        for (var i = 0; i < 20; i++) {
+          for (final q in g.generateRound()) {
+            final labels = q.optionLabels!;
+            expect(labels.keys.toSet(), q.options.map((o) => o.id).toSet());
+            expect(labels.values.toSet(), hasLength(4));
+            for (final o in q.options) {
+              expect(players[o.id], contains(labels[o.id]));
+            }
+          }
+        }
+      }
     });
 
     test('capital options never share a capital name', () {

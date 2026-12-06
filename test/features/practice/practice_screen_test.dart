@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/find_question_view.dart';
+import 'package:globsi/features/practice/football_data.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/practice_screen.dart';
 import 'package:globsi/features/practice/practice_variants_screen.dart';
@@ -46,6 +48,11 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         countryCatalogProvider.overrideWith((ref) => catalog),
         globeGeometryProvider.overrideWith((ref) => geometry),
+        footballersProvider.overrideWith(
+          (ref) => parseFootballers(
+            File('assets/data/footballers.json').readAsStringSync(),
+          ),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -271,6 +278,39 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('Question 2 of 10'), findsOneWidget);
+  });
+
+  testWidgets('football: players as options, their country once answered', (
+    tester,
+  ) async {
+    await pumpPractice(tester, PracticeMode.football);
+    expect(
+      find.textContaining('Only countries with player data are asked.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text("Who played for this country's national team?"),
+      findsOneWidget,
+    );
+    final labels = [
+      for (final b in tester.widgetList<OptionButton>(
+        find.byType(OptionButton),
+      ))
+        b.label,
+    ];
+    final names = {for (final c in catalog.countries) c.name.en};
+    expect(labels.any(names.contains), isFalse);
+    await answerFirst(tester);
+    // After answering each player shows the country they played for.
+    final answered = [
+      for (final b in tester.widgetList<OptionButton>(
+        find.byType(OptionButton),
+      ))
+        b.label,
+    ];
+    expect(answered.every((l) => l.contains(' · ')), isTrue);
   });
 
   testWidgets('capital practice names capitals', (tester) async {

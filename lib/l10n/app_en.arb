@@ -112,7 +112,7 @@
   "settingsAbout": "About",
   "privacyPolicy": "Privacy policy",
   "aboutDescription": "Explore the globe, learn flags and test yourself with map and flag practice. Globsi works offline; ads use a connection.",
-  "aboutDataSources": "Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page.",
+  "aboutDataSources": "Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency, languages and footballers: Wikidata (CC0). Details on the licenses page.",
   "menuNeighborPractice": "Neighbours",
   "menuNeighborPracticeSubtitle": "Which countries share its border?",
   "neighborQuestion": "Pick its land neighbours",
@@ -221,5 +221,9 @@
   "oddNeighborQuestion": "Which is not a neighbour of this country?",
   "flagOption": "Flag {number}",
   "flagPickWrong": "Wrong. You picked the flag of {name}.",
-  "oddNeighborNote": "Only countries with at least three land neighbours are asked."
+  "oddNeighborNote": "Only countries with at least three land neighbours are asked.",
+  "menuFootball": "Football",
+  "menuFootballSubtitle": "Which player is from this country?",
+  "footballQuestion": "Who played for this country's national team?",
+  "footballNote": "Only countries with player data are asked. Player data from Wikidata."
 }

@@ -773,7 +773,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutDataSources.
   ///
   /// In tr, this message translates to:
-  /// **'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.'**
+  /// **'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi, dil ve futbolcular: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.'**
   String get aboutDataSources;
 
   /// No description provided for @menuNeighborPractice.
@@ -1429,6 +1429,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'En az üç kara komşusu olan ülkeler sorulur.'**
   String get oddNeighborNote;
+
+  /// No description provided for @menuFootball.
+  ///
+  /// In tr, this message translates to:
+  /// **'Futbol'**
+  String get menuFootball;
+
+  /// No description provided for @menuFootballSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi futbolcu bu ülkenin?'**
+  String get menuFootballSubtitle;
+
+  /// No description provided for @footballQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisi bu ülkenin milli takımında oynadı?'**
+  String get footballQuestion;
+
+  /// No description provided for @footballNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata\'dan.'**
+  String get footballNote;
 }
 
 class _AppLocalizationsDelegate
