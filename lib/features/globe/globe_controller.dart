@@ -55,6 +55,12 @@ class GlobeController extends ChangeNotifier {
     camera = camera.zoomedBy(factor);
   }
 
+  /// Zooms keeping unit-disk point ([x], [y]) fixed on screen.
+  void zoomAbout(double factor, double x, double y) {
+    stop();
+    camera = camera.zoomedAbout(factor, x, y);
+  }
+
   /// Continues a drag released at [vx], [vy] pixels per second.
   void fling(double vx, double vy, double radius) {
     stop();

@@ -6,7 +6,8 @@ import 'package:globsi/features/globe/globe_labels.dart';
 import 'package:globsi/features/globe/globe_painter.dart';
 import 'package:globsi/features/globe/globe_paths.dart';
 
-/// Interactive globe: drag to rotate (with inertia), pinch to zoom, tap to
+/// Interactive globe: drag to rotate (with inertia), pinch to zoom (around
+/// the fingers), tap to
 /// pick a country.
 class GlobeView extends StatefulWidget {
   const new({
@@ -64,7 +65,8 @@ class _GlobeViewState extends State<GlobeView> {
     _pointers = details.pointerCount;
     final controller = widget.controller;
     if (details.scale != _lastScale) {
-      controller.zoomBy(details.scale / _lastScale);
+      final (x, y) = _layout.toDisk(details.localFocalPoint);
+      controller.zoomAbout(details.scale / _lastScale, x, y);
       _lastScale = details.scale;
     }
     final delta = details.focalPointDelta;

@@ -52,6 +52,27 @@ class GlobeCamera {
 
   GlobeCamera zoomedBy(double factor) => withZoom(zoom * factor);
 
+  /// Zooms by [factor] while the surface point under unit-disk point
+  /// ([x], [y]) stays at the same place on screen (e.g. between two
+  /// pinching fingers). Off the globe, this is a plain [zoomedBy].
+  GlobeCamera zoomedAbout(double factor, double x, double y) {
+    final anchor = projection.invert(x, y);
+    var next = zoomedBy(factor);
+    if (anchor == null) return next;
+    final (lat, lon) = anchor;
+    // The focal point's disk coordinates at the new zoom.
+    final ratio = next.zoom / zoom;
+    final tx = x / ratio;
+    final ty = y / ratio;
+    // Dragging is linear only near the center, so refine a few times.
+    for (var i = 0; i < 4; i++) {
+      final (px, py, pz) = next.projection.project(lat, lon);
+      if (pz < 0) break;
+      next = next.dragged(tx - px, py - ty);
+    }
+    return next;
+  }
+
   GlobeCamera withZoom(double value) => GlobeCamera(
     centerLat: centerLat,
     centerLon: centerLon,

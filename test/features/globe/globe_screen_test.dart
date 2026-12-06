@@ -72,4 +72,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Türkiye'), findsNothing);
   });
+
+  testWidgets('searching a country selects it on the globe', (tester) async {
+    await pumpScreen(tester);
+    await tester.tap(find.byTooltip('Ülke ara'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'isvic');
+    await tester.pumpAndSettle();
+    expect(find.text('İsviçre'), findsOneWidget);
+
+    await tester.tap(find.text('İsviçre'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('İsviçre'), findsOneWidget);
+    expect(find.textContaining('Bern', findRichText: true), findsOneWidget);
+  });
 }

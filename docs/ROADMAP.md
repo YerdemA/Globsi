@@ -118,10 +118,10 @@ Tüm yeni modlar için geçerli kurallar:
 
 ## Aşama 8 — Hızlı iyileştirmeler
 Eski fikir havuzundan, az iş gerektiren ve her kullanıcının fark edeceği maddeler.
-- [ ] Pratik filtrelerinin hatırlanması (`shared_preferences`)
-- [ ] Kart destesinin karışık başlaması (şu an hep Abhazya ile başlıyor)
-- [ ] İki parmakla yakınlaştırmanın parmakların ortasına göre olması
-- [ ] Keşfet'te ülke arama: yazınca öneri listesi çıkar, seçilince `focusOn` ve bilgi kartı açılır. TalkBack kullanıcıları için de alternatif olur.
+- [x] Pratik filtrelerinin hatırlanması (`shared_preferences`, mod başına)
+- [x] Kart destesinin karışık başlaması (şu an hep Abhazya ile başlıyor)
+- [x] İki parmakla yakınlaştırmanın parmakların ortasına göre olması (`GlobeCamera.zoomedAbout`)
+- [x] Keşfet'te ülke arama (`core/data/country_search.dart`, `core/ui/country_search_delegate.dart`): yazınca öneri listesi çıkar, seçilince `focusOn` ve bilgi kartı açılır. TalkBack kullanıcıları için de alternatif olur.
 - [ ] Bilgi kartına nüfus, yüzölçümü, para birimi ve resmî dil eklenmesi (`countries.json` yeni alanları; kaynak kamu malı veya CC0 olmalı, ör. Wikidata; `ATTRIBUTIONS.md`'ye işlenir). Ekip modundaki sorulara cevap verirken de işe yarar.
 
 **Kabul:** Filtreler uygulama yeniden açılınca korunuyor. Pinch'te parmak altındaki nokta yerinde kalıyor. Aramayla 202 ülkenin hepsine ulaşılabiliyor ve sıralama/eşleşme Türkçe karakterlerde doğru (ör. "isvic" yazınca "İsviçre" bulunuyor).
@@ -234,6 +234,7 @@ Bir bayrak gösterilir, kullanıcı 4 futbolcudan hangisinin o ülkenin milli ta
 - [ ] Profil modunda ölçüm: açılış süresi, küre sürükleme, yeni modlar. Orta segment cihazda 60 fps hedefi korunuyor mu?
 - [ ] Bellek: uzun oturumda bayrak önbelleği ve `GlobePathCache` büyümesi
 - [ ] `flutter pub outdated` ve bağımlılık güncellemeleri; Flutter stable sürüm yükseltmesi
+- [ ] Flutter 3.50 ile gelen kullanımdan kaldırma uyarıları: `package:flutter/material.dart` ve `Global*Localizations` artık `material_ui` / `cupertino_ui` paketlerine taşınıyor (`flutter analyze` ~64 info). Geçiş tek seferde yapılır.
 
 **Güvenlik ve gizlilik**
 - [ ] Release derlemede `--obfuscate --split-debug-info` (sembol dosyaları repoya girmez, yedeklenir)

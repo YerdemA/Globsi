@@ -5,13 +5,17 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-06_
 
 ## Önceki adım
-**Aşama 7 — Yayın materyalleri.** Mağaza görselleri ve gizlilik politikası yenilendi. Yeni logo, tema ayarı, açılış animasyonu ve kürede ülke adları eklendi (commit `0ee6f68`, `786c841`).
+**Yol haritası yenilendi** (Aşama 8–16), `DURUM.md` eklendi. Çalışma dalı: `v1.1-dev`.
 
 ## Şu an
-**Yol haritası yenilendi.** v1.1 ve sonrası için Aşama 8–16 planlandı: hızlı iyileştirmeler, Sınır Komşusu Modu, Ekip Modu, öğrenmeyi derinleştirme, Futbol Modu, erişilebilirlik, optimizasyon/güvenlik, Play Store kapalı test ve web yayını. Aşama 6 ve 7'nin açık maddeleri (gerçek reklam ID testi, Play Console girişleri, kapalı test) Aşama 15'e taşındı.
+**Aşama 8 — Hızlı iyileştirmeler.** Tamamlananlar: filtrelerin mod başına hatırlanması, karışık başlayan kart destesi, parmakların ortasına göre yakınlaştırma, Keşfet'te ülke arama (TR/EN, Türkçe karakter duyarsız).
 
 ## Sonraki adım
-**Aşama 8 — Hızlı iyileştirmeler.** İlk iş: pratik filtrelerinin hatırlanması, ardından kart destesinin karışık başlaması.
+Aşama 8'in son maddesi: bilgi kartına nüfus, yüzölçümü, para birimi ve resmî dil (Wikidata, CC0). Ardından Aşama 9 — Sınır Komşusu Modu.
+
+## Notlar
+- Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
+- Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 
 ## Açık kararlar
 - Yok.

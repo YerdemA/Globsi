@@ -103,6 +103,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get zoomIn => 'Yakınlaştır';
 
   @override
+  String get searchCountries => 'Ülke ara';
+
+  @override
+  String get searchClear => 'Temizle';
+
+  @override
+  String get searchNoResults => 'Eşleşen ülke yok.';
+
+  @override
   String get zoomOut => 'Uzaklaştır';
 
   @override

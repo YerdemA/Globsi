@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/ui/country_search_delegate.dart';
 import 'package:globsi/features/globe/country_info_card.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_labels.dart';
@@ -87,6 +88,17 @@ class _GlobeScreenState extends ConsumerState<GlobeScreen>
     );
   }
 
+  Future<void> _search(CountryCatalog catalog, GlobeGeometry geometry) async {
+    final id = await showSearch<String?>(
+      context: context,
+      delegate: CountrySearchDelegate(
+        countries: catalog.countries,
+        l10n: AppLocalizations.of(context),
+      ),
+    );
+    if (id != null && mounted) _select(id, catalog, geometry);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -94,7 +106,20 @@ class _GlobeScreenState extends ConsumerState<GlobeScreen>
     final geometry = ref.watch(globeGeometryProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.menuExplore)),
+      appBar: AppBar(
+        title: Text(l10n.menuExplore),
+        actions: [
+          if ((catalog, geometry) case (
+            AsyncData(value: final catalog),
+            AsyncData(value: final geometry),
+          ))
+            IconButton(
+              icon: const Icon(Icons.search),
+              tooltip: l10n.searchCountries,
+              onPressed: () => _search(catalog, geometry),
+            ),
+        ],
+      ),
       body: switch ((catalog, geometry)) {
         (AsyncData(value: final catalog), AsyncData(value: final geometry)) =>
           _buildGlobe(catalog, geometry),

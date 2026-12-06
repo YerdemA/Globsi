@@ -25,8 +25,9 @@ class _FlashcardsViewState extends State<FlashcardsView> {
   late final Random _random = widget.random ?? Random();
   final _pages = PageController();
   Continent? _continent;
-  bool _shuffled = false;
-  int _shuffleSeed = 0;
+  // A shuffled start, so the deck does not always open on the same flag.
+  bool _shuffled = true;
+  late int _shuffleSeed = _random.nextInt(1 << 31);
   int _page = 0;
   List<Country>? _deck;
   String? _deckLanguage;

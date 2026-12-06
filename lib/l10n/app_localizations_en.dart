@@ -103,6 +103,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zoomIn => 'Zoom in';
 
   @override
+  String get searchCountries => 'Search countries';
+
+  @override
+  String get searchClear => 'Clear';
+
+  @override
+  String get searchNoResults => 'No matching countries.';
+
+  @override
   String get zoomOut => 'Zoom out';
 
   @override

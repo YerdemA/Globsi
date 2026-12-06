@@ -7,6 +7,7 @@ import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/data/country_repository.dart';
+import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/stats/practice_stats.dart';
 import 'package:globsi/core/stats/stats_service.dart';
@@ -35,7 +36,20 @@ class PracticeScreen extends ConsumerStatefulWidget {
 
 class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   late final Random _random = widget.random ?? Random();
-  PracticeFilter _filter = const PracticeFilter();
+
+  /// Filters are remembered per mode between visits.
+  String get _filterPrefKey => 'practiceFilter.${widget.mode.name}';
+
+  late PracticeFilter _filter = PracticeFilter.fromKey(
+    ref.read(sharedPreferencesProvider).getString(_filterPrefKey) ?? '',
+  );
+
+  void _setFilter(PracticeFilter filter) {
+    setState(() => _filter = filter);
+    unawaited(
+      ref.read(sharedPreferencesProvider).setString(_filterPrefKey, filter.key),
+    );
+  }
 
   /// Whether the finished round beat the previous best for its filter.
   bool _newBest = false;
@@ -200,7 +214,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       return PracticeSetupView(
         filter: _filter,
         poolSize: _generator(catalog).pool.length,
-        onChanged: (f) => setState(() => _filter = f),
+        onChanged: _setFilter,
         onStart: () => _start(catalog),
       );
     }

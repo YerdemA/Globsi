@@ -167,4 +167,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Start'), findsOneWidget);
   });
+
+  testWidgets('filters are remembered per mode', (tester) async {
+    await pumpPractice(tester, PracticeMode.flag);
+    await tester.tap(find.widgetWithText(FilterChip, 'South America'));
+    await tester.pump();
+    await tester.tap(find.text('Easy'));
+    await tester.pumpAndSettle();
+    final prefs = container.read(sharedPreferencesProvider);
+    expect(
+      prefs.getString('practiceFilter.flag'),
+      'c=south_america;d=easy;s=1',
+    );
+    expect(prefs.getString('practiceFilter.map'), isNull);
+    final shortened = find.textContaining('The round will have only');
+    expect(shortened, findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(shortened, findsOneWidget);
+  });
 }

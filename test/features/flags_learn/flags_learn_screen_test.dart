@@ -52,13 +52,12 @@ void main() {
     await tester.tap(find.text('Cards'));
     await tester.pumpAndSettle();
 
-    // First card alphabetically: Abkhazia.
+    // The deck starts shuffled, so the first country varies.
     expect(find.text('1 / 202'), findsOneWidget);
-    expect(find.text('Abkhazia'), findsNothing);
+    expect(find.textContaining('Capital: '), findsNothing);
     await tester.tap(find.text('Tap to reveal the country'));
     await tester.pumpAndSettle();
-    expect(find.text('Abkhazia'), findsOneWidget);
-    expect(find.text('Capital: Sukhumi'), findsOneWidget);
+    expect(find.textContaining('Capital: '), findsOneWidget);
 
     await tester.tap(find.byTooltip('Next'));
     await tester.pumpAndSettle();

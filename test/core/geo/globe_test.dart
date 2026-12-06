@@ -33,6 +33,25 @@ void main() {
       expect(camera.zoomedBy(0.01).zoom, GlobeCamera.minZoom);
     });
 
+    test('zoomedAbout keeps the focal point in place', () {
+      const camera = GlobeCamera(centerLat: 39, centerLon: 35, zoom: 2);
+      const x = 0.4;
+      const y = -0.3;
+      final (lat, lon) = camera.projection.invert(x, y)!;
+      final zoomed = camera.zoomedAbout(1.5, x, y);
+      expect(zoomed.zoom, closeTo(3, 1e-9));
+      final (px, py, _) = zoomed.projection.project(lat, lon);
+      // Same screen spot: disk coordinates shrink by the zoom ratio.
+      expect(px, closeTo(x / 1.5, 1e-4));
+      expect(py, closeTo(y / 1.5, 1e-4));
+
+      // At the center it is a plain zoom; off the globe too.
+      final centered = camera.zoomedAbout(2, 0, 0);
+      expect(centered.centerLat, closeTo(39, 1e-9));
+      expect(centered.centerLon, closeTo(35, 1e-9));
+      expect(camera.zoomedAbout(2, 1.2, 0).centerLon, 35);
+    });
+
     test('lerp follows the great circle and ends on the target', () {
       const a = GlobeCamera(centerLat: 0, centerLon: 170);
       const b = GlobeCamera(centerLat: 0, centerLon: -170, zoom: 4);

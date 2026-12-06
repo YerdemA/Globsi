@@ -284,6 +284,24 @@ abstract class AppLocalizations {
   /// **'Yakınlaştır'**
   String get zoomIn;
 
+  /// No description provided for @searchCountries.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülke ara'**
+  String get searchCountries;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get searchClear;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşleşen ülke yok.'**
+  String get searchNoResults;
+
   /// No description provided for @zoomOut.
   ///
   /// In tr, this message translates to:
