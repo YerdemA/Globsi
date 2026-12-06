@@ -119,6 +119,7 @@ void main() {
     expect(review.entries['flag'], hasLength(10));
     // The first round on a filter sets, but does not beat, a best score.
     expect(find.text('New best score!'), findsNothing);
+    expect(find.text('New badge: First round'), findsOneWidget);
     expect(find.text('Main menu'), findsOneWidget);
 
     await tester.tap(find.text('Play again'));

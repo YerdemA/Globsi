@@ -672,4 +672,105 @@ class AppLocalizationsTr extends AppLocalizations {
   String dailyDayOpen(String date) {
     return '$date: oynanmadı';
   }
+
+  @override
+  String get badgesTitle => 'Rozetler';
+
+  @override
+  String badgesEarned(int earned, int total) {
+    return '$earned/$total kazanıldı';
+  }
+
+  @override
+  String badgeNew(String name) {
+    return 'Yeni rozet: $name';
+  }
+
+  @override
+  String badgeProgress(int current, int target) {
+    return '$current/$target';
+  }
+
+  @override
+  String get badgeFirstRound => 'İlk tur';
+
+  @override
+  String get badgeFirstRoundDesc => 'Bir pratik turunu bitir';
+
+  @override
+  String badgeRounds(int count) {
+    return '$count tur';
+  }
+
+  @override
+  String badgeRoundsDesc(int count) {
+    return '$count pratik turu bitir';
+  }
+
+  @override
+  String badgeCorrect(int count) {
+    return '$count doğru';
+  }
+
+  @override
+  String badgeCorrectDesc(int count) {
+    return 'Toplam $count doğru cevap ver';
+  }
+
+  @override
+  String get badgePerfect => 'Kusursuz';
+
+  @override
+  String get badgePerfectDesc => 'Bir turu hatasız bitir';
+
+  @override
+  String badgeContinentFlags(String continent) {
+    return '$continent bayrakları';
+  }
+
+  @override
+  String badgeContinentFlagsDesc(String continent) {
+    return '$continent ülkelerinin hepsinin bayrağını en az bir kez doğru bil';
+  }
+
+  @override
+  String get badgeWorldFlags => 'Dünya bayrakları';
+
+  @override
+  String get badgeWorldFlagsDesc =>
+      'Tüm ülkelerin bayrağını en az bir kez doğru bil';
+
+  @override
+  String get badgeMap => 'Harita kâşifi';
+
+  @override
+  String badgeMapDesc(int count) {
+    return '$count farklı ülkeyi haritada doğru bil';
+  }
+
+  @override
+  String get badgeCapitals => 'Başkent uzmanı';
+
+  @override
+  String badgeCapitalsDesc(int count) {
+    return '$count farklı başkenti doğru bil';
+  }
+
+  @override
+  String get badgeNeighbors => 'Sınır bekçisi';
+
+  @override
+  String badgeNeighborsDesc(int count) {
+    return '$count farklı ülkenin komşularını eksiksiz bil';
+  }
+
+  @override
+  String badgeStreak(int count) {
+    return '$count günlük seri';
+  }
+
+  @override
+  String badgeStreakDesc(int count) {
+    return 'Günlük meydan okumayı $count gün üst üste tamamla';
+  }
 }

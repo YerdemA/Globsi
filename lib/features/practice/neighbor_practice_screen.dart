@@ -16,6 +16,8 @@ import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/neighbor_question_view.dart';
 import 'package:globsi/features/practice/practice_setup_view.dart';
 import 'package:globsi/features/practice/round_summary_view.dart';
+import 'package:globsi/features/stats/badge_labels.dart';
+import 'package:globsi/features/stats/badges.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -43,6 +45,9 @@ class _NeighborPracticeScreenState
   );
   NeighborRoundState? _round;
   bool _newBest = false;
+
+  /// Badges the last round earned, shown on its summary.
+  List<BadgeProgress> _newBadges = const [];
 
   bool get _playing => _round != null && !_round!.isFinished;
 
@@ -78,11 +83,13 @@ class _NeighborPracticeScreenState
     setState(() {
       _round = next;
       _newBest = false;
+      _newBadges = const [];
     });
     if (next.isFinished) unawaited(_record(next));
   }
 
   Future<void> _record(NeighborRoundState round) async {
+    final badgesBefore = ref.read(badgesProvider);
     final score = BestScore(round.perfectCount, round.length);
     final previous = await ref
         .read(statsProvider.notifier)
@@ -95,6 +102,8 @@ class _NeighborPracticeScreenState
           ],
         );
     if (!mounted) return;
+    final earned = newlyEarned(badgesBefore, ref.read(badgesProvider));
+    if (earned.isNotEmpty) setState(() => _newBadges = earned);
     _ads(
       (ads) => ads.prepareInterstitial(ref.read(statsProvider).roundsCompleted),
     );
@@ -212,6 +221,7 @@ class _NeighborPracticeScreenState
               ),
         ],
         isNewBest: _newBest,
+        newBadges: [for (final b in _newBadges) b.title(l10n)],
         onPlayAgain: () => _leaveSummary(() => _start(catalog)),
         onChangeFilters: () =>
             _leaveSummary(() => setState(() => _round = null)),

@@ -188,6 +188,7 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - Mod ve filtre kombinasyonu başına en iyi tur skoru
 - Toplam tamamlanan tur sayısı (reklam sıklığı da bunu kullanır)
 - Ayarlar'dan "İstatistikleri sıfırla" seçeneği
+- **Rozetler:** `features/stats/badges.dart` (saf) istatistik ve günlük geçmişten hesaplanır, ayrıca saklanmaz. Yeni kazanılan rozet tur özetinde gösterilir; tüm rozetler İstatistik ekranının sonunda. Sıfırlama istatistik, akıllı tekrar ve günlük geçmişi birlikte siler.
 - Hesap yok, veri cihazdan çıkmaz
 - Uygulama: `core/stats/practice_stats.dart` (saf model) + `StatsService` (Riverpod Notifier). Tüm veri `shared_preferences` içinde tek bir JSON değeri (`stats`, `version: 1`); bozuk/eski veri boş istatistikle açılır. Tur, son sorudan "Sonuçları gör"e basılınca kaydedilir. Ekran: ana menüdeki grafik ikonu → `/stats`.
 

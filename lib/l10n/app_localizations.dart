@@ -1213,6 +1213,150 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{date}: oynanmadı'**
   String dailyDayOpen(String date);
+
+  /// No description provided for @badgesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler'**
+  String get badgesTitle;
+
+  /// No description provided for @badgesEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'{earned}/{total} kazanıldı'**
+  String badgesEarned(int earned, int total);
+
+  /// No description provided for @badgeNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni rozet: {name}'**
+  String badgeNew(String name);
+
+  /// No description provided for @badgeProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{current}/{target}'**
+  String badgeProgress(int current, int target);
+
+  /// No description provided for @badgeFirstRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk tur'**
+  String get badgeFirstRound;
+
+  /// No description provided for @badgeFirstRoundDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir pratik turunu bitir'**
+  String get badgeFirstRoundDesc;
+
+  /// No description provided for @badgeRounds.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} tur'**
+  String badgeRounds(int count);
+
+  /// No description provided for @badgeRoundsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} pratik turu bitir'**
+  String badgeRoundsDesc(int count);
+
+  /// No description provided for @badgeCorrect.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} doğru'**
+  String badgeCorrect(int count);
+
+  /// No description provided for @badgeCorrectDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam {count} doğru cevap ver'**
+  String badgeCorrectDesc(int count);
+
+  /// No description provided for @badgePerfect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kusursuz'**
+  String get badgePerfect;
+
+  /// No description provided for @badgePerfectDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir turu hatasız bitir'**
+  String get badgePerfectDesc;
+
+  /// No description provided for @badgeContinentFlags.
+  ///
+  /// In tr, this message translates to:
+  /// **'{continent} bayrakları'**
+  String badgeContinentFlags(String continent);
+
+  /// No description provided for @badgeContinentFlagsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'{continent} ülkelerinin hepsinin bayrağını en az bir kez doğru bil'**
+  String badgeContinentFlagsDesc(String continent);
+
+  /// No description provided for @badgeWorldFlags.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünya bayrakları'**
+  String get badgeWorldFlags;
+
+  /// No description provided for @badgeWorldFlagsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm ülkelerin bayrağını en az bir kez doğru bil'**
+  String get badgeWorldFlagsDesc;
+
+  /// No description provided for @badgeMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harita kâşifi'**
+  String get badgeMap;
+
+  /// No description provided for @badgeMapDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} farklı ülkeyi haritada doğru bil'**
+  String badgeMapDesc(int count);
+
+  /// No description provided for @badgeCapitals.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başkent uzmanı'**
+  String get badgeCapitals;
+
+  /// No description provided for @badgeCapitalsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} farklı başkenti doğru bil'**
+  String badgeCapitalsDesc(int count);
+
+  /// No description provided for @badgeNeighbors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır bekçisi'**
+  String get badgeNeighbors;
+
+  /// No description provided for @badgeNeighborsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} farklı ülkenin komşularını eksiksiz bil'**
+  String badgeNeighborsDesc(int count);
+
+  /// No description provided for @badgeStreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} günlük seri'**
+  String badgeStreak(int count);
+
+  /// No description provided for @badgeStreakDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük meydan okumayı {count} gün üst üste tamamla'**
+  String badgeStreakDesc(int count);
 }
 
 class _AppLocalizationsDelegate

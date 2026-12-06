@@ -22,6 +22,8 @@ import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/features/practice/practice_setup_view.dart';
 import 'package:globsi/features/practice/question_view.dart';
 import 'package:globsi/features/practice/round_summary_view.dart';
+import 'package:globsi/features/stats/badge_labels.dart';
+import 'package:globsi/features/stats/badges.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -57,6 +59,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
 
   /// Whether the finished round beat the previous best for its filter.
   bool _newBest = false;
+
+  /// Badges the last round earned, shown on its summary.
+  List<BadgeProgress> _newBadges = const [];
 
   /// `null` while choosing filters.
   RoundState? _round;
@@ -94,11 +99,13 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     setState(() {
       _round = next;
       _newBest = false;
+      _newBadges = const [];
     });
     if (next.isFinished) unawaited(_record(next));
   }
 
   Future<void> _record(RoundState round) async {
+    final badgesBefore = ref.read(badgesProvider);
     final score = BestScore(round.score, round.length);
     final results = [
       for (final (i, q) in round.questions.indexed)
@@ -115,6 +122,8 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
           results: results,
         );
     if (!mounted) return;
+    final earned = newlyEarned(badgesBefore, ref.read(badgesProvider));
+    if (earned.isNotEmpty) setState(() => _newBadges = earned);
     // Preload a full-screen ad now, in case leaving the summary may show one.
     _ads(
       (ads) => ads.prepareInterstitial(ref.read(statsProvider).roundsCompleted),
@@ -235,6 +244,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
             ),
         ],
         isNewBest: _newBest,
+        newBadges: [for (final b in _newBadges) b.title(l10n)],
         onPlayAgain: () => _leaveSummary(() => _start(catalog)),
         onChangeFilters: () =>
             _leaveSummary(() => setState(() => _round = null)),

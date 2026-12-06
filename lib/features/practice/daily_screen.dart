@@ -13,6 +13,8 @@ import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/question_view.dart';
 import 'package:globsi/features/practice/round_summary_view.dart';
+import 'package:globsi/features/stats/badge_labels.dart';
+import 'package:globsi/features/stats/badges.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -29,6 +31,7 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
   late final DateTime _today = _dateOnly(ref.read(todayProvider)());
   List<DailyQuestion>? _questions;
   RoundState? _round;
+  List<BadgeProgress> _newBadges = const [];
 
   static DateTime _dateOnly(DateTime t) => DateTime(t.year, t.month, t.day);
 
@@ -54,9 +57,15 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
   void _continue() {
     final next = _round!.next();
     setState(() => _round = next);
-    if (next.isFinished) {
-      unawaited(ref.read(dailyProvider.notifier).record(_today, next.score));
-    }
+    if (next.isFinished) unawaited(_record(next));
+  }
+
+  Future<void> _record(RoundState round) async {
+    final before = ref.read(badgesProvider);
+    await ref.read(dailyProvider.notifier).record(_today, round.score);
+    if (!mounted) return;
+    final earned = newlyEarned(before, ref.read(badgesProvider));
+    if (earned.isNotEmpty) setState(() => _newBadges = earned);
   }
 
   Future<void> _confirmQuit() async {
@@ -150,6 +159,7 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
                 ),
               ),
         ],
+        newBadges: [for (final b in _newBadges) b.title(l10n)],
         onMainMenu: () => context.go(Routes.home),
       );
     }

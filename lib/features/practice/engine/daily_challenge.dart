@@ -98,5 +98,26 @@ class DailyHistory {
     return count;
   }
 
+  /// The most days ever completed in a row.
+  int get longestStreak {
+    final days = [for (final key in scores.keys) ?DateTime.tryParse(key)]
+      ..sort();
+    var best = 0;
+    var run = 0;
+    DateTime? previous;
+    for (final d in days) {
+      final next = previous == null
+          ? null
+          : DateTime(previous.year, previous.month, previous.day + 1);
+      run = next != null && _sameDay(next, d) ? run + 1 : 1;
+      best = max(best, run);
+      previous = d;
+    }
+    return best;
+  }
+
   Map<String, Object?> toJson() => {'version': version, 'days': scores};
 }
+
+bool _sameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;

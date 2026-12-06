@@ -18,6 +18,7 @@ class RoundSummaryView extends StatelessWidget {
     this.onChangeFilters,
     this.isNewBest = false,
     this.note,
+    this.newBadges = const [],
     super.key,
   });
 
@@ -36,6 +37,9 @@ class RoundSummaryView extends StatelessWidget {
 
   /// Beat the previous best score for this mode and filter.
   final bool isNewBest;
+
+  /// Names of badges this round earned.
+  final List<String> newBadges;
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +93,28 @@ class RoundSummaryView extends StatelessWidget {
                         l10n.summaryNewBest,
                         style: theme.textTheme.titleMedium?.copyWith(
                           color: theme.colorScheme.tertiary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              for (final badge in newBadges)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 8,
+                    children: [
+                      Icon(
+                        Icons.military_tech,
+                        color: theme.colorScheme.tertiary,
+                      ),
+                      Flexible(
+                        child: Text(
+                          l10n.badgeNew(badge),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.tertiary,
+                          ),
                         ),
                       ),
                     ],

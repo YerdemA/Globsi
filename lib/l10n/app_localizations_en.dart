@@ -699,4 +699,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String dailyDayOpen(String date) {
     return '$date: not played';
   }
+
+  @override
+  String get badgesTitle => 'Badges';
+
+  @override
+  String badgesEarned(int earned, int total) {
+    return '$earned of $total earned';
+  }
+
+  @override
+  String badgeNew(String name) {
+    return 'New badge: $name';
+  }
+
+  @override
+  String badgeProgress(int current, int target) {
+    return '$current/$target';
+  }
+
+  @override
+  String get badgeFirstRound => 'First round';
+
+  @override
+  String get badgeFirstRoundDesc => 'Finish a practice round';
+
+  @override
+  String badgeRounds(int count) {
+    return '$count rounds';
+  }
+
+  @override
+  String badgeRoundsDesc(int count) {
+    return 'Finish $count practice rounds';
+  }
+
+  @override
+  String badgeCorrect(int count) {
+    return '$count correct';
+  }
+
+  @override
+  String badgeCorrectDesc(int count) {
+    return 'Give $count correct answers in total';
+  }
+
+  @override
+  String get badgePerfect => 'Flawless';
+
+  @override
+  String get badgePerfectDesc => 'Finish a round without a mistake';
+
+  @override
+  String badgeContinentFlags(String continent) {
+    return '$continent flags';
+  }
+
+  @override
+  String badgeContinentFlagsDesc(String continent) {
+    return 'Get every flag of $continent right at least once';
+  }
+
+  @override
+  String get badgeWorldFlags => 'World flags';
+
+  @override
+  String get badgeWorldFlagsDesc =>
+      'Get every country\'s flag right at least once';
+
+  @override
+  String get badgeMap => 'Map explorer';
+
+  @override
+  String badgeMapDesc(int count) {
+    return 'Get $count different countries right on the map';
+  }
+
+  @override
+  String get badgeCapitals => 'Capital expert';
+
+  @override
+  String badgeCapitalsDesc(int count) {
+    return 'Get $count different capitals right';
+  }
+
+  @override
+  String get badgeNeighbors => 'Border guard';
+
+  @override
+  String badgeNeighborsDesc(int count) {
+    return 'Name all neighbours of $count different countries';
+  }
+
+  @override
+  String badgeStreak(int count) {
+    return '$count-day streak';
+  }
+
+  @override
+  String badgeStreakDesc(int count) {
+    return 'Finish the daily challenge $count days in a row';
+  }
 }

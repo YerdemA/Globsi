@@ -201,11 +201,11 @@ Benzer uygulamaların kullanıcıyı geri getiren özellikleri. Hepsi cihazda ç
 - [x] **Haritada bul:** ülke adı verilir, kullanıcı küreye dokunur ve onaylar. Cevaptan sonra doğru ülkeye `focusOn` ile gidilir, yanlış seçim ikinci renkle kalır (`find_question_view.dart`, mod `find`).
 - [x] **Akıllı tekrar:** sık yanlış yapılan ve uzun süredir sorulmayan ülkelerin seçilme ağırlığı artar (basit Leitner kutuları, `core/stats/review_schedule.dart`). Harita, bayrak, başkent ve haritada bul turlarının hepsi bu ağırlığı kullanır. Sınır komşusu modu henüz kullanmıyor.
 - [x] **Günlük meydan okuma:** tarihten türetilen tohumla herkese aynı 10 soru (4 bayrak, 3 harita, 3 başkent), internet gerekmeden. Takvimde tamamlanan günler ve günlük seri gösterilir; günde bir sonuç saklanır (`engine/daily_challenge.dart`, `daily_screen.dart`). Aynı sorular yalnızca aynı veri sürümünde garanti.
-- [ ] **Seri ve rozetler:** günlük seri; "tüm Afrika bayrakları", "100 doğru cevap" gibi rozetler. Yalnızca cihazda tutulur, istatistik JSON'u `version: 2`'ye geçer ve eski veri taşınır.
+- [x] **Seri ve rozetler:** günlük seri (günlük meydan okumada); 19 rozet (tur sayısı, doğru sayısı, kusursuz tur, kıta ve dünya bayrakları, harita, başkent, komşular, seri). Rozetler mevcut istatistik ve günlük geçmişten hesaplanır (`features/stats/badges.dart`); ayrıca bir şey saklanmadığı için istatistik JSON'u `version: 1`'de kaldı, taşıma gerekmedi. Kazanılan rozet tur özetinde duyurulur, liste İstatistik ekranındadır.
 - [ ] Yeni soru tipleri: addan bayrak seçme, "hangisi komşusu değil?"
 - [ ] Zorluk etiketlerinin kendi istatistiklerimizle ve test sonuçlarıyla gözden geçirilmesi
 
-**Kabul:** Akıllı tekrar testlerle doğrulanmış (yanlış yapılan ülke belirgin biçimde daha sık geliyor). Günlük sorular aynı gün iki cihazda aynı. İstatistik taşıma testi geçiyor.
+**Kabul:** Akıllı tekrar testlerle doğrulanmış (yanlış yapılan ülke belirgin biçimde daha sık geliyor). Günlük sorular aynı gün iki cihazda aynı. İstatistik taşıma testi geçiyor (şema değişmediği için gerek kalmadı).
 
 ---
 

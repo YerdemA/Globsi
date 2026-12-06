@@ -74,6 +74,21 @@ void main() {
     expect(find.text('1 / 2'), findsOneWidget);
   });
 
+  testWidgets('lists badges, earned ones first', (tester) async {
+    await pump(tester, const StatsScreen());
+    await tester.scrollUntilVisible(
+      find.text('1/25'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('kazanıldı'), findsOneWidget);
+    // One round played: "İlk tur" is earned and shows no progress line.
+    expect(find.text('İlk tur'), findsOneWidget);
+    expect(find.text('25 tur'), findsOneWidget);
+    expect(find.text('1/25'), findsOneWidget);
+  });
+
   testWidgets('formats percentages for English', (tester) async {
     await pump(tester, const StatsScreen(), locale: 'en');
     expect(find.text('50%'), findsNWidgets(2));
