@@ -97,6 +97,48 @@ class AppLocalizationsTr extends AppLocalizations {
   String get infoContinent => 'Kıta';
 
   @override
+  String get infoPopulation => 'Nüfus';
+
+  @override
+  String infoPopulationValue(String number, String year) {
+    return '$number ($year)';
+  }
+
+  @override
+  String get infoArea => 'Yüzölçümü';
+
+  @override
+  String infoAreaValue(String number) {
+    return '$number km²';
+  }
+
+  @override
+  String infoCurrency(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Para birimi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String infoLanguages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Resmî dil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get infoMore => 'Daha fazla bilgi';
+
+  @override
+  String get infoLess => 'Daha az bilgi';
+
+  @override
   String get close => 'Kapat';
 
   @override
@@ -351,5 +393,5 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutDataSources =>
-      'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Ayrıntılar lisanslar sayfasında.';
+      'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.';
 }

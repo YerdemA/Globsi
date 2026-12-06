@@ -45,6 +45,19 @@ class LocalizedText {
   String resolve(String languageCode) => languageCode == 'en' ? en : tr;
 }
 
+/// A currency in use, with its ISO 4217 code.
+class Currency {
+  const new({required this.code, required this.name});
+
+  factory fromJson(Map<String, Object?> json) => Currency(
+    code: json['code']! as String,
+    name: LocalizedText.fromJson(json['name']! as Map<String, Object?>),
+  );
+
+  final String code;
+  final LocalizedText name;
+}
+
 class Country {
   const new({
     required this.id,
@@ -60,6 +73,11 @@ class Country {
     required this.flag,
     required this.similarTo,
     required this.neighbors,
+    this.population,
+    this.populationYear,
+    this.areaKm2,
+    this.currencies = const [],
+    this.languages = const [],
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -78,6 +96,17 @@ class Country {
       flag: json['flag']! as String,
       similarTo: (json['similarTo']! as List<Object?>).cast<String>(),
       neighbors: (json['neighbors']! as List<Object?>).cast<String>(),
+      population: json['population'] as int?,
+      populationYear: json['populationYear'] as int?,
+      areaKm2: (json['areaKm2'] as num?)?.toDouble(),
+      currencies: [
+        for (final c in (json['currencies'] as List<Object?>?) ?? const [])
+          Currency.fromJson(c! as Map<String, Object?>),
+      ],
+      languages: [
+        for (final l in (json['languages'] as List<Object?>?) ?? const [])
+          LocalizedText.fromJson(l! as Map<String, Object?>),
+      ],
     );
   }
 
@@ -103,6 +132,20 @@ class Country {
 
   /// Countries sharing a land border (generated from the geo data).
   final List<String> neighbors;
+
+  /// Latest known population (Wikidata) and the year it refers to.
+  final int? population;
+  final int? populationYear;
+
+  /// Total area in km² (Wikidata).
+  final double? areaKm2;
+
+  /// Currencies in use, the main one first.
+  final List<Currency> currencies;
+
+  /// Official languages, the main ones first; may leave out regional or
+  /// minor ones.
+  final List<LocalizedText> languages;
 
   String get flagAsset => 'assets/flags/$flag';
 }

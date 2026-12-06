@@ -57,6 +57,18 @@ void main() {
     expect(find.textContaining('Ankara', findRichText: true), findsOneWidget);
     expect(find.textContaining('Avrupa', findRichText: true), findsOneWidget);
 
+    // More facts unfold on request.
+    expect(find.textContaining('Türk lirası', findRichText: true), findsNothing);
+    await tester.tap(find.text('Daha fazla bilgi'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('milyon', findRichText: true), findsOneWidget);
+    expect(find.textContaining('km²', findRichText: true), findsOneWidget);
+    expect(
+      find.textContaining('Türk lirası', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Türkçe', findRichText: true), findsOneWidget);
+
     await tester.tap(find.byTooltip('Kapat'));
     await tester.pumpAndSettle();
     expect(find.text('Türkiye'), findsNothing);

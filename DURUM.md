@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-06_
 
 ## Önceki adım
-**Yol haritası yenilendi** (Aşama 8–16), `DURUM.md` eklendi. Çalışma dalı: `v1.1-dev`.
+**Aşama 8 — Hızlı iyileştirmeler** tamamlandı: filtrelerin hatırlanması, karışık deste, parmak ortasına göre yakınlaştırma, Keşfet'te arama, bilgi kartında nüfus / yüzölçümü / para birimi / resmî dil (Wikidata + elle düzeltmeler).
 
 ## Şu an
-**Aşama 8 — Hızlı iyileştirmeler.** Tamamlananlar: filtrelerin mod başına hatırlanması, karışık başlayan kart destesi, parmakların ortasına göre yakınlaştırma, Keşfet'te ülke arama (TR/EN, Türkçe karakter duyarsız).
+**Aşama 9 — Sınır Komşusu Modu.** Motor (saf Dart), puanlama, ekran, tur özeti ve istatistik.
 
 ## Sonraki adım
-Aşama 8'in son maddesi: bilgi kartına nüfus, yüzölçümü, para birimi ve resmî dil (Wikidata, CC0). Ardından Aşama 9 — Sınır Komşusu Modu.
+Aşama 10 — Ekip Modu (Ajan / Subay).
 
 ## Notlar
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
@@ -30,4 +30,5 @@ Aşama 8'in son maddesi: bilgi kartına nüfus, yüzölçümü, para birimi ve r
 - İzin gerektiren işler ve elle yapılması gerekenler aşağıdaki listeye yazılır ve sonraya bırakılır.
 
 ## Kullanıcıdan beklenenler (izin / elle)
-- Yok.
+- Gerçek telefonda kontrol: iki parmakla yakınlaştırma parmakların arasındaki noktaya göre doğal hissettiriyor mu? (Aşama 8)
+- Bilgi kartındaki ülke bilgilerine göz atma: özellikle elle düzeltilen diller ve para birimleri (`tool/country_facts_overrides.json`). Yanlış görünen bir şey varsa not et.

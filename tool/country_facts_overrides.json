@@ -1,0 +1,746 @@
+{
+  "ABH": {
+    "currencies": [
+      {
+        "code": "RUB",
+        "name": {
+          "tr": "Rus rublesi",
+          "en": "Russian ruble"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Abhazca",
+        "en": "Abkhaz"
+      },
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ]
+  },
+  "AF": {
+    "languages": [
+      {
+        "tr": "Peştuca",
+        "en": "Pashto"
+      },
+      {
+        "tr": "Darice",
+        "en": "Dari"
+      }
+    ]
+  },
+  "BA": {
+    "areaKm2": 51209
+  },
+  "BE": {
+    "languages": [
+      {
+        "tr": "Felemenkçe",
+        "en": "Dutch"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Almanca",
+        "en": "German"
+      }
+    ]
+  },
+  "BF": {
+    "languages": [
+      {
+        "tr": "Moore dili",
+        "en": "Mooré"
+      },
+      {
+        "tr": "Dyula dili",
+        "en": "Dyula"
+      },
+      {
+        "tr": "Bissa dili",
+        "en": "Bissa"
+      }
+    ]
+  },
+  "BO": {
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Keçuvaca",
+        "en": "Quechua"
+      },
+      {
+        "tr": "Aymaraca",
+        "en": "Aymara"
+      },
+      {
+        "tr": "Guarani dili",
+        "en": "Guarani"
+      }
+    ]
+  },
+  "CA": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ]
+  },
+  "CL": {
+    "currencies": [
+      {
+        "code": "CLP",
+        "name": {
+          "tr": "Şili pesosu",
+          "en": "Chilean peso"
+        }
+      }
+    ]
+  },
+  "CN": {
+    "currencies": [
+      {
+        "code": "CNY",
+        "name": {
+          "tr": "Renminbi (yuan)",
+          "en": "Renminbi (yuan)"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Standart Çince",
+        "en": "Standard Chinese"
+      }
+    ]
+  },
+  "EC": {
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Kiçvaca",
+        "en": "Kichwa"
+      },
+      {
+        "tr": "Şuar dili",
+        "en": "Shuar"
+      }
+    ]
+  },
+  "EH": {
+    "currencies": [
+      {
+        "code": "MAD",
+        "name": {
+          "tr": "Fas dirhemi",
+          "en": "Moroccan dirham"
+        }
+      },
+      {
+        "code": "DZD",
+        "name": {
+          "tr": "Cezayir dinarı",
+          "en": "Algerian dinar"
+        }
+      },
+      {
+        "code": "MRU",
+        "name": {
+          "tr": "Ugiya",
+          "en": "Mauritanian ouguiya"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ]
+  },
+  "ES": {
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ]
+  },
+  "FR": {
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "Euro"
+        }
+      }
+    ]
+  },
+  "GB": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ]
+  },
+  "HT": {
+    "currencies": [
+      {
+        "code": "HTG",
+        "name": {
+          "tr": "Haiti gurdu",
+          "en": "Haitian gourde"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Haiti Kreolü",
+        "en": "Haitian Creole"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ]
+  },
+  "IN": {
+    "population": 1450935791,
+    "populationYear": 2024
+  },
+  "LR": {
+    "currencies": [
+      {
+        "code": "LRD",
+        "name": {
+          "tr": "Liberya doları",
+          "en": "Liberian dollar"
+        }
+      },
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ]
+  },
+  "LS": {
+    "currencies": [
+      {
+        "code": "LSL",
+        "name": {
+          "tr": "Lesotho lotisi",
+          "en": "Lesotho loti"
+        }
+      },
+      {
+        "code": "ZAR",
+        "name": {
+          "tr": "Güney Afrika randı",
+          "en": "South African rand"
+        }
+      }
+    ]
+  },
+  "LT": {
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "Euro"
+        }
+      }
+    ]
+  },
+  "MA": {
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      {
+        "tr": "Tamazight dili",
+        "en": "Tamazight"
+      }
+    ]
+  },
+  "ME": {
+    "languages": [
+      {
+        "tr": "Karadağca",
+        "en": "Montenegrin"
+      }
+    ]
+  },
+  "ML": {
+    "languages": [
+      {
+        "tr": "Bambara dili",
+        "en": "Bambara"
+      },
+      {
+        "tr": "Fulani dili",
+        "en": "Fula"
+      },
+      {
+        "tr": "Soninke dili",
+        "en": "Soninke"
+      },
+      {
+        "tr": "Songhay dilleri",
+        "en": "Songhay"
+      },
+      {
+        "tr": "Tamaşekçe",
+        "en": "Tamasheq"
+      }
+    ]
+  },
+  "MX": {
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Nahuatl dili",
+        "en": "Nahuatl"
+      },
+      {
+        "tr": "Yukatek Mayacası",
+        "en": "Yucatec Maya"
+      }
+    ]
+  },
+  "NA": {
+    "currencies": [
+      {
+        "code": "NAD",
+        "name": {
+          "tr": "Namibya doları",
+          "en": "Namibian dollar"
+        }
+      },
+      {
+        "code": "ZAR",
+        "name": {
+          "tr": "Güney Afrika randı",
+          "en": "South African rand"
+        }
+      }
+    ]
+  },
+  "NL": {
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "Euro"
+        }
+      }
+    ]
+  },
+  "NO": {
+    "languages": [
+      {
+        "tr": "Norveççe",
+        "en": "Norwegian"
+      },
+      {
+        "tr": "Laponca",
+        "en": "Sámi"
+      }
+    ]
+  },
+  "NZ": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Maorice",
+        "en": "Māori"
+      },
+      {
+        "tr": "Yeni Zelanda İşaret Dili",
+        "en": "New Zealand Sign Language"
+      }
+    ]
+  },
+  "PA": {
+    "currencies": [
+      {
+        "code": "PAB",
+        "name": {
+          "tr": "Panama balboası",
+          "en": "Panamanian balboa"
+        }
+      },
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ]
+  },
+  "PE": {
+    "currencies": [
+      {
+        "code": "PEN",
+        "name": {
+          "tr": "Peru solü",
+          "en": "Peruvian sol"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Keçuvaca",
+        "en": "Quechua"
+      },
+      {
+        "tr": "Aymaraca",
+        "en": "Aymara"
+      }
+    ]
+  },
+  "PG": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Tok Pisin",
+        "en": "Tok Pisin"
+      },
+      {
+        "tr": "Hiri Motu",
+        "en": "Hiri Motu"
+      }
+    ]
+  },
+  "PH": {
+    "languages": [
+      {
+        "tr": "Filipince",
+        "en": "Filipino"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ]
+  },
+  "PK": {
+    "population": 241499431,
+    "populationYear": 2023
+  },
+  "PL": {
+    "currencies": [
+      {
+        "code": "PLN",
+        "name": {
+          "tr": "Polonya zlotisi",
+          "en": "Polish złoty"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Lehçe",
+        "en": "Polish"
+      }
+    ]
+  },
+  "RU": {
+    "languages": [
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ]
+  },
+  "RW": {
+    "languages": [
+      {
+        "tr": "Ruandaca",
+        "en": "Kinyarwanda"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Svahili",
+        "en": "Swahili"
+      }
+    ]
+  },
+  "SE": {
+    "languages": [
+      {
+        "tr": "İsveççe",
+        "en": "Swedish"
+      }
+    ]
+  },
+  "SG": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Malayca",
+        "en": "Malay"
+      },
+      {
+        "tr": "Standart Çince",
+        "en": "Mandarin Chinese"
+      },
+      {
+        "tr": "Tamilce",
+        "en": "Tamil"
+      }
+    ]
+  },
+  "SL": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ]
+  },
+  "SML": {
+    "currencies": [
+      {
+        "code": "SLS",
+        "name": {
+          "tr": "Somaliland şilini",
+          "en": "Somaliland shilling"
+        }
+      }
+    ]
+  },
+  "SN": {
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Volofça",
+        "en": "Wolof"
+      }
+    ]
+  },
+  "TL": {
+    "languages": [
+      {
+        "tr": "Tetum dili",
+        "en": "Tetum"
+      },
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ]
+  },
+  "TW": {
+    "languages": [
+      {
+        "tr": "Standart Çince",
+        "en": "Mandarin Chinese"
+      },
+      {
+        "tr": "Tayvanca",
+        "en": "Taiwanese Hokkien"
+      },
+      {
+        "tr": "Hakka dili",
+        "en": "Hakka"
+      }
+    ]
+  },
+  "US": {
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ]
+  },
+  "UY": {
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ]
+  },
+  "VE": {
+    "currencies": [
+      {
+        "code": "VES",
+        "name": {
+          "tr": "Venezuela bolivarı",
+          "en": "Venezuelan bolívar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ]
+  },
+  "VU": {
+    "languages": [
+      {
+        "tr": "Bislama",
+        "en": "Bislama"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ]
+  },
+  "WS": {
+    "currencies": [
+      {
+        "code": "WST",
+        "name": {
+          "tr": "Samoa talası",
+          "en": "Samoan tālā"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Samoaca",
+        "en": "Samoan"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ]
+  },
+  "XK": {
+    "languages": [
+      {
+        "tr": "Arnavutça",
+        "en": "Albanian"
+      },
+      {
+        "tr": "Sırpça",
+        "en": "Serbian"
+      }
+    ]
+  },
+  "ZA": {
+    "languages": [
+      {
+        "tr": "Zuluca",
+        "en": "Zulu"
+      },
+      {
+        "tr": "Kosaca",
+        "en": "Xhosa"
+      },
+      {
+        "tr": "Afrikaanca",
+        "en": "Afrikaans"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Kuzey Sotho dili",
+        "en": "Northern Sotho"
+      }
+    ]
+  },
+  "ZW": {
+    "currencies": [
+      {
+        "code": "ZWG",
+        "name": {
+          "tr": "Zimbabve altını",
+          "en": "Zimbabwe Gold"
+        }
+      },
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Şonaca",
+        "en": "Shona"
+      },
+      {
+        "tr": "Kuzey Ndebelece",
+        "en": "Northern Ndebele"
+      },
+      {
+        "tr": "Tonga dili",
+        "en": "Tonga"
+      }
+    ]
+  }
+}

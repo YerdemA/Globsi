@@ -15,6 +15,15 @@ Bu liste uygulamadaki Ayarlar > Hakkında bölümünde de gösterilir.
 
 > Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
 
+## Ülke bilgileri — Wikidata
+
+- Kaynak: [Wikidata](https://www.wikidata.org/) (nüfus ve yılı, yüzölçümü,
+  para birimleri, resmî diller). `tool/fetch_country_facts.dart` ile çekilir.
+- Lisans: CC0 1.0 (kamu malı adaması).
+- Değişiklikler: Elle düzeltmeler `tool/country_facts_overrides.json`
+  içindedir (ana dillerin öne alınması, eski para birimlerinin çıkarılması,
+  Türkçe adlar, birkaç hatalı değer).
+
 ## Bayraklar — flag-icons
 
 - Kaynak: [lipis/flag-icons](https://github.com/lipis/flag-icons) v7.6.0,

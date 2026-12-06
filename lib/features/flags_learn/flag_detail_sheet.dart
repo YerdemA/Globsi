@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:globsi/app/country_facts.dart';
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/data/country.dart';
@@ -29,8 +30,27 @@ class FlagDetailSheet extends StatelessWidget {
     final theme = Theme.of(context);
     final status = country.status.label(l10n);
 
+    final facts = [
+      (
+        Icons.groups_outlined,
+        l10n.infoPopulation,
+        country.populationText(l10n),
+      ),
+      (Icons.square_foot, l10n.infoArea, country.areaText(l10n)),
+      (
+        Icons.payments_outlined,
+        l10n.infoCurrency(country.currencies.length),
+        country.currenciesText(language),
+      ),
+      (
+        Icons.translate,
+        l10n.infoLanguages(country.languages.length),
+        country.languagesText(language),
+      ),
+    ];
+
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -62,6 +82,13 @@ class FlagDetailSheet extends StatelessWidget {
               title: Text(country.continent.label(l10n)),
               subtitle: Text(l10n.infoContinent),
             ),
+            for (final (icon, label, value) in facts)
+              if (value != null)
+                ListTile(
+                  leading: Icon(icon),
+                  title: Text(value),
+                  subtitle: Text(label),
+                ),
             FilledButton.icon(
               icon: const Icon(Icons.travel_explore),
               label: Text(l10n.showOnGlobe),

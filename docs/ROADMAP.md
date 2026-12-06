@@ -122,7 +122,9 @@ Eski fikir havuzundan, az iş gerektiren ve her kullanıcının fark edeceği ma
 - [x] Kart destesinin karışık başlaması (şu an hep Abhazya ile başlıyor)
 - [x] İki parmakla yakınlaştırmanın parmakların ortasına göre olması (`GlobeCamera.zoomedAbout`)
 - [x] Keşfet'te ülke arama (`core/data/country_search.dart`, `core/ui/country_search_delegate.dart`): yazınca öneri listesi çıkar, seçilince `focusOn` ve bilgi kartı açılır. TalkBack kullanıcıları için de alternatif olur.
-- [ ] Bilgi kartına nüfus, yüzölçümü, para birimi ve resmî dil eklenmesi (`countries.json` yeni alanları; kaynak kamu malı veya CC0 olmalı, ör. Wikidata; `ATTRIBUTIONS.md`'ye işlenir). Ekip modundaki sorulara cevap verirken de işe yarar.
+- [x] Bilgi kartına nüfus, yüzölçümü, para birimi ve resmî dil eklenmesi (kartta "Daha fazla bilgi" ile açılır; bayrak detayında hep görünür) (`countries.json` yeni alanları; kaynak kamu malı veya CC0 olmalı, ör. Wikidata; `ATTRIBUTIONS.md`'ye işlenir). Ekip modundaki sorulara cevap verirken de işe yarar.
+
+> Durum (2026-12-06): Tüm maddeler tamam. Gerçek cihazda pinch hissi elle denenmeli (bkz. `DURUM.md`).
 
 **Kabul:** Filtreler uygulama yeniden açılınca korunuyor. Pinch'te parmak altındaki nokta yerinde kalıyor. Aramayla 202 ülkenin hepsine ulaşılabiliyor ve sıralama/eşleşme Türkçe karakterlerde doğru (ör. "isvic" yazınca "İsviçre" bulunuyor).
 

@@ -52,4 +52,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.''',
 Flags of Northern Cyprus, Somaliland, Abkhazia and South Ossetia are from
 Wikimedia Commons and are in the public domain.''',
   );
+  yield const LicenseEntryWithLineBreaks(
+    ['Wikidata'],
+    '''
+Population, area, currency and official language data are from Wikidata
+(wikidata.org), available under CC0 1.0 (public domain dedication), with
+hand corrections.''',
+  );
 }

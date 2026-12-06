@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +29,39 @@ void main() {
       expect(count(CountryStatus.unMember), 193);
       expect(count(CountryStatus.observer), 2);
       expect(count(CountryStatus.partiallyRecognized), 7);
+    });
+
+    test('every country has population, area, currency and language', () {
+      for (final c in countries) {
+        expect(c.population, isNotNull, reason: c.id);
+        expect(c.populationYear, isNotNull, reason: c.id);
+        expect(c.areaKm2, isNotNull, reason: c.id);
+        expect(c.currencies, isNotEmpty, reason: c.id);
+        expect(c.languages, isNotEmpty, reason: c.id);
+        for (final cur in c.currencies) {
+          expect(cur.code, matches(RegExp(r'^[A-Z]{3}$')), reason: c.id);
+        }
+      }
+    });
+
+    test('areas agree with the boundary data', () {
+      // Wikidata areas include inland water and use other sources, so only
+      // gross errors (wrong unit, wrong item) are caught here.
+      // Areas are de jure: Cyprus includes the north, Western Sahara the
+      // whole territory, while the map draws less.
+      const deJure = {'CY', 'EH'};
+      final wrong = <String>[];
+      for (final c in countries) {
+        if (deJure.contains(c.id)) continue;
+        final feature = geo.featureById(c.id);
+        final measured = _areaKm2(feature!);
+        if (measured < 2000) continue; // Too coarse at 1:50m.
+        final ratio = c.areaKm2! / measured;
+        if (ratio < 0.7 || ratio > 1.45) {
+          wrong.add('${c.id}: ${c.areaKm2} vs ${measured.round()}');
+        }
+      }
+      expect(wrong, isEmpty);
     });
 
     test('ids and iso3 codes are unique', () {
@@ -183,4 +217,30 @@ bool _contains(GeoFeature feature, double lon, double lat) {
         inRing(p.rings.first) &&
         !p.rings.skip(1).any(inRing),
   );
+}
+
+/// Spherical area of [feature]'s polygons (rings are lon/lat pairs).
+double _areaKm2(GeoFeature feature) {
+  const earthRadiusKm = 6371.0;
+  double ringArea(Float32List ring) {
+    var sum = 0.0;
+    final n = ring.length ~/ 2;
+    for (var i = 0, j = n - 1; i < n; j = i++) {
+      final lon1 = ring[j * 2] * pi / 180;
+      final lon2 = ring[i * 2] * pi / 180;
+      final lat1 = ring[j * 2 + 1] * pi / 180;
+      final lat2 = ring[i * 2 + 1] * pi / 180;
+      sum += (lon2 - lon1) * (2 + sin(lat1) + sin(lat2));
+    }
+    return (sum * earthRadiusKm * earthRadiusKm / 2).abs();
+  }
+
+  var total = 0.0;
+  for (final p in feature.polygons) {
+    total += ringArea(p.rings.first);
+    for (final hole in p.rings.skip(1)) {
+      total -= ringArea(hole);
+    }
+  }
+  return total;
 }

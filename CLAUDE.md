@@ -82,6 +82,7 @@ test/
 ### 4.1 Kaynaklar ve lisanslar
 - **Sınırlar:** Natural Earth Admin-0, **1:50m** ölçeği (kamu malı). Geometri `map_subunits` katmanından, Golan/Abhazya/Güney Osetya iç hatları `breakaway_disputed_areas` katmanından, etiket noktaları `countries` katmanından alınır. 1:110m küçük ülkeleri içermediği için kullanılmaz.
 - **Bayraklar:** `lipis/flag-icons` SVG seti (MIT), v7.6.0. Yalnızca ihtiyaç duyulan 4x3 SVG'ler kopyalanır (`tool/copy_flags.dart`). Sette olmayan KKTC, Somaliland, Abhazya ve Güney Osetya bayrakları Wikimedia Commons'tan (kamu malı) alınıp `tool/flags_extra/` içinde tutulur.
+- **Ülke bilgileri:** Nüfus (ve yılı), yüzölçümü, para birimleri ve resmî diller Wikidata'dan (CC0) `tool/fetch_country_facts.dart` ile çekilir. Elle düzeltmeler `tool/country_facts_overrides.json` içindedir ve Wikidata'nın önüne geçer; diller ana dil önce sıralanır, kartta ilk 3 gösterilir.
 - Tüm kaynaklar `docs/ATTRIBUTIONS.md` dosyasında ve uygulamanın Ayarlar > Hakkında bölümünde belirtilir.
 
 ### 4.2 Ülke kapsamı
@@ -108,7 +109,12 @@ test/
   "centroid": [39.0, 35.0], // [lat, lon], kameranın döneceği ve dairenin çizileceği nokta (araç üretir, her zaman ülkenin içinde)
   "flag": "tr.svg",
   "similarTo": ["TN"],      // karıştırılabilir bayraklar (şık üretimi için ipucu, elle)
-  "neighbors": ["GE", "SY"] // kara sınırı komşuları (araç üretir)
+  "neighbors": ["GE", "SY"], // kara sınırı komşuları (araç üretir)
+  "population": 85372377,   // Wikidata (fetch_country_facts üretir)
+  "populationYear": 2024,
+  "areaKm2": 783562,        // 100 km² altında 2 ondalık
+  "currencies": [{ "code": "TRY", "name": { "tr": "Türk lirası", "en": "Turkish lira" } }],
+  "languages": [{ "tr": "Türkçe", "en": "Turkish" }]
 }
 ```
 
@@ -223,6 +229,7 @@ flutter pub get
 flutter analyze
 flutter test
 dart run tool/build_geo_data.dart
+dart run tool/fetch_country_facts.dart   # ağ gerekir; Wikidata
 flutter gen-l10n
 flutter run --release
 flutter build appbundle --release

@@ -97,6 +97,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get infoContinent => 'Continent';
 
   @override
+  String get infoPopulation => 'Population';
+
+  @override
+  String infoPopulationValue(String number, String year) {
+    return '$number ($year)';
+  }
+
+  @override
+  String get infoArea => 'Area';
+
+  @override
+  String infoAreaValue(String number) {
+    return '$number km²';
+  }
+
+  @override
+  String infoCurrency(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Currencies',
+      one: 'Currency',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String infoLanguages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Official languages',
+      one: 'Official language',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get infoMore => 'More facts';
+
+  @override
+  String get infoLess => 'Fewer facts';
+
+  @override
   String get close => 'Close';
 
   @override
@@ -368,5 +412,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutDataSources =>
-      'Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Details on the licenses page.';
+      'Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page.';
 }

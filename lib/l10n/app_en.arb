@@ -29,6 +29,14 @@
   "statusPartiallyRecognized": "Partially recognized state",
   "infoCapital": "Capital",
   "infoContinent": "Continent",
+  "infoPopulation": "Population",
+  "infoPopulationValue": "{number} ({year})",
+  "infoArea": "Area",
+  "infoAreaValue": "{number} km²",
+  "infoCurrency": "{count, plural, =1{Currency} other{Currencies}}",
+  "infoLanguages": "{count, plural, =1{Official language} other{Official languages}}",
+  "infoMore": "More facts",
+  "infoLess": "Fewer facts",
   "close": "Close",
   "zoomIn": "Zoom in",
   "searchCountries": "Search countries",
@@ -104,5 +112,5 @@
   "settingsAbout": "About",
   "privacyPolicy": "Privacy policy",
   "aboutDescription": "Explore the globe, learn flags and test yourself with map and flag practice. Globsi works offline; ads use a connection.",
-  "aboutDataSources": "Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Details on the licenses page."
+  "aboutDataSources": "Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page."
 }

@@ -29,6 +29,18 @@
   "statusPartiallyRecognized": "Kısmen tanınan devlet",
   "infoCapital": "Başkent",
   "infoContinent": "Kıta",
+  "infoPopulation": "Nüfus",
+  "infoPopulationValue": "{number} ({year})",
+  "@infoPopulationValue": {"placeholders": {"number": {"type": "String"}, "year": {"type": "String"}}},
+  "infoArea": "Yüzölçümü",
+  "infoAreaValue": "{number} km²",
+  "@infoAreaValue": {"placeholders": {"number": {"type": "String"}}},
+  "infoCurrency": "{count, plural, other{Para birimi}}",
+  "@infoCurrency": {"placeholders": {"count": {"type": "int"}}},
+  "infoLanguages": "{count, plural, other{Resmî dil}}",
+  "@infoLanguages": {"placeholders": {"count": {"type": "int"}}},
+  "infoMore": "Daha fazla bilgi",
+  "infoLess": "Daha az bilgi",
   "close": "Kapat",
   "zoomIn": "Yakınlaştır",
   "searchCountries": "Ülke ara",
@@ -196,5 +208,5 @@
   "settingsAbout": "Hakkında",
   "privacyPolicy": "Gizlilik politikası",
   "aboutDescription": "Küreyi keşfet, bayrakları öğren ve kendini harita ve bayrak pratiğiyle sına. Globsi internet olmadan çalışır; reklamlar için bağlantı kullanılır.",
-  "aboutDataSources": "Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Ayrıntılar lisanslar sayfasında."
+  "aboutDataSources": "Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında."
 }

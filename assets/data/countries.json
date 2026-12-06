@@ -17,7 +17,29 @@
     "centroid": [43.058, 41.279],
     "flag": "abh.svg",
     "similarTo": [],
-    "neighbors": ["GE", "RU"]
+    "neighbors": ["GE", "RU"],
+    "population": 243564,
+    "areaKm2": 8665,
+    "currencies": [
+      {
+        "code": "RUB",
+        "name": {
+          "tr": "Rus rublesi",
+          "en": "Russian ruble"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Abhazca",
+        "en": "Abkhaz"
+      },
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ],
+    "populationYear": 2016
   },
   {
     "id": "AD",
@@ -37,7 +59,25 @@
     "centroid": [42.548, 1.539],
     "flag": "ad.svg",
     "similarTo": ["MD", "RO"],
-    "neighbors": ["ES", "FR"]
+    "neighbors": ["ES", "FR"],
+    "population": 89752,
+    "areaKm2": 468,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Katalanca",
+        "en": "Catalan"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "AE",
@@ -57,7 +97,25 @@
     "centroid": [23.466, 54.547],
     "flag": "ae.svg",
     "similarTo": ["KW", "PS"],
-    "neighbors": ["OM", "SA"]
+    "neighbors": ["OM", "SA"],
+    "population": 10100000,
+    "areaKm2": 83600,
+    "currencies": [
+      {
+        "code": "AED",
+        "name": {
+          "tr": "Birleşik Arap Emirlikleri dirhemi",
+          "en": "United Arab Emirates dirham"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "AF",
@@ -77,7 +135,29 @@
     "centroid": [34.164, 66.497],
     "flag": "af.svg",
     "similarTo": [],
-    "neighbors": ["CN", "IR", "PK", "TJ", "TM", "UZ"]
+    "neighbors": ["CN", "IR", "PK", "TJ", "TM", "UZ"],
+    "population": 41454761,
+    "areaKm2": 652230,
+    "currencies": [
+      {
+        "code": "AFN",
+        "name": {
+          "tr": "Afgani",
+          "en": "afghani"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Peştuca",
+        "en": "Pashto"
+      },
+      {
+        "tr": "Darice",
+        "en": "Dari"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "AG",
@@ -97,7 +177,29 @@
     "centroid": [17.078, -61.789],
     "flag": "ag.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 101489,
+    "areaKm2": 440,
+    "currencies": [
+      {
+        "code": "XCD",
+        "name": {
+          "tr": "Doğu Karayip doları",
+          "en": "Eastern Caribbean dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "AL",
@@ -117,7 +219,25 @@
     "centroid": [40.655, 20.114],
     "flag": "al.svg",
     "similarTo": [],
-    "neighbors": ["GR", "ME", "MK", "XK"]
+    "neighbors": ["GR", "ME", "MK", "XK"],
+    "population": 2811655,
+    "areaKm2": 28748,
+    "currencies": [
+      {
+        "code": "ALL",
+        "name": {
+          "tr": "Arnavut leki",
+          "en": "Albanian lek"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arnavutça",
+        "en": "Albanian"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "AM",
@@ -137,7 +257,25 @@
     "centroid": [40.459, 44.801],
     "flag": "am.svg",
     "similarTo": [],
-    "neighbors": ["AZ", "GE", "IR", "TR"]
+    "neighbors": ["AZ", "GE", "IR", "TR"],
+    "population": 2930450,
+    "areaKm2": 29743,
+    "currencies": [
+      {
+        "code": "AMD",
+        "name": {
+          "tr": "Ermeni dramı",
+          "en": "Armenian dram"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Ermenice",
+        "en": "Armenian"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "AO",
@@ -157,7 +295,25 @@
     "centroid": [-12.183, 17.984],
     "flag": "ao.svg",
     "similarTo": [],
-    "neighbors": ["CD", "CG", "NA", "ZM"]
+    "neighbors": ["CD", "CG", "NA", "ZM"],
+    "population": 36749906,
+    "areaKm2": 1246700,
+    "currencies": [
+      {
+        "code": "AOA",
+        "name": {
+          "tr": "Kwanza",
+          "en": "kwanza"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "AR",
@@ -177,7 +333,25 @@
     "centroid": [-33.501, -64.173],
     "flag": "ar.svg",
     "similarTo": ["UY"],
-    "neighbors": ["BO", "BR", "CL", "PY", "UY"]
+    "neighbors": ["BO", "BR", "CL", "PY", "UY"],
+    "population": 47327407,
+    "areaKm2": 2780085,
+    "currencies": [
+      {
+        "code": "ARS",
+        "name": {
+          "tr": "Arjantin pesosu",
+          "en": "Argentine convertible peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "AT",
@@ -197,7 +371,29 @@
     "centroid": [47.519, 14.131],
     "flag": "at.svg",
     "similarTo": ["LV"],
-    "neighbors": ["CH", "CZ", "DE", "HU", "IT", "LI", "SI", "SK"]
+    "neighbors": ["CH", "CZ", "DE", "HU", "IT", "LI", "SI", "SK"],
+    "population": 8979894,
+    "areaKm2": 83879,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Almanca",
+        "en": "German"
+      },
+      {
+        "tr": "Avusturya İşaret Dili",
+        "en": "Austrian Sign Language"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "AU",
@@ -217,7 +413,33 @@
     "centroid": [-24.13, 134.05],
     "flag": "au.svg",
     "similarTo": ["NZ", "GB"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 27614411,
+    "areaKm2": 7688287,
+    "currencies": [
+      {
+        "code": "AUD",
+        "name": {
+          "tr": "Avustralya doları",
+          "en": "Australian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Avustralya İngilizcesi",
+        "en": "Australian English"
+      },
+      {
+        "tr": "Avustralya İşaret Dili",
+        "en": "Auslan"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "AZ",
@@ -237,7 +459,29 @@
     "centroid": [40.402, 47.211],
     "flag": "az.svg",
     "similarTo": [],
-    "neighbors": ["AM", "GE", "IR", "RU", "TR"]
+    "neighbors": ["AM", "GE", "IR", "RU", "TR"],
+    "population": 10180770,
+    "areaKm2": 86600,
+    "currencies": [
+      {
+        "code": "AZN",
+        "name": {
+          "tr": "Azerbaycan manatı",
+          "en": "Azerbaijani manat"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Azerice",
+        "en": "Azerbaijani"
+      },
+      {
+        "tr": "Azerbaycan İşaret Dili",
+        "en": "Azerbaijani Sign Language"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BA",
@@ -257,7 +501,33 @@
     "centroid": [44.091, 18.068],
     "flag": "ba.svg",
     "similarTo": ["XK"],
-    "neighbors": ["HR", "ME", "RS"]
+    "neighbors": ["HR", "ME", "RS"],
+    "population": 3816459,
+    "areaKm2": 51209,
+    "currencies": [
+      {
+        "code": "BAM",
+        "name": {
+          "tr": "Bosna-Hersek değiştirilebilir markı",
+          "en": "convertible mark"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Sırpça",
+        "en": "Serbian"
+      },
+      {
+        "tr": "Boşnakça",
+        "en": "Bosnian"
+      },
+      {
+        "tr": "Hırvatça",
+        "en": "Croatian"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "BB",
@@ -277,7 +547,29 @@
     "centroid": [13.164, -59.569],
     "flag": "bb.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 303431,
+    "areaKm2": 439,
+    "currencies": [
+      {
+        "code": "BBD",
+        "name": {
+          "tr": "Barbados doları",
+          "en": "Barbadian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Barbados Kreolu",
+        "en": "Bajan Creole"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BD",
@@ -297,7 +589,25 @@
     "centroid": [24.215, 89.685],
     "flag": "bd.svg",
     "similarTo": ["JP", "PW"],
-    "neighbors": ["IN", "MM"]
+    "neighbors": ["IN", "MM"],
+    "population": 175686899,
+    "areaKm2": 147570,
+    "currencies": [
+      {
+        "code": "BDT",
+        "name": {
+          "tr": "Taka",
+          "en": "Bangladeshi taka"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Bengalce",
+        "en": "Bangla"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "BE",
@@ -317,7 +627,33 @@
     "centroid": [50.785, 4.8],
     "flag": "be.svg",
     "similarTo": ["DE"],
-    "neighbors": ["DE", "FR", "LU", "NL"]
+    "neighbors": ["DE", "FR", "LU", "NL"],
+    "population": 11825551,
+    "areaKm2": 30688,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Felemenkçe",
+        "en": "Dutch"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Almanca",
+        "en": "German"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "BF",
@@ -337,7 +673,33 @@
     "centroid": [12.673, -1.364],
     "flag": "bf.svg",
     "similarTo": [],
-    "neighbors": ["BJ", "CI", "GH", "ML", "NE", "TG"]
+    "neighbors": ["BJ", "CI", "GH", "ML", "NE", "TG"],
+    "population": 23025776,
+    "areaKm2": 274200,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Moore dili",
+        "en": "Mooré"
+      },
+      {
+        "tr": "Dyula dili",
+        "en": "Dyula"
+      },
+      {
+        "tr": "Bissa dili",
+        "en": "Bissa"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BG",
@@ -357,7 +719,25 @@
     "centroid": [42.509, 25.157],
     "flag": "bg.svg",
     "similarTo": [],
-    "neighbors": ["GR", "MK", "RO", "RS", "TR"]
+    "neighbors": ["GR", "MK", "RO", "RS", "TR"],
+    "population": 6423207,
+    "areaKm2": 110994,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Bulgarca",
+        "en": "Bulgarian"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "BH",
@@ -377,7 +757,25 @@
     "centroid": [26.056, 50.555],
     "flag": "bh.svg",
     "similarTo": ["QA"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 2700000,
+    "areaKm2": 787,
+    "currencies": [
+      {
+        "code": "BHD",
+        "name": {
+          "tr": "Bahreyn dinarı",
+          "en": "Bahraini dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "BI",
@@ -397,7 +795,33 @@
     "centroid": [-3.333, 29.917],
     "flag": "bi.svg",
     "similarTo": [],
-    "neighbors": ["CD", "RW", "TZ"]
+    "neighbors": ["CD", "RW", "TZ"],
+    "population": 13689450,
+    "areaKm2": 27834,
+    "currencies": [
+      {
+        "code": "BIF",
+        "name": {
+          "tr": "Burundi frangı",
+          "en": "Burundian franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Rundice",
+        "en": "Kirundi"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BJ",
@@ -417,7 +841,25 @@
     "centroid": [10.325, 2.352],
     "flag": "bj.svg",
     "similarTo": [],
-    "neighbors": ["BF", "NE", "NG", "TG"]
+    "neighbors": ["BF", "NE", "NG", "TG"],
+    "population": 14111034,
+    "areaKm2": 114763,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BN",
@@ -437,7 +879,29 @@
     "centroid": [4.448, 114.552],
     "flag": "bn.svg",
     "similarTo": [],
-    "neighbors": ["MY"]
+    "neighbors": ["MY"],
+    "population": 458949,
+    "areaKm2": 5765,
+    "currencies": [
+      {
+        "code": "BND",
+        "name": {
+          "tr": "Brunei doları",
+          "en": "Brunei dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Malayca",
+        "en": "Malay"
+      },
+      {
+        "tr": "İngiliz İngilizcesi",
+        "en": "British English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BO",
@@ -457,7 +921,37 @@
     "centroid": [-16.666, -64.593],
     "flag": "bo.svg",
     "similarTo": ["GH", "LT"],
-    "neighbors": ["AR", "BR", "CL", "PE", "PY"]
+    "neighbors": ["AR", "BR", "CL", "PE", "PY"],
+    "population": 12244159,
+    "areaKm2": 1098581,
+    "currencies": [
+      {
+        "code": "BOB",
+        "name": {
+          "tr": "Boliviano",
+          "en": "boliviano"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Keçuvaca",
+        "en": "Quechua"
+      },
+      {
+        "tr": "Aymaraca",
+        "en": "Aymara"
+      },
+      {
+        "tr": "Guarani dili",
+        "en": "Guarani"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BR",
@@ -477,7 +971,29 @@
     "centroid": [-12.099, -49.559],
     "flag": "br.svg",
     "similarTo": [],
-    "neighbors": ["AR", "BO", "CO", "FR", "GY", "PE", "PY", "SR", "UY", "VE"]
+    "neighbors": ["AR", "BO", "CO", "FR", "GY", "PE", "PY", "SR", "UY", "VE"],
+    "population": 214211951,
+    "areaKm2": 8509361,
+    "currencies": [
+      {
+        "code": "BRL",
+        "name": {
+          "tr": "Brezilya reali",
+          "en": "Brazilian real"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      },
+      {
+        "tr": "Brezilya İşaret Dili",
+        "en": "Brazilian Sign Language"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "BS",
@@ -497,7 +1013,25 @@
     "centroid": [26.402, -77.147],
     "flag": "bs.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 399440,
+    "areaKm2": 13878,
+    "currencies": [
+      {
+        "code": "BSD",
+        "name": {
+          "tr": "Bahama doları",
+          "en": "Bahamian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BT",
@@ -517,7 +1051,25 @@
     "centroid": [27.537, 90.04],
     "flag": "bt.svg",
     "similarTo": [],
-    "neighbors": ["CN", "IN"]
+    "neighbors": ["CN", "IN"],
+    "population": 796682,
+    "areaKm2": 38394,
+    "currencies": [
+      {
+        "code": "BTN",
+        "name": {
+          "tr": "Ngultrum",
+          "en": "ngultrum"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Dzongka dili",
+        "en": "Dzongkha"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "BW",
@@ -537,7 +1089,25 @@
     "centroid": [-22.103, 24.179],
     "flag": "bw.svg",
     "similarTo": [],
-    "neighbors": ["NA", "ZA", "ZW"]
+    "neighbors": ["NA", "ZA", "ZW"],
+    "population": 2480244,
+    "areaKm2": 581737,
+    "currencies": [
+      {
+        "code": "BWP",
+        "name": {
+          "tr": "Botsvana pulası",
+          "en": "Botswana pula"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "BY",
@@ -557,7 +1127,29 @@
     "centroid": [53.822, 28.418],
     "flag": "by.svg",
     "similarTo": [],
-    "neighbors": ["LT", "LV", "PL", "RU", "UA"]
+    "neighbors": ["LT", "LV", "PL", "RU", "UA"],
+    "population": 9056080,
+    "areaKm2": 207597,
+    "currencies": [
+      {
+        "code": "BYN",
+        "name": {
+          "tr": "Belarus rublesi",
+          "en": "Belarusian ruble"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      },
+      {
+        "tr": "Belarusça",
+        "en": "Belarusian"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "BZ",
@@ -577,7 +1169,25 @@
     "centroid": [17.202, -88.713],
     "flag": "bz.svg",
     "similarTo": [],
-    "neighbors": ["GT", "MX"]
+    "neighbors": ["GT", "MX"],
+    "population": 411106,
+    "areaKm2": 22966,
+    "currencies": [
+      {
+        "code": "BZD",
+        "name": {
+          "tr": "Belize doları",
+          "en": "Belize dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CA",
@@ -597,7 +1207,29 @@
     "centroid": [60.324, -101.911],
     "flag": "ca.svg",
     "similarTo": [],
-    "neighbors": ["US"]
+    "neighbors": ["US"],
+    "population": 41798407,
+    "areaKm2": 9984670,
+    "currencies": [
+      {
+        "code": "CAD",
+        "name": {
+          "tr": "Kanada doları",
+          "en": "Canadian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "CD",
@@ -617,7 +1249,25 @@
     "centroid": [-1.858, 23.459],
     "flag": "cd.svg",
     "similarTo": [],
-    "neighbors": ["AO", "BI", "CF", "CG", "RW", "SS", "TZ", "UG", "ZM"]
+    "neighbors": ["AO", "BI", "CF", "CG", "RW", "SS", "TZ", "UG", "ZM"],
+    "population": 105789731,
+    "areaKm2": 2345410,
+    "currencies": [
+      {
+        "code": "CDF",
+        "name": {
+          "tr": "Kongo frangı",
+          "en": "Congolese franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CF",
@@ -637,7 +1287,29 @@
     "centroid": [6.99, 20.907],
     "flag": "cf.svg",
     "similarTo": [],
-    "neighbors": ["CD", "CG", "CM", "SD", "SS", "TD"]
+    "neighbors": ["CD", "CG", "CM", "SD", "SS", "TD"],
+    "population": 5152421,
+    "areaKm2": 622984,
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": {
+          "tr": "Orta Afrika CFA frangı",
+          "en": "Central African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Sango dili",
+        "en": "Sango"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CG",
@@ -657,7 +1329,25 @@
     "centroid": [0.142, 15.901],
     "flag": "cg.svg",
     "similarTo": [],
-    "neighbors": ["AO", "CD", "CF", "CM", "GA"]
+    "neighbors": ["AO", "CD", "CF", "CM", "GA"],
+    "population": 6278845,
+    "areaKm2": 342000,
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": {
+          "tr": "Orta Afrika CFA frangı",
+          "en": "Central African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "CH",
@@ -677,7 +1367,37 @@
     "centroid": [46.719, 7.464],
     "flag": "ch.svg",
     "similarTo": [],
-    "neighbors": ["AT", "DE", "FR", "IT", "LI"]
+    "neighbors": ["AT", "DE", "FR", "IT", "LI"],
+    "population": 9104063,
+    "areaKm2": 41291,
+    "currencies": [
+      {
+        "code": "CHF",
+        "name": {
+          "tr": "İsviçre frangı",
+          "en": "Swiss franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Almanca",
+        "en": "German"
+      },
+      {
+        "tr": "İtalyanca",
+        "en": "Italian"
+      },
+      {
+        "tr": "Romanşça",
+        "en": "Romansh"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "CI",
@@ -697,7 +1417,25 @@
     "centroid": [7.491, -5.569],
     "flag": "ci.svg",
     "similarTo": ["IE", "IT", "NE"],
-    "neighbors": ["BF", "GH", "GN", "LR", "ML"]
+    "neighbors": ["BF", "GH", "GN", "LR", "ML"],
+    "population": 31165654,
+    "areaKm2": 322463,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CL",
@@ -717,7 +1455,25 @@
     "centroid": [-38.152, -72.319],
     "flag": "cl.svg",
     "similarTo": [],
-    "neighbors": ["AR", "BO", "PE"]
+    "neighbors": ["AR", "BO", "PE"],
+    "population": 19458000,
+    "areaKm2": 756102,
+    "currencies": [
+      {
+        "code": "CLP",
+        "name": {
+          "tr": "Şili pesosu",
+          "en": "Chilean peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "CM",
@@ -737,7 +1493,29 @@
     "centroid": [4.585, 12.473],
     "flag": "cm.svg",
     "similarTo": [],
-    "neighbors": ["CF", "CG", "GA", "GQ", "NG", "TD"]
+    "neighbors": ["CF", "CG", "GA", "GQ", "NG", "TD"],
+    "population": 28372687,
+    "areaKm2": 475442,
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": {
+          "tr": "Orta Afrika CFA frangı",
+          "en": "Central African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CN",
@@ -757,7 +1535,25 @@
     "centroid": [32.498, 106.337],
     "flag": "cn.svg",
     "similarTo": ["VN"],
-    "neighbors": ["AF", "BT", "IN", "KG", "KP", "KZ", "LA", "MM", "MN", "NP", "PK", "RU", "TJ", "VN"]
+    "neighbors": ["AF", "BT", "IN", "KG", "KP", "KZ", "LA", "MM", "MN", "NP", "PK", "RU", "TJ", "VN"],
+    "population": 1404890000,
+    "areaKm2": 9562910,
+    "currencies": [
+      {
+        "code": "CNY",
+        "name": {
+          "tr": "Renminbi (yuan)",
+          "en": "Renminbi (yuan)"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Standart Çince",
+        "en": "Standard Chinese"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "CO",
@@ -777,7 +1573,25 @@
     "centroid": [3.373, -73.174],
     "flag": "co.svg",
     "similarTo": ["EC", "VE"],
-    "neighbors": ["BR", "EC", "PA", "PE", "VE"]
+    "neighbors": ["BR", "EC", "PA", "PE", "VE"],
+    "population": 52321152,
+    "areaKm2": 1141748,
+    "currencies": [
+      {
+        "code": "COP",
+        "name": {
+          "tr": "Kolombiya pesosu",
+          "en": "Colombian peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CR",
@@ -797,7 +1611,25 @@
     "centroid": [10.065, -84.078],
     "flag": "cr.svg",
     "similarTo": ["TH"],
-    "neighbors": ["NI", "PA"]
+    "neighbors": ["NI", "PA"],
+    "population": 5265575,
+    "areaKm2": 51180,
+    "currencies": [
+      {
+        "code": "CRC",
+        "name": {
+          "tr": "Kosta Rika colónu",
+          "en": "Costa Rican colón"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "CU",
@@ -817,7 +1649,25 @@
     "centroid": [21.334, -77.976],
     "flag": "cu.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 10985974,
+    "areaKm2": 109884,
+    "currencies": [
+      {
+        "code": "CUP",
+        "name": {
+          "tr": "Küba pesosu",
+          "en": "Cuban peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CV",
@@ -837,7 +1687,29 @@
     "centroid": [15.075, -23.639],
     "flag": "cv.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 555988,
+    "areaKm2": 4033,
+    "currencies": [
+      {
+        "code": "CVE",
+        "name": {
+          "tr": "Yeşil Burun Adaları eskudosu",
+          "en": "Cape Verdean escudo"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Cape Verde Kreolu",
+        "en": "Cape Verdean Creole"
+      },
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2020
   },
   {
     "id": "CY",
@@ -857,7 +1729,29 @@
     "centroid": [34.913, 33.084],
     "flag": "cy.svg",
     "similarTo": ["NCY", "XK"],
-    "neighbors": ["NCY"]
+    "neighbors": ["NCY"],
+    "population": 1344976,
+    "areaKm2": 9242,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Türkçe",
+        "en": "Turkish"
+      },
+      {
+        "tr": "Yunanca",
+        "en": "Modern Greek"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "CZ",
@@ -877,7 +1771,25 @@
     "centroid": [49.882, 15.378],
     "flag": "cz.svg",
     "similarTo": ["PH"],
-    "neighbors": ["AT", "DE", "PL", "SK"]
+    "neighbors": ["AT", "DE", "PL", "SK"],
+    "population": 10909500,
+    "areaKm2": 78871,
+    "currencies": [
+      {
+        "code": "CZK",
+        "name": {
+          "tr": "Çek korunası",
+          "en": "Czech koruna"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Çekçe",
+        "en": "Czech"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "DE",
@@ -897,7 +1809,25 @@
     "centroid": [50.962, 9.678],
     "flag": "de.svg",
     "similarTo": ["BE"],
-    "neighbors": ["AT", "BE", "CH", "CZ", "DK", "FR", "LU", "NL", "PL"]
+    "neighbors": ["AT", "BE", "CH", "CZ", "DK", "FR", "LU", "NL", "PL"],
+    "population": 83467117,
+    "areaKm2": 357588,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Almanca",
+        "en": "German"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "DJ",
@@ -917,7 +1847,29 @@
     "centroid": [11.976, 42.499],
     "flag": "dj.svg",
     "similarTo": [],
-    "neighbors": ["ER", "ET", "SML"]
+    "neighbors": ["ER", "ET", "SML"],
+    "population": 1000000,
+    "areaKm2": 23200,
+    "currencies": [
+      {
+        "code": "DJF",
+        "name": {
+          "tr": "Cibuti frangı",
+          "en": "Djiboutian franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "DK",
@@ -937,7 +1889,25 @@
     "centroid": [55.967, 9.018],
     "flag": "dk.svg",
     "similarTo": ["NO", "SE"],
-    "neighbors": ["DE"]
+    "neighbors": ["DE"],
+    "population": 5822863,
+    "areaKm2": 42925,
+    "currencies": [
+      {
+        "code": "DKK",
+        "name": {
+          "tr": "Danimarka kronu",
+          "en": "Danish krone"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Danca",
+        "en": "Danish"
+      }
+    ],
+    "populationYear": 2020
   },
   {
     "id": "DM",
@@ -957,7 +1927,25 @@
     "centroid": [15.459, -61.345],
     "flag": "dm.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 74656,
+    "areaKm2": 751,
+    "currencies": [
+      {
+        "code": "XCD",
+        "name": {
+          "tr": "Doğu Karayip doları",
+          "en": "Eastern Caribbean dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "DO",
@@ -977,7 +1965,25 @@
     "centroid": [19.104, -70.654],
     "flag": "do.svg",
     "similarTo": [],
-    "neighbors": ["HT"]
+    "neighbors": ["HT"],
+    "population": 10760028,
+    "areaKm2": 48671,
+    "currencies": [
+      {
+        "code": "DOP",
+        "name": {
+          "tr": "Dominik pesosu",
+          "en": "Dominican peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "DZ",
@@ -997,7 +2003,29 @@
     "centroid": [27.397, 2.808],
     "flag": "dz.svg",
     "similarTo": [],
-    "neighbors": ["EH", "LY", "MA", "ML", "MR", "NE", "TN"]
+    "neighbors": ["EH", "LY", "MA", "ML", "MR", "NE", "TN"],
+    "population": 45600000,
+    "areaKm2": 2381741,
+    "currencies": [
+      {
+        "code": "DZD",
+        "name": {
+          "tr": "Cezayir dinarı",
+          "en": "Algerian dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      {
+        "tr": "Standart Cezayir Berbericesi",
+        "en": "Standard Algerian Berber"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "EC",
@@ -1017,7 +2045,33 @@
     "centroid": [-1.259, -78.188],
     "flag": "ec.svg",
     "similarTo": ["CO", "VE"],
-    "neighbors": ["CO", "PE"]
+    "neighbors": ["CO", "PE"],
+    "population": 16938986,
+    "areaKm2": 257204,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Kiçvaca",
+        "en": "Kichwa"
+      },
+      {
+        "tr": "Şuar dili",
+        "en": "Shuar"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "EE",
@@ -1037,7 +2091,25 @@
     "centroid": [58.725, 25.867],
     "flag": "ee.svg",
     "similarTo": [],
-    "neighbors": ["LV", "RU"]
+    "neighbors": ["LV", "RU"],
+    "population": 1369995,
+    "areaKm2": 45335,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Estonca",
+        "en": "Estonian"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "EG",
@@ -1057,7 +2129,25 @@
     "centroid": [26.186, 29.446],
     "flag": "eg.svg",
     "similarTo": ["SY", "IQ", "YE"],
-    "neighbors": ["IL", "LY", "PS", "SD"]
+    "neighbors": ["IL", "LY", "PS", "SD"],
+    "population": 114500000,
+    "areaKm2": 1010408,
+    "currencies": [
+      {
+        "code": "EGP",
+        "name": {
+          "tr": "Mısır lirası",
+          "en": "Egyptian pound"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "EH",
@@ -1077,7 +2167,43 @@
     "centroid": [23.968, -12.63],
     "flag": "eh.svg",
     "similarTo": [],
-    "neighbors": ["DZ", "MA", "MR"]
+    "neighbors": ["DZ", "MA", "MR"],
+    "population": 607292,
+    "areaKm2": 266000,
+    "currencies": [
+      {
+        "code": "MAD",
+        "name": {
+          "tr": "Fas dirhemi",
+          "en": "Moroccan dirham"
+        }
+      },
+      {
+        "code": "DZD",
+        "name": {
+          "tr": "Cezayir dinarı",
+          "en": "Algerian dinar"
+        }
+      },
+      {
+        "code": "MRU",
+        "name": {
+          "tr": "Ugiya",
+          "en": "Mauritanian ouguiya"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "ER",
@@ -1097,7 +2223,33 @@
     "centroid": [15.787, 38.286],
     "flag": "er.svg",
     "similarTo": [],
-    "neighbors": ["DJ", "ET", "SD"]
+    "neighbors": ["DJ", "ET", "SD"],
+    "population": 3497000,
+    "areaKm2": 117600,
+    "currencies": [
+      {
+        "code": "ERN",
+        "name": {
+          "tr": "Eritre nakfası",
+          "en": "nakfa"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Tigrinya dili",
+        "en": "Tigrinya"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2019
   },
   {
     "id": "ES",
@@ -1117,7 +2269,25 @@
     "centroid": [40.091, -3.465],
     "flag": "es.svg",
     "similarTo": [],
-    "neighbors": ["AD", "FR", "PT"]
+    "neighbors": ["AD", "FR", "PT"],
+    "population": 48592909,
+    "areaKm2": 505990,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "ET",
@@ -1137,7 +2307,25 @@
     "centroid": [8.033, 39.089],
     "flag": "et.svg",
     "similarTo": ["BO", "GH"],
-    "neighbors": ["DJ", "ER", "KE", "SD", "SML", "SO", "SS"]
+    "neighbors": ["DJ", "ER", "KE", "SD", "SML", "SO", "SS"],
+    "population": 128691692,
+    "areaKm2": 1129819,
+    "currencies": [
+      {
+        "code": "ETB",
+        "name": {
+          "tr": "Birr",
+          "en": "bir"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Amharca",
+        "en": "Amharic"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "FI",
@@ -1157,7 +2345,29 @@
     "centroid": [63.252, 27.276],
     "flag": "fi.svg",
     "similarTo": ["SE", "IS"],
-    "neighbors": ["NO", "RU", "SE"]
+    "neighbors": ["NO", "RU", "SE"],
+    "population": 5652881,
+    "areaKm2": 338478,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fince",
+        "en": "Finnish"
+      },
+      {
+        "tr": "İsveççe",
+        "en": "Swedish"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "FJ",
@@ -1177,7 +2387,33 @@
     "centroid": [-17.826, 177.975],
     "flag": "fj.svg",
     "similarTo": ["TV"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 926276,
+    "areaKm2": 18274,
+    "currencies": [
+      {
+        "code": "FJD",
+        "name": {
+          "tr": "Fiji doları",
+          "en": "Fijian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Fiji Hintçesi",
+        "en": "Fiji Hindi"
+      },
+      {
+        "tr": "Fijice",
+        "en": "Fijian"
+      }
+    ],
+    "populationYear": 2018
   },
   {
     "id": "FM",
@@ -1197,7 +2433,25 @@
     "centroid": [6.888, 158.234],
     "flag": "fm.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 75817,
+    "areaKm2": 702,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "FR",
@@ -1217,7 +2471,25 @@
     "centroid": [46.696, 2.552],
     "flag": "fr.svg",
     "similarTo": ["NL", "IT"],
-    "neighbors": ["AD", "BE", "BR", "CH", "DE", "ES", "IT", "LU", "MC", "SR"]
+    "neighbors": ["AD", "BE", "BR", "CH", "DE", "ES", "IT", "LU", "MC", "SR"],
+    "population": 68605616,
+    "areaKm2": 643801,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "Euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "GA",
@@ -1237,7 +2509,25 @@
     "centroid": [-0.438, 11.836],
     "flag": "ga.svg",
     "similarTo": [],
-    "neighbors": ["CG", "CM", "GQ"]
+    "neighbors": ["CG", "CM", "GQ"],
+    "population": 2300000,
+    "areaKm2": 267667,
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": {
+          "tr": "Orta Afrika CFA frangı",
+          "en": "Central African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "GB",
@@ -1257,7 +2547,25 @@
     "centroid": [54.403, -2.116],
     "flag": "gb.svg",
     "similarTo": ["AU", "NZ"],
-    "neighbors": ["IE"]
+    "neighbors": ["IE"],
+    "population": 67326569,
+    "areaKm2": 242495,
+    "currencies": [
+      {
+        "code": "GBP",
+        "name": {
+          "tr": "İngiliz sterlini",
+          "en": "pound sterling"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "GD",
@@ -1277,7 +2585,29 @@
     "centroid": [12.113, -61.68],
     "flag": "gd.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 114299,
+    "areaKm2": 349,
+    "currencies": [
+      {
+        "code": "XCD",
+        "name": {
+          "tr": "Doğu Karayip doları",
+          "en": "Eastern Caribbean dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Grenada Kreolu",
+        "en": "Grenadian Creole English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "GE",
@@ -1297,7 +2627,25 @@
     "centroid": [41.87, 43.736],
     "flag": "ge.svg",
     "similarTo": [],
-    "neighbors": ["ABH", "AM", "AZ", "OST", "RU", "TR"]
+    "neighbors": ["ABH", "AM", "AZ", "OST", "RU", "TR"],
+    "population": 3929581,
+    "areaKm2": 69700,
+    "currencies": [
+      {
+        "code": "GEL",
+        "name": {
+          "tr": "Gürcü larisi",
+          "en": "Georgian lari"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Gürcüce",
+        "en": "Georgian"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "GH",
@@ -1317,7 +2665,25 @@
     "centroid": [7.718, -1.037],
     "flag": "gh.svg",
     "similarTo": ["BO", "ET"],
-    "neighbors": ["BF", "CI", "TG"]
+    "neighbors": ["BF", "CI", "TG"],
+    "population": 32833031,
+    "areaKm2": 238535,
+    "currencies": [
+      {
+        "code": "GHS",
+        "name": {
+          "tr": "Cedi",
+          "en": "Ghana cedi"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "GM",
@@ -1337,7 +2703,25 @@
     "centroid": [13.642, -14.998],
     "flag": "gm.svg",
     "similarTo": [],
-    "neighbors": ["SN"]
+    "neighbors": ["SN"],
+    "population": 2639916,
+    "areaKm2": 11300,
+    "currencies": [
+      {
+        "code": "GMD",
+        "name": {
+          "tr": "Dalasi",
+          "en": "dalasi"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "GN",
@@ -1357,7 +2741,29 @@
     "centroid": [10.619, -10.016],
     "flag": "gn.svg",
     "similarTo": ["ML", "SN"],
-    "neighbors": ["CI", "GW", "LR", "ML", "SL", "SN"]
+    "neighbors": ["CI", "GW", "LR", "ML", "SL", "SN"],
+    "population": 17521167,
+    "areaKm2": 245857,
+    "currencies": [
+      {
+        "code": "GNF",
+        "name": {
+          "tr": "Gine frangı",
+          "en": "Guinean franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Languages of Guinea",
+        "en": "languages of Guinea"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "GQ",
@@ -1377,7 +2783,33 @@
     "centroid": [1.565, 10.472],
     "flag": "gq.svg",
     "similarTo": [],
-    "neighbors": ["CM", "GA"]
+    "neighbors": ["CM", "GA"],
+    "population": 1847549,
+    "areaKm2": 28051,
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": {
+          "tr": "Orta Afrika CFA frangı",
+          "en": "Central African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "GR",
@@ -1397,7 +2829,25 @@
     "centroid": [39.493, 21.726],
     "flag": "gr.svg",
     "similarTo": ["UY"],
-    "neighbors": ["AL", "BG", "MK", "TR"]
+    "neighbors": ["AL", "BG", "MK", "TR"],
+    "population": 10566531,
+    "areaKm2": 131957,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Yunanca",
+        "en": "Greek"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "GT",
@@ -1417,7 +2867,25 @@
     "centroid": [14.982, -90.497],
     "flag": "gt.svg",
     "similarTo": [],
-    "neighbors": ["BZ", "HN", "MX", "SV"]
+    "neighbors": ["BZ", "HN", "MX", "SV"],
+    "population": 17263239,
+    "areaKm2": 108889,
+    "currencies": [
+      {
+        "code": "GTQ",
+        "name": {
+          "tr": "Guatemala quetzalı",
+          "en": "quetzal"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2018
   },
   {
     "id": "GW",
@@ -1437,7 +2905,25 @@
     "centroid": [12.164, -14.524],
     "flag": "gw.svg",
     "similarTo": [],
-    "neighbors": ["GN", "SN"]
+    "neighbors": ["GN", "SN"],
+    "population": 1861283,
+    "areaKm2": 36125,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "GY",
@@ -1457,7 +2943,25 @@
     "centroid": [5.124, -58.943],
     "flag": "gy.svg",
     "similarTo": [],
-    "neighbors": ["BR", "SR", "VE"]
+    "neighbors": ["BR", "SR", "VE"],
+    "population": 878674,
+    "areaKm2": 214970,
+    "currencies": [
+      {
+        "code": "GYD",
+        "name": {
+          "tr": "Guyana doları",
+          "en": "Guyanese dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "HN",
@@ -1477,7 +2981,25 @@
     "centroid": [14.795, -86.888],
     "flag": "hn.svg",
     "similarTo": ["NI", "SV"],
-    "neighbors": ["GT", "NI", "SV"]
+    "neighbors": ["GT", "NI", "SV"],
+    "population": 11002356,
+    "areaKm2": 112492,
+    "currencies": [
+      {
+        "code": "HNL",
+        "name": {
+          "tr": "Honduras lempirası",
+          "en": "Honduran lempira"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "HR",
@@ -1497,7 +3019,25 @@
     "centroid": [45.806, 16.372],
     "flag": "hr.svg",
     "similarTo": ["SK", "SI", "RS"],
-    "neighbors": ["BA", "HU", "ME", "RS", "SI"]
+    "neighbors": ["BA", "HU", "ME", "RS", "SI"],
+    "population": 3871833,
+    "areaKm2": 56594,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Hırvatça",
+        "en": "Croatian"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "HT",
@@ -1517,7 +3057,29 @@
     "centroid": [19.264, -72.224],
     "flag": "ht.svg",
     "similarTo": ["LI"],
-    "neighbors": ["DO"]
+    "neighbors": ["DO"],
+    "population": 10981229,
+    "areaKm2": 27750,
+    "currencies": [
+      {
+        "code": "HTG",
+        "name": {
+          "tr": "Haiti gurdu",
+          "en": "Haitian gourde"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Haiti Kreolü",
+        "en": "Haitian Creole"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "HU",
@@ -1537,7 +3099,25 @@
     "centroid": [47.087, 19.448],
     "flag": "hu.svg",
     "similarTo": [],
-    "neighbors": ["AT", "HR", "RO", "RS", "SI", "SK", "UA"]
+    "neighbors": ["AT", "HR", "RO", "RS", "SI", "SK", "UA"],
+    "population": 9489000,
+    "areaKm2": 93011,
+    "currencies": [
+      {
+        "code": "HUF",
+        "name": {
+          "tr": "Macar forinti",
+          "en": "forint"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Macarca",
+        "en": "Hungarian"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "ID",
@@ -1557,7 +3137,25 @@
     "centroid": [-0.954, 101.893],
     "flag": "id.svg",
     "similarTo": ["MC", "PL"],
-    "neighbors": ["MY", "PG", "TL"]
+    "neighbors": ["MY", "PG", "TL"],
+    "population": 275439000,
+    "areaKm2": 1916907,
+    "currencies": [
+      {
+        "code": "IDR",
+        "name": {
+          "tr": "Endonezya rupiahı",
+          "en": "rupiah"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Endonezce",
+        "en": "Indonesian"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "IE",
@@ -1577,7 +3175,29 @@
     "centroid": [53.079, -7.799],
     "flag": "ie.svg",
     "similarTo": ["CI", "IT"],
-    "neighbors": ["GB"]
+    "neighbors": ["GB"],
+    "population": 5149139,
+    "areaKm2": 69797,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "İrlandaca",
+        "en": "Irish"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "IL",
@@ -1597,7 +3217,25 @@
     "centroid": [30.911, 34.848],
     "flag": "il.svg",
     "similarTo": [],
-    "neighbors": ["EG", "JO", "LB", "PS", "SY"]
+    "neighbors": ["EG", "JO", "LB", "PS", "SY"],
+    "population": 9840000,
+    "areaKm2": 20770,
+    "currencies": [
+      {
+        "code": "ILS",
+        "name": {
+          "tr": "Yeni İsrail Şekeli",
+          "en": "new shekel"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İbranice",
+        "en": "Hebrew"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "IN",
@@ -1617,7 +3255,29 @@
     "centroid": [22.687, 79.358],
     "flag": "in.svg",
     "similarTo": ["NE"],
-    "neighbors": ["BD", "BT", "CN", "MM", "NP", "PK"]
+    "neighbors": ["BD", "BT", "CN", "MM", "NP", "PK"],
+    "population": 1450935791,
+    "areaKm2": 3287593,
+    "currencies": [
+      {
+        "code": "INR",
+        "name": {
+          "tr": "Hindistan rupisi",
+          "en": "Indian rupee"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Hintçe",
+        "en": "Hindi"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "IQ",
@@ -1637,7 +3297,29 @@
     "centroid": [33.094, 43.262],
     "flag": "iq.svg",
     "similarTo": ["SY", "EG"],
-    "neighbors": ["IR", "JO", "KW", "SA", "SY", "TR"]
+    "neighbors": ["IR", "JO", "KW", "SA", "SY", "TR"],
+    "population": 43500000,
+    "areaKm2": 437072,
+    "currencies": [
+      {
+        "code": "IQD",
+        "name": {
+          "tr": "Irak dinarı",
+          "en": "Iraqi dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Kürtçe",
+        "en": "Kurdish language"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "IR",
@@ -1657,7 +3339,25 @@
     "centroid": [32.166, 54.931],
     "flag": "ir.svg",
     "similarTo": [],
-    "neighbors": ["AF", "AM", "AZ", "IQ", "PK", "TM", "TR"]
+    "neighbors": ["AF", "AM", "AZ", "IQ", "PK", "TM", "TR"],
+    "population": 92417700,
+    "areaKm2": 1648195,
+    "currencies": [
+      {
+        "code": "IRR",
+        "name": {
+          "tr": "İran riyali",
+          "en": "Iranian rial"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Farsça",
+        "en": "Persian"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "IS",
@@ -1677,7 +3377,25 @@
     "centroid": [64.779, -18.674],
     "flag": "is.svg",
     "similarTo": ["NO", "FI"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 376248,
+    "areaKm2": 103004,
+    "currencies": [
+      {
+        "code": "ISK",
+        "name": {
+          "tr": "İzlanda kronası",
+          "en": "Icelandic króna"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İzlandaca",
+        "en": "Icelandic"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "IT",
@@ -1697,7 +3415,25 @@
     "centroid": [44.732, 11.077],
     "flag": "it.svg",
     "similarTo": ["IE", "MX"],
-    "neighbors": ["AT", "CH", "FR", "SI", "SM", "VA"]
+    "neighbors": ["AT", "CH", "FR", "SI", "SM", "VA"],
+    "population": 58850717,
+    "areaKm2": 302068,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İtalyanca",
+        "en": "Italian"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "JM",
@@ -1717,7 +3453,29 @@
     "centroid": [18.137, -77.319],
     "flag": "jm.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 2734093,
+    "areaKm2": 10992,
+    "currencies": [
+      {
+        "code": "JMD",
+        "name": {
+          "tr": "Jamaika doları",
+          "en": "Jamaican dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Jamaika Patoisi",
+        "en": "Jamaican Patois"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2019
   },
   {
     "id": "JO",
@@ -1737,7 +3495,25 @@
     "centroid": [30.805, 36.376],
     "flag": "jo.svg",
     "similarTo": ["PS", "SD"],
-    "neighbors": ["IL", "IQ", "PS", "SA", "SY"]
+    "neighbors": ["IL", "IQ", "PS", "SA", "SY"],
+    "population": 11300000,
+    "areaKm2": 89341,
+    "currencies": [
+      {
+        "code": "JOD",
+        "name": {
+          "tr": "Ürdün dinarı",
+          "en": "Jordanian dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "JP",
@@ -1757,7 +3533,25 @@
     "centroid": [36.143, 138.442],
     "flag": "jp.svg",
     "similarTo": ["BD", "PW"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 123802000,
+    "areaKm2": 377974,
+    "currencies": [
+      {
+        "code": "JPY",
+        "name": {
+          "tr": "Japon yeni",
+          "en": "yen"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Japonca",
+        "en": "Japanese"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "KE",
@@ -1777,7 +3571,29 @@
     "centroid": [0.549, 37.908],
     "flag": "ke.svg",
     "similarTo": [],
-    "neighbors": ["ET", "SO", "SS", "TZ", "UG"]
+    "neighbors": ["ET", "SO", "SS", "TZ", "UG"],
+    "population": 47564296,
+    "areaKm2": 581309,
+    "currencies": [
+      {
+        "code": "KES",
+        "name": {
+          "tr": "Kenya şilini",
+          "en": "Kenyan shilling"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Sevahilice",
+        "en": "Swahili"
+      }
+    ],
+    "populationYear": 2019
   },
   {
     "id": "KG",
@@ -1797,7 +3613,29 @@
     "centroid": [41.669, 74.533],
     "flag": "kg.svg",
     "similarTo": [],
-    "neighbors": ["CN", "KZ", "TJ", "UZ"]
+    "neighbors": ["CN", "KZ", "TJ", "UZ"],
+    "population": 7281800,
+    "areaKm2": 199951,
+    "currencies": [
+      {
+        "code": "KGS",
+        "name": {
+          "tr": "Kırgızistan somu",
+          "en": "Kyrgyz som"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Kırgızca",
+        "en": "Kyrgyz"
+      },
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "KH",
@@ -1817,7 +3655,25 @@
     "centroid": [12.648, 104.505],
     "flag": "kh.svg",
     "similarTo": [],
-    "neighbors": ["LA", "TH", "VN"]
+    "neighbors": ["LA", "TH", "VN"],
+    "population": 17423880,
+    "areaKm2": 181035,
+    "currencies": [
+      {
+        "code": "KHR",
+        "name": {
+          "tr": "Riel",
+          "en": "riel"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Kmer",
+        "en": "Khmer"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "KI",
@@ -1837,7 +3693,29 @@
     "centroid": [1.82, -157.385],
     "flag": "ki.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 134518,
+    "areaKm2": 811,
+    "currencies": [
+      {
+        "code": "AUD",
+        "name": {
+          "tr": "Avustralya doları",
+          "en": "Australian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Kiribatice",
+        "en": "Gilbertese"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "KM",
@@ -1857,7 +3735,33 @@
     "centroid": [-11.728, 43.318],
     "flag": "km.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 900000,
+    "areaKm2": 2034,
+    "currencies": [
+      {
+        "code": "KMF",
+        "name": {
+          "tr": "Komor frangı",
+          "en": "Comorian franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      {
+        "tr": "Komorca",
+        "en": "Comorian"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "KN",
@@ -1877,7 +3781,25 @@
     "centroid": [17.337, -62.758],
     "flag": "kn.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 46922,
+    "areaKm2": 272,
+    "currencies": [
+      {
+        "code": "XCD",
+        "name": {
+          "tr": "Doğu Karayip doları",
+          "en": "Eastern Caribbean dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "KP",
@@ -1897,7 +3819,29 @@
     "centroid": [39.885, 126.445],
     "flag": "kp.svg",
     "similarTo": [],
-    "neighbors": ["CN", "KR", "RU"]
+    "neighbors": ["CN", "KR", "RU"],
+    "population": 26418204,
+    "areaKm2": 120540,
+    "currencies": [
+      {
+        "code": "KPW",
+        "name": {
+          "tr": "Kuzey Kore wonu",
+          "en": "North Korean won"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Kuzey Kore standart dili",
+        "en": "North Korean standard language"
+      },
+      {
+        "tr": "Korece",
+        "en": "Korean"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "KR",
@@ -1917,7 +3861,29 @@
     "centroid": [36.385, 128.13],
     "flag": "kr.svg",
     "similarTo": [],
-    "neighbors": ["KP"]
+    "neighbors": ["KP"],
+    "population": 51628117,
+    "areaKm2": 100295,
+    "currencies": [
+      {
+        "code": "KRW",
+        "name": {
+          "tr": "Güney Kore wonu",
+          "en": "won"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Korece",
+        "en": "Korean"
+      },
+      {
+        "tr": "Kore İşaret Dili",
+        "en": "Korean Sign Language"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "KW",
@@ -1937,7 +3903,25 @@
     "centroid": [29.414, 47.314],
     "flag": "kw.svg",
     "similarTo": ["AE", "PS"],
-    "neighbors": ["IQ", "SA"]
+    "neighbors": ["IQ", "SA"],
+    "population": 4300000,
+    "areaKm2": 17818,
+    "currencies": [
+      {
+        "code": "KWD",
+        "name": {
+          "tr": "Kuveyt dinarı",
+          "en": "Kuwaiti dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "KZ",
@@ -1957,7 +3941,29 @@
     "centroid": [49.054, 68.686],
     "flag": "kz.svg",
     "similarTo": [],
-    "neighbors": ["CN", "KG", "RU", "TM", "UZ"]
+    "neighbors": ["CN", "KG", "RU", "TM", "UZ"],
+    "population": 20139914,
+    "areaKm2": 2724910,
+    "currencies": [
+      {
+        "code": "KZT",
+        "name": {
+          "tr": "Tenge",
+          "en": "Kazakhstani tenge"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Kazakça",
+        "en": "Kazakh"
+      },
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "LA",
@@ -1977,7 +3983,25 @@
     "centroid": [19.432, 102.534],
     "flag": "la.svg",
     "similarTo": [],
-    "neighbors": ["CN", "KH", "MM", "TH", "VN"]
+    "neighbors": ["CN", "KH", "MM", "TH", "VN"],
+    "population": 6858160,
+    "areaKm2": 236800,
+    "currencies": [
+      {
+        "code": "LAK",
+        "name": {
+          "tr": "Laos kipi",
+          "en": "Lao kip"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Laoca",
+        "en": "Lao"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "LB",
@@ -1997,7 +4021,25 @@
     "centroid": [34.133, 35.993],
     "flag": "lb.svg",
     "similarTo": [],
-    "neighbors": ["IL", "SY"]
+    "neighbors": ["IL", "SY"],
+    "population": 5300000,
+    "areaKm2": 10452,
+    "currencies": [
+      {
+        "code": "LBP",
+        "name": {
+          "tr": "Lübnan lirası",
+          "en": "Lebanese pound"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "LC",
@@ -2017,7 +4059,25 @@
     "centroid": [13.892, -60.98],
     "flag": "lc.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 167591,
+    "areaKm2": 617,
+    "currencies": [
+      {
+        "code": "XCD",
+        "name": {
+          "tr": "Doğu Karayip doları",
+          "en": "Eastern Caribbean dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "LI",
@@ -2037,7 +4097,25 @@
     "centroid": [47.111, 9.559],
     "flag": "li.svg",
     "similarTo": ["HT"],
-    "neighbors": ["AT", "CH"]
+    "neighbors": ["AT", "CH"],
+    "population": 38020,
+    "areaKm2": 161,
+    "currencies": [
+      {
+        "code": "CHF",
+        "name": {
+          "tr": "İsviçre frangı",
+          "en": "Swiss franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Almanca",
+        "en": "German"
+      }
+    ],
+    "populationYear": 2019
   },
   {
     "id": "LK",
@@ -2057,7 +4135,29 @@
     "centroid": [7.581, 80.705],
     "flag": "lk.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 22037000,
+    "areaKm2": 65610,
+    "currencies": [
+      {
+        "code": "LKR",
+        "name": {
+          "tr": "Sri Lanka rupisi",
+          "en": "Sri Lankan rupee"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Tamilce",
+        "en": "Tamil"
+      },
+      {
+        "tr": "Seylanca",
+        "en": "Sinhala"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "LR",
@@ -2077,7 +4177,32 @@
     "centroid": [6.447, -9.46],
     "flag": "lr.svg",
     "similarTo": ["US", "MY"],
-    "neighbors": ["CI", "GN", "SL"]
+    "neighbors": ["CI", "GN", "SL"],
+    "population": 5214030,
+    "areaKm2": 111369,
+    "currencies": [
+      {
+        "code": "LRD",
+        "name": {
+          "tr": "Liberya doları",
+          "en": "Liberian dollar"
+        }
+      },
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "LS",
@@ -2097,7 +4222,36 @@
     "centroid": [-29.48, 28.247],
     "flag": "ls.svg",
     "similarTo": [],
-    "neighbors": ["ZA"]
+    "neighbors": ["ZA"],
+    "population": 2233339,
+    "areaKm2": 30355,
+    "currencies": [
+      {
+        "code": "LSL",
+        "name": {
+          "tr": "Lesotho lotisi",
+          "en": "Lesotho loti"
+        }
+      },
+      {
+        "code": "ZAR",
+        "name": {
+          "tr": "Güney Afrika randı",
+          "en": "South African rand"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Sotho dili",
+        "en": "Sesotho"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "LT",
@@ -2117,7 +4271,25 @@
     "centroid": [55.104, 24.09],
     "flag": "lt.svg",
     "similarTo": ["BO"],
-    "neighbors": ["BY", "LV", "PL", "RU"]
+    "neighbors": ["BY", "LV", "PL", "RU"],
+    "population": 2860002,
+    "areaKm2": 65300,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "Euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Litvanca",
+        "en": "Lithuanian"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "LU",
@@ -2137,7 +4309,33 @@
     "centroid": [49.734, 6.078],
     "flag": "lu.svg",
     "similarTo": ["NL"],
-    "neighbors": ["BE", "DE", "FR"]
+    "neighbors": ["BE", "DE", "FR"],
+    "population": 690959,
+    "areaKm2": 2593,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Almanca",
+        "en": "German"
+      },
+      {
+        "tr": "Lüksemburgca",
+        "en": "Luxembourgish"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "LV",
@@ -2157,7 +4355,25 @@
     "centroid": [57.067, 25.459],
     "flag": "lv.svg",
     "similarTo": ["AT"],
-    "neighbors": ["BY", "EE", "LT", "RU"]
+    "neighbors": ["BY", "EE", "LT", "RU"],
+    "population": 1845096,
+    "areaKm2": 64594,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Letonca",
+        "en": "Latvian"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "LY",
@@ -2177,7 +4393,29 @@
     "centroid": [26.639, 18.011],
     "flag": "ly.svg",
     "similarTo": [],
-    "neighbors": ["DZ", "EG", "NE", "SD", "TD", "TN"]
+    "neighbors": ["DZ", "EG", "NE", "SD", "TD", "TN"],
+    "population": 7100000,
+    "areaKm2": 1759540,
+    "currencies": [
+      {
+        "code": "LYD",
+        "name": {
+          "tr": "Libya dinarı",
+          "en": "Libyan dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fasih Arapça",
+        "en": "Modern Standard Arabic"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "MA",
@@ -2197,7 +4435,29 @@
     "centroid": [31.651, -7.187],
     "flag": "ma.svg",
     "similarTo": [],
-    "neighbors": ["DZ", "EH"]
+    "neighbors": ["DZ", "EH"],
+    "population": 38300000,
+    "areaKm2": 446550,
+    "currencies": [
+      {
+        "code": "MAD",
+        "name": {
+          "tr": "Fas dirhemi",
+          "en": "Moroccan dirham"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      },
+      {
+        "tr": "Tamazight dili",
+        "en": "Tamazight"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "MC",
@@ -2217,7 +4477,25 @@
     "centroid": [43.74, 7.398],
     "flag": "mc.svg",
     "similarTo": ["ID", "PL"],
-    "neighbors": ["FR"]
+    "neighbors": ["FR"],
+    "population": 38857,
+    "areaKm2": 2.08,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "MD",
@@ -2237,7 +4515,25 @@
     "centroid": [47.435, 28.488],
     "flag": "md.svg",
     "similarTo": ["AD", "RO"],
-    "neighbors": ["RO", "UA"]
+    "neighbors": ["RO", "UA"],
+    "population": 2409207,
+    "areaKm2": 33844,
+    "currencies": [
+      {
+        "code": "MDL",
+        "name": {
+          "tr": "Moldova leyi",
+          "en": "Moldovan leu"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Rumence",
+        "en": "Romanian"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "ME",
@@ -2257,7 +4553,25 @@
     "centroid": [42.803, 19.144],
     "flag": "me.svg",
     "similarTo": [],
-    "neighbors": ["AL", "BA", "HR", "RS", "XK"]
+    "neighbors": ["AL", "BA", "HR", "RS", "XK"],
+    "population": 617213,
+    "areaKm2": 13883,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Karadağca",
+        "en": "Montenegrin"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "MG",
@@ -2277,7 +4591,29 @@
     "centroid": [-18.628, 46.704],
     "flag": "mg.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 31964956,
+    "areaKm2": 587295,
+    "currencies": [
+      {
+        "code": "MGA",
+        "name": {
+          "tr": "Ariary",
+          "en": "ariary"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Malgaşça",
+        "en": "Malagasy"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "MH",
@@ -2297,7 +4633,29 @@
     "centroid": [7.083, 171.194],
     "flag": "mh.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 54366,
+    "areaKm2": 181,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Marşalca",
+        "en": "Marshallese"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "MK",
@@ -2317,7 +4675,29 @@
     "centroid": [41.558, 21.556],
     "flag": "mk.svg",
     "similarTo": [],
-    "neighbors": ["AL", "BG", "GR", "RS", "XK"]
+    "neighbors": ["AL", "BG", "GR", "RS", "XK"],
+    "population": 1836713,
+    "areaKm2": 25713,
+    "currencies": [
+      {
+        "code": "MKD",
+        "name": {
+          "tr": "Makedon denarı",
+          "en": "Macedonian denar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Makedonca",
+        "en": "Macedonian"
+      },
+      {
+        "tr": "Arnavutça",
+        "en": "Albanian"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "ML",
@@ -2337,7 +4717,41 @@
     "centroid": [18.693, -2.038],
     "flag": "ml.svg",
     "similarTo": ["GN", "SN"],
-    "neighbors": ["BF", "CI", "DZ", "GN", "MR", "NE", "SN"]
+    "neighbors": ["BF", "CI", "DZ", "GN", "MR", "NE", "SN"],
+    "population": 22395489,
+    "areaKm2": 1241231,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Bambara dili",
+        "en": "Bambara"
+      },
+      {
+        "tr": "Fulani dili",
+        "en": "Fula"
+      },
+      {
+        "tr": "Soninke dili",
+        "en": "Soninke"
+      },
+      {
+        "tr": "Songhay dilleri",
+        "en": "Songhay"
+      },
+      {
+        "tr": "Tamaşekçe",
+        "en": "Tamasheq"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "MM",
@@ -2357,7 +4771,25 @@
     "centroid": [21.574, 95.804],
     "flag": "mm.svg",
     "similarTo": [],
-    "neighbors": ["BD", "CN", "IN", "LA", "TH"]
+    "neighbors": ["BD", "CN", "IN", "LA", "TH"],
+    "population": 53370609,
+    "areaKm2": 676577,
+    "currencies": [
+      {
+        "code": "MMK",
+        "name": {
+          "tr": "Kyat",
+          "en": "kyat"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Myanmarca",
+        "en": "Burmese"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "MN",
@@ -2377,7 +4809,25 @@
     "centroid": [45.997, 104.15],
     "flag": "mn.svg",
     "similarTo": [],
-    "neighbors": ["CN", "RU"]
+    "neighbors": ["CN", "RU"],
+    "population": 3409939,
+    "areaKm2": 1564116,
+    "currencies": [
+      {
+        "code": "MNT",
+        "name": {
+          "tr": "Tögrög",
+          "en": "Mongolian tögrög"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Moğolca",
+        "en": "Mongolian"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "MR",
@@ -2397,7 +4847,29 @@
     "centroid": [19.587, -9.74],
     "flag": "mr.svg",
     "similarTo": [],
-    "neighbors": ["DZ", "EH", "ML", "SN"]
+    "neighbors": ["DZ", "EH", "ML", "SN"],
+    "population": 4900000,
+    "areaKm2": 1030700,
+    "currencies": [
+      {
+        "code": "MRU",
+        "name": {
+          "tr": "Ugiya",
+          "en": "Mauritanian ouguiya"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "MT",
@@ -2417,7 +4889,29 @@
     "centroid": [35.893, 14.433],
     "flag": "mt.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 553214,
+    "areaKm2": 316,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Maltaca",
+        "en": "Maltese"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "MU",
@@ -2437,7 +4931,29 @@
     "centroid": [-20.3, 57.566],
     "flag": "mu.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 1264613,
+    "areaKm2": 2040,
+    "currencies": [
+      {
+        "code": "MUR",
+        "name": {
+          "tr": "Mauritius rupisi",
+          "en": "Mauritian rupee"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "MV",
@@ -2457,7 +4973,25 @@
     "centroid": [4.174, 73.508],
     "flag": "mv.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 436330,
+    "areaKm2": 298,
+    "currencies": [
+      {
+        "code": "MVR",
+        "name": {
+          "tr": "Rufiyaa",
+          "en": "Maldivian rufiyaa"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Divehi dili",
+        "en": "Maldivian"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "MW",
@@ -2477,7 +5011,33 @@
     "centroid": [-13.387, 33.608],
     "flag": "mw.svg",
     "similarTo": [],
-    "neighbors": ["MZ", "TZ", "ZM"]
+    "neighbors": ["MZ", "TZ", "ZM"],
+    "population": 17563749,
+    "areaKm2": 118484,
+    "currencies": [
+      {
+        "code": "MWK",
+        "name": {
+          "tr": "Malavi kwachası",
+          "en": "Malawian kwacha"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Tumbuka dili",
+        "en": "Tumbuka"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Çevaca",
+        "en": "Chewa"
+      }
+    ],
+    "populationYear": 2018
   },
   {
     "id": "MX",
@@ -2497,7 +5057,33 @@
     "centroid": [23.92, -102.289],
     "flag": "mx.svg",
     "similarTo": ["IT"],
-    "neighbors": ["BZ", "GT", "US"]
+    "neighbors": ["BZ", "GT", "US"],
+    "population": 132274416,
+    "areaKm2": 1960647,
+    "currencies": [
+      {
+        "code": "MXN",
+        "name": {
+          "tr": "Meksika pesosu",
+          "en": "peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Nahuatl dili",
+        "en": "Nahuatl"
+      },
+      {
+        "tr": "Yukatek Mayacası",
+        "en": "Yucatec Maya"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "MY",
@@ -2517,7 +5103,25 @@
     "centroid": [2.529, 113.837],
     "flag": "my.svg",
     "similarTo": ["US", "LR"],
-    "neighbors": ["BN", "ID", "TH"]
+    "neighbors": ["BN", "ID", "TH"],
+    "population": 34231700,
+    "areaKm2": 330803,
+    "currencies": [
+      {
+        "code": "MYR",
+        "name": {
+          "tr": "Ringgit",
+          "en": "Malaysian ringgit"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Malayca",
+        "en": "Malay"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "MZ",
@@ -2537,7 +5141,25 @@
     "centroid": [-13.943, 37.838],
     "flag": "mz.svg",
     "similarTo": [],
-    "neighbors": ["MW", "SZ", "TZ", "ZA", "ZM", "ZW"]
+    "neighbors": ["MW", "SZ", "TZ", "ZA", "ZM", "ZW"],
+    "population": 29668834,
+    "areaKm2": 801590,
+    "currencies": [
+      {
+        "code": "MZN",
+        "name": {
+          "tr": "Metical",
+          "en": "Mozambican metical"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "NA",
@@ -2557,7 +5179,32 @@
     "centroid": [-20.575, 17.108],
     "flag": "na.svg",
     "similarTo": [],
-    "neighbors": ["AO", "BW", "ZA", "ZM"]
+    "neighbors": ["AO", "BW", "ZA", "ZM"],
+    "population": 2533794,
+    "areaKm2": 825615,
+    "currencies": [
+      {
+        "code": "NAD",
+        "name": {
+          "tr": "Namibya doları",
+          "en": "Namibian dollar"
+        }
+      },
+      {
+        "code": "ZAR",
+        "name": {
+          "tr": "Güney Afrika randı",
+          "en": "South African rand"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "NCY",
@@ -2577,7 +5224,25 @@
     "centroid": [35.216, 33.692],
     "flag": "ncy.svg",
     "similarTo": ["TR", "CY"],
-    "neighbors": ["CY"]
+    "neighbors": ["CY"],
+    "population": 489308,
+    "areaKm2": 3355,
+    "currencies": [
+      {
+        "code": "TRY",
+        "name": {
+          "tr": "Türk lirası",
+          "en": "Turkish lira"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Türkçe",
+        "en": "Turkish"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "NE",
@@ -2597,7 +5262,25 @@
     "centroid": [17.446, 9.504],
     "flag": "ne.svg",
     "similarTo": ["IN", "CI"],
-    "neighbors": ["BF", "BJ", "DZ", "LY", "ML", "NG", "TD"]
+    "neighbors": ["BF", "BJ", "DZ", "LY", "ML", "NG", "TD"],
+    "population": 21477348,
+    "areaKm2": 1267000,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Hevsâ",
+        "en": "Hausa"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "NG",
@@ -2617,7 +5300,25 @@
     "centroid": [9.44, 7.503],
     "flag": "ng.svg",
     "similarTo": [],
-    "neighbors": ["BJ", "CM", "NE", "TD"]
+    "neighbors": ["BJ", "CM", "NE", "TD"],
+    "population": 211400708,
+    "areaKm2": 923768,
+    "currencies": [
+      {
+        "code": "NGN",
+        "name": {
+          "tr": "Nijerya nairası",
+          "en": "naira"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "NI",
@@ -2637,7 +5338,25 @@
     "centroid": [12.671, -85.069],
     "flag": "ni.svg",
     "similarTo": ["SV", "HN"],
-    "neighbors": ["CR", "HN"]
+    "neighbors": ["CR", "HN"],
+    "population": 7005764,
+    "areaKm2": 120340,
+    "currencies": [
+      {
+        "code": "NIO",
+        "name": {
+          "tr": "Kordoba",
+          "en": "Nicaraguan córdoba"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "NL",
@@ -2657,7 +5376,25 @@
     "centroid": [52.422, 5.611],
     "flag": "nl.svg",
     "similarTo": ["LU", "FR"],
-    "neighbors": ["BE", "DE"]
+    "neighbors": ["BE", "DE"],
+    "population": 17100715,
+    "areaKm2": 42201,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "Euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Felemenkçe",
+        "en": "Dutch"
+      }
+    ],
+    "populationYear": 2013
   },
   {
     "id": "NO",
@@ -2677,7 +5414,29 @@
     "centroid": [61.357, 9.68],
     "flag": "no.svg",
     "similarTo": ["IS", "DK"],
-    "neighbors": ["FI", "RU", "SE"]
+    "neighbors": ["FI", "RU", "SE"],
+    "population": 5627400,
+    "areaKm2": 385207,
+    "currencies": [
+      {
+        "code": "NOK",
+        "name": {
+          "tr": "Norveç kronu",
+          "en": "Norwegian krone"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Norveççe",
+        "en": "Norwegian"
+      },
+      {
+        "tr": "Laponca",
+        "en": "Sámi"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "NP",
@@ -2697,7 +5456,25 @@
     "centroid": [28.298, 83.64],
     "flag": "np.svg",
     "similarTo": [],
-    "neighbors": ["CN", "IN"]
+    "neighbors": ["CN", "IN"],
+    "population": 29164578,
+    "areaKm2": 147181,
+    "currencies": [
+      {
+        "code": "NPR",
+        "name": {
+          "tr": "Nepal rupisi",
+          "en": "Nepalese rupee"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Nepalce",
+        "en": "Nepali"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "NR",
@@ -2717,7 +5494,29 @@
     "centroid": [-0.52, 166.933],
     "flag": "nr.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 13650,
+    "areaKm2": 21.2,
+    "currencies": [
+      {
+        "code": "AUD",
+        "name": {
+          "tr": "Avustralya doları",
+          "en": "Australian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Nauruca",
+        "en": "Nauruan"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "NZ",
@@ -2737,7 +5536,33 @@
     "centroid": [-43.973, 170.529],
     "flag": "nz.svg",
     "similarTo": ["AU", "GB"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 5307800,
+    "areaKm2": 268021,
+    "currencies": [
+      {
+        "code": "NZD",
+        "name": {
+          "tr": "Yeni Zelanda doları",
+          "en": "New Zealand dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Maorice",
+        "en": "Māori"
+      },
+      {
+        "tr": "Yeni Zelanda İşaret Dili",
+        "en": "New Zealand Sign Language"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "OM",
@@ -2757,7 +5582,25 @@
     "centroid": [22.12, 57.337],
     "flag": "om.svg",
     "similarTo": [],
-    "neighbors": ["AE", "SA", "YE"]
+    "neighbors": ["AE", "SA", "YE"],
+    "population": 5100000,
+    "areaKm2": 309500,
+    "currencies": [
+      {
+        "code": "OMR",
+        "name": {
+          "tr": "Umman riyali",
+          "en": "Omani rial"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "OST",
@@ -2777,7 +5620,33 @@
     "centroid": [42.391, 44.131],
     "flag": "ost.svg",
     "similarTo": [],
-    "neighbors": ["GE", "RU"]
+    "neighbors": ["GE", "RU"],
+    "population": 56520,
+    "areaKm2": 3900,
+    "currencies": [
+      {
+        "code": "RUB",
+        "name": {
+          "tr": "Rus rublesi",
+          "en": "Russian ruble"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      },
+      {
+        "tr": "Gürcüce",
+        "en": "Georgian"
+      },
+      {
+        "tr": "Osetçe",
+        "en": "Ossetian"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "PA",
@@ -2797,7 +5666,32 @@
     "centroid": [8.722, -80.352],
     "flag": "pa.svg",
     "similarTo": [],
-    "neighbors": ["CO", "CR"]
+    "neighbors": ["CO", "CR"],
+    "population": 4570133,
+    "areaKm2": 74177,
+    "currencies": [
+      {
+        "code": "PAB",
+        "name": {
+          "tr": "Panama balboası",
+          "en": "Panamanian balboa"
+        }
+      },
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "PE",
@@ -2817,7 +5711,33 @@
     "centroid": [-12.977, -72.9],
     "flag": "pe.svg",
     "similarTo": [],
-    "neighbors": ["BO", "BR", "CL", "CO", "EC"]
+    "neighbors": ["BO", "BR", "CL", "CO", "EC"],
+    "population": 34157732,
+    "areaKm2": 1285216,
+    "currencies": [
+      {
+        "code": "PEN",
+        "name": {
+          "tr": "Peru solü",
+          "en": "Peruvian sol"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      },
+      {
+        "tr": "Keçuvaca",
+        "en": "Quechua"
+      },
+      {
+        "tr": "Aymaraca",
+        "en": "Aymara"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "PG",
@@ -2837,7 +5757,33 @@
     "centroid": [-5.695, 143.91],
     "flag": "pg.svg",
     "similarTo": [],
-    "neighbors": ["ID"]
+    "neighbors": ["ID"],
+    "population": 8935000,
+    "areaKm2": 462840,
+    "currencies": [
+      {
+        "code": "PGK",
+        "name": {
+          "tr": "Papua Yeni Gine kinası",
+          "en": "kina"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Tok Pisin",
+        "en": "Tok Pisin"
+      },
+      {
+        "tr": "Hiri Motu",
+        "en": "Hiri Motu"
+      }
+    ],
+    "populationYear": 2020
   },
   {
     "id": "PH",
@@ -2857,7 +5803,29 @@
     "centroid": [11.198, 122.465],
     "flag": "ph.svg",
     "similarTo": ["CZ"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 112729484,
+    "areaKm2": 343448,
+    "currencies": [
+      {
+        "code": "PHP",
+        "name": {
+          "tr": "Filipinler pesosu",
+          "en": "Philippine peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Filipince",
+        "en": "Filipino"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "PK",
@@ -2877,7 +5845,29 @@
     "centroid": [29.328, 68.546],
     "flag": "pk.svg",
     "similarTo": [],
-    "neighbors": ["AF", "CN", "IN", "IR"]
+    "neighbors": ["AF", "CN", "IN", "IR"],
+    "population": 241499431,
+    "areaKm2": 881913,
+    "currencies": [
+      {
+        "code": "PKR",
+        "name": {
+          "tr": "Pakistan rupisi",
+          "en": "Pakistani rupee"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Urduca",
+        "en": "Urdu"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "PL",
@@ -2897,7 +5887,25 @@
     "centroid": [51.99, 19.49],
     "flag": "pl.svg",
     "similarTo": ["ID", "MC"],
-    "neighbors": ["BY", "CZ", "DE", "LT", "RU", "SK", "UA"]
+    "neighbors": ["BY", "CZ", "DE", "LT", "RU", "SK", "UA"],
+    "population": 37563071,
+    "areaKm2": 312683,
+    "currencies": [
+      {
+        "code": "PLN",
+        "name": {
+          "tr": "Polonya zlotisi",
+          "en": "Polish złoty"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Lehçe",
+        "en": "Polish"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "PS",
@@ -2917,7 +5925,39 @@
     "centroid": [32.047, 35.291],
     "flag": "ps.svg",
     "similarTo": ["JO", "SD"],
-    "neighbors": ["EG", "IL", "JO"]
+    "neighbors": ["EG", "IL", "JO"],
+    "population": 5400000,
+    "areaKm2": 6020,
+    "currencies": [
+      {
+        "code": "EGP",
+        "name": {
+          "tr": "Mısır lirası",
+          "en": "Egyptian pound"
+        }
+      },
+      {
+        "code": "ILS",
+        "name": {
+          "tr": "Yeni İsrail Şekeli",
+          "en": "new shekel"
+        }
+      },
+      {
+        "code": "JOD",
+        "name": {
+          "tr": "Ürdün dinarı",
+          "en": "Jordanian dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "PT",
@@ -2937,7 +5977,25 @@
     "centroid": [39.607, -8.272],
     "flag": "pt.svg",
     "similarTo": [],
-    "neighbors": ["ES"]
+    "neighbors": ["ES"],
+    "population": 10347892,
+    "areaKm2": 92225,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "PW",
@@ -2957,7 +6015,33 @@
     "centroid": [7.518, 134.58],
     "flag": "pw.svg",
     "similarTo": ["BD", "JP"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 21729,
+    "areaKm2": 466,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Japonca",
+        "en": "Japanese"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Palauca",
+        "en": "Palauan"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "PY",
@@ -2977,7 +6061,29 @@
     "centroid": [-21.675, -60.146],
     "flag": "py.svg",
     "similarTo": [],
-    "neighbors": ["AR", "BO", "BR"]
+    "neighbors": ["AR", "BO", "BR"],
+    "population": 6811297,
+    "areaKm2": 406756,
+    "currencies": [
+      {
+        "code": "PYG",
+        "name": {
+          "tr": "Paraguay guaranísi",
+          "en": "Paraguayan guaraní"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Guaraní dili",
+        "en": "Guarani"
+      },
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "QA",
@@ -2997,7 +6103,25 @@
     "centroid": [25.237, 51.144],
     "flag": "qa.svg",
     "similarTo": ["BH"],
-    "neighbors": ["SA"]
+    "neighbors": ["SA"],
+    "population": 2639211,
+    "areaKm2": 11437,
+    "currencies": [
+      {
+        "code": "QAR",
+        "name": {
+          "tr": "Katar riyali",
+          "en": "Qatari riyal"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "RO",
@@ -3017,7 +6141,25 @@
     "centroid": [45.733, 24.973],
     "flag": "ro.svg",
     "similarTo": ["TD", "AD", "MD"],
-    "neighbors": ["BG", "HU", "MD", "RS", "UA"]
+    "neighbors": ["BG", "HU", "MD", "RS", "UA"],
+    "population": 19053815,
+    "areaKm2": 238397,
+    "currencies": [
+      {
+        "code": "RON",
+        "name": {
+          "tr": "Rumen leyi",
+          "en": "Romanian leu"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Rumence",
+        "en": "Romanian"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "RS",
@@ -3037,7 +6179,25 @@
     "centroid": [44.19, 20.788],
     "flag": "rs.svg",
     "similarTo": ["RU"],
-    "neighbors": ["BA", "BG", "HR", "HU", "ME", "MK", "RO", "XK"]
+    "neighbors": ["BA", "BG", "HR", "HU", "ME", "MK", "RO", "XK"],
+    "population": 6605168,
+    "areaKm2": 88499,
+    "currencies": [
+      {
+        "code": "RSD",
+        "name": {
+          "tr": "Sırp dinarı",
+          "en": "Serbian dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Sırpça",
+        "en": "Serbian"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "RU",
@@ -3057,7 +6217,25 @@
     "centroid": [58.249, 44.686],
     "flag": "ru.svg",
     "similarTo": ["SK", "SI", "RS"],
-    "neighbors": ["ABH", "AZ", "BY", "CN", "EE", "FI", "GE", "KP", "KZ", "LT", "LV", "MN", "NO", "OST", "PL", "UA"]
+    "neighbors": ["ABH", "AZ", "BY", "CN", "EE", "FI", "GE", "KP", "KZ", "LT", "LV", "MN", "NO", "OST", "PL", "UA"],
+    "population": 146119928,
+    "areaKm2": 17098246,
+    "currencies": [
+      {
+        "code": "RUB",
+        "name": {
+          "tr": "Rus rublesi",
+          "en": "Russian ruble"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "RW",
@@ -3077,7 +6255,37 @@
     "centroid": [-1.897, 30.104],
     "flag": "rw.svg",
     "similarTo": [],
-    "neighbors": ["BI", "CD", "TZ", "UG"]
+    "neighbors": ["BI", "CD", "TZ", "UG"],
+    "population": 14569341,
+    "areaKm2": 26338,
+    "currencies": [
+      {
+        "code": "RWF",
+        "name": {
+          "tr": "Ruanda frangı",
+          "en": "Rwandan franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Ruandaca",
+        "en": "Kinyarwanda"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Svahili",
+        "en": "Swahili"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "SA",
@@ -3097,7 +6305,25 @@
     "centroid": [23.807, 44.7],
     "flag": "sa.svg",
     "similarTo": [],
-    "neighbors": ["AE", "IQ", "JO", "KW", "OM", "QA", "YE"]
+    "neighbors": ["AE", "IQ", "JO", "KW", "OM", "QA", "YE"],
+    "population": 33000000,
+    "areaKm2": 2250000,
+    "currencies": [
+      {
+        "code": "SAR",
+        "name": {
+          "tr": "Suudi Arabistan riyali",
+          "en": "Saudi riyal"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2018
   },
   {
     "id": "SB",
@@ -3117,7 +6343,25 @@
     "centroid": [-8.03, 159.17],
     "flag": "sb.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 611343,
+    "areaKm2": 28400,
+    "currencies": [
+      {
+        "code": "SBD",
+        "name": {
+          "tr": "Solomon Adaları doları",
+          "en": "Solomon Islands dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "SC",
@@ -3137,7 +6381,33 @@
     "centroid": [-4.677, 55.48],
     "flag": "sc.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 119773,
+    "areaKm2": 459,
+    "currencies": [
+      {
+        "code": "SCR",
+        "name": {
+          "tr": "Seyşeller rupisi",
+          "en": "Seychellois rupee"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Seyşeller Kreyolu",
+        "en": "Seychellois Creole"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "SD",
@@ -3157,7 +6427,29 @@
     "centroid": [16.331, 29.261],
     "flag": "sd.svg",
     "similarTo": ["JO", "PS"],
-    "neighbors": ["CF", "EG", "ER", "ET", "LY", "SS", "TD"]
+    "neighbors": ["CF", "EG", "ER", "ET", "LY", "SS", "TD"],
+    "population": 48945000,
+    "areaKm2": 1878000,
+    "currencies": [
+      {
+        "code": "SDG",
+        "name": {
+          "tr": "Sudan sterlini",
+          "en": "Sudanese pound"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "SE",
@@ -3177,7 +6469,25 @@
     "centroid": [65.859, 19.017],
     "flag": "se.svg",
     "similarTo": ["FI", "DK"],
-    "neighbors": ["FI", "NO"]
+    "neighbors": ["FI", "NO"],
+    "population": 10609460,
+    "areaKm2": 447425,
+    "currencies": [
+      {
+        "code": "SEK",
+        "name": {
+          "tr": "İsveç kronu",
+          "en": "Swedish krona"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İsveççe",
+        "en": "Swedish"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "SG",
@@ -3197,7 +6507,37 @@
     "centroid": [1.367, 103.817],
     "flag": "sg.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 5866139,
+    "areaKm2": 719,
+    "currencies": [
+      {
+        "code": "SGD",
+        "name": {
+          "tr": "Singapur doları",
+          "en": "Singapore dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Malayca",
+        "en": "Malay"
+      },
+      {
+        "tr": "Standart Çince",
+        "en": "Mandarin Chinese"
+      },
+      {
+        "tr": "Tamilce",
+        "en": "Tamil"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "SI",
@@ -3217,7 +6557,33 @@
     "centroid": [46.061, 14.915],
     "flag": "si.svg",
     "similarTo": ["SK", "RU"],
-    "neighbors": ["AT", "HR", "HU", "IT"]
+    "neighbors": ["AT", "HR", "HU", "IT"],
+    "population": 2116972,
+    "areaKm2": 20271,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İtalyanca",
+        "en": "Italian"
+      },
+      {
+        "tr": "Slovence",
+        "en": "Slovene"
+      },
+      {
+        "tr": "Macarca",
+        "en": "Hungarian"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "SK",
@@ -3237,7 +6603,25 @@
     "centroid": [48.734, 19.05],
     "flag": "sk.svg",
     "similarTo": ["SI", "RU"],
-    "neighbors": ["AT", "CZ", "HU", "PL", "UA"]
+    "neighbors": ["AT", "CZ", "HU", "PL", "UA"],
+    "population": 5409407,
+    "areaKm2": 49034,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Slovakça",
+        "en": "Slovak"
+      }
+    ],
+    "populationYear": 2025
   },
   {
     "id": "SL",
@@ -3257,7 +6641,25 @@
     "centroid": [8.617, -11.764],
     "flag": "sl.svg",
     "similarTo": [],
-    "neighbors": ["GN", "LR"]
+    "neighbors": ["GN", "LR"],
+    "population": 7557212,
+    "areaKm2": 71740,
+    "currencies": [
+      {
+        "code": "SLE",
+        "name": {
+          "tr": "Sierra Leone leonesi",
+          "en": "leone"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "SM",
@@ -3277,7 +6679,25 @@
     "centroid": [43.934, 12.441],
     "flag": "sm.svg",
     "similarTo": [],
-    "neighbors": ["IT"]
+    "neighbors": ["IT"],
+    "population": 34167,
+    "areaKm2": 61.2,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İtalyanca",
+        "en": "Italian"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "SML",
@@ -3297,7 +6717,33 @@
     "centroid": [9.444, 46.732],
     "flag": "sml.svg",
     "similarTo": [],
-    "neighbors": ["DJ", "ET", "SO"]
+    "neighbors": ["DJ", "ET", "SO"],
+    "population": 6500000,
+    "areaKm2": 177000,
+    "currencies": [
+      {
+        "code": "SLS",
+        "name": {
+          "tr": "Somaliland şilini",
+          "en": "Somaliland shilling"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Somalice",
+        "en": "Somali"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "SN",
@@ -3317,7 +6763,29 @@
     "centroid": [15.138, -14.779],
     "flag": "sn.svg",
     "similarTo": ["ML", "GN"],
-    "neighbors": ["GM", "GN", "GW", "ML", "MR"]
+    "neighbors": ["GM", "GN", "GW", "ML", "MR"],
+    "population": 18100000,
+    "areaKm2": 196722,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Volofça",
+        "en": "Wolof"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "SO",
@@ -3337,7 +6805,29 @@
     "centroid": [3.569, 45.192],
     "flag": "so.svg",
     "similarTo": [],
-    "neighbors": ["ET", "KE", "SML"]
+    "neighbors": ["ET", "KE", "SML"],
+    "population": 18100000,
+    "areaKm2": 637657,
+    "currencies": [
+      {
+        "code": "SOS",
+        "name": {
+          "tr": "Somali şilini",
+          "en": "Somali shilling"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Somalice",
+        "en": "Somali"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "SR",
@@ -3357,7 +6847,25 @@
     "centroid": [4.144, -55.911],
     "flag": "sr.svg",
     "similarTo": [],
-    "neighbors": ["BR", "FR", "GY"]
+    "neighbors": ["BR", "FR", "GY"],
+    "population": 563402,
+    "areaKm2": 163270,
+    "currencies": [
+      {
+        "code": "SRD",
+        "name": {
+          "tr": "Surinam doları",
+          "en": "Surinamese dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Felemenkçe",
+        "en": "Dutch"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "SS",
@@ -3377,7 +6885,25 @@
     "centroid": [7.23, 30.39],
     "flag": "ss.svg",
     "similarTo": [],
-    "neighbors": ["CD", "CF", "ET", "KE", "SD", "UG"]
+    "neighbors": ["CD", "CF", "ET", "KE", "SD", "UG"],
+    "population": 12575714,
+    "areaKm2": 644329,
+    "currencies": [
+      {
+        "code": "SSP",
+        "name": {
+          "tr": "Güney Sudan sterlini",
+          "en": "South Sudanese pound"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "ST",
@@ -3397,7 +6923,25 @@
     "centroid": [0.239, 6.607],
     "flag": "st.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 204327,
+    "areaKm2": 1001,
+    "currencies": [
+      {
+        "code": "STN",
+        "name": {
+          "tr": "São Tomé ve Príncipe dobrası",
+          "en": "São Tomé and Príncipe dobra"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "SV",
@@ -3417,7 +6961,25 @@
     "centroid": [13.685, -88.89],
     "flag": "sv.svg",
     "similarTo": ["NI", "HN"],
-    "neighbors": ["GT", "HN"]
+    "neighbors": ["GT", "HN"],
+    "population": 6029976,
+    "areaKm2": 21041,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "SY",
@@ -3437,7 +6999,25 @@
     "centroid": [35.007, 38.278],
     "flag": "sy.svg",
     "similarTo": ["EG", "IQ", "YE"],
-    "neighbors": ["IL", "IQ", "JO", "LB", "TR"]
+    "neighbors": ["IL", "IQ", "JO", "LB", "TR"],
+    "population": 23000000,
+    "areaKm2": 185180,
+    "currencies": [
+      {
+        "code": "SYP",
+        "name": {
+          "tr": "Suriye lirası",
+          "en": "Syrian pound"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "SZ",
@@ -3457,7 +7037,29 @@
     "centroid": [-26.534, 31.467],
     "flag": "sz.svg",
     "similarTo": [],
-    "neighbors": ["MZ", "ZA"]
+    "neighbors": ["MZ", "ZA"],
+    "population": 1230506,
+    "areaKm2": 17364,
+    "currencies": [
+      {
+        "code": "SZL",
+        "name": {
+          "tr": "Lilangeni",
+          "en": "lilangeni"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Swati dili",
+        "en": "Swazi"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "TD",
@@ -3477,7 +7079,29 @@
     "centroid": [15.143, 18.645],
     "flag": "td.svg",
     "similarTo": ["RO", "AD"],
-    "neighbors": ["CF", "CM", "LY", "NE", "NG", "SD"]
+    "neighbors": ["CF", "CM", "LY", "NE", "NG", "SD"],
+    "population": 19319064,
+    "areaKm2": 1284000,
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": {
+          "tr": "Orta Afrika CFA frangı",
+          "en": "Central African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      },
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "TG",
@@ -3497,7 +7121,25 @@
     "centroid": [8.807, 1.058],
     "flag": "tg.svg",
     "similarTo": [],
-    "neighbors": ["BF", "BJ", "GH"]
+    "neighbors": ["BF", "BJ", "GH"],
+    "population": 12400000,
+    "areaKm2": 56785,
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": {
+          "tr": "Batı Afrika CFA frangı",
+          "en": "West African CFA franc"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "TH",
@@ -3517,7 +7159,25 @@
     "centroid": [15.46, 101.073],
     "flag": "th.svg",
     "similarTo": ["CR"],
-    "neighbors": ["KH", "LA", "MM", "MY"]
+    "neighbors": ["KH", "LA", "MM", "MY"],
+    "population": 66188503,
+    "areaKm2": 513120,
+    "currencies": [
+      {
+        "code": "THB",
+        "name": {
+          "tr": "Baht",
+          "en": "baht"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Tayca",
+        "en": "Thai"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "TJ",
@@ -3537,7 +7197,29 @@
     "centroid": [38.2, 72.587],
     "flag": "tj.svg",
     "similarTo": [],
-    "neighbors": ["AF", "CN", "KG", "UZ"]
+    "neighbors": ["AF", "CN", "KG", "UZ"],
+    "population": 9504000,
+    "areaKm2": 143100,
+    "currencies": [
+      {
+        "code": "TJS",
+        "name": {
+          "tr": "Somoni",
+          "en": "Tajikistani somoni"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Tacikçe",
+        "en": "Tajik"
+      },
+      {
+        "tr": "Rusça",
+        "en": "Russian"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "TL",
@@ -3557,7 +7239,29 @@
     "centroid": [-8.804, 125.855],
     "flag": "tl.svg",
     "similarTo": [],
-    "neighbors": ["ID"]
+    "neighbors": ["ID"],
+    "population": 1400638,
+    "areaKm2": 14919,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Tetum dili",
+        "en": "Tetum"
+      },
+      {
+        "tr": "Portekizce",
+        "en": "Portuguese"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "TM",
@@ -3577,7 +7281,25 @@
     "centroid": [39.855, 58.677],
     "flag": "tm.svg",
     "similarTo": [],
-    "neighbors": ["AF", "IR", "KZ", "UZ"]
+    "neighbors": ["AF", "IR", "KZ", "UZ"],
+    "population": 6117933,
+    "areaKm2": 491210,
+    "currencies": [
+      {
+        "code": "TMT",
+        "name": {
+          "tr": "Türkmenistan manatı",
+          "en": "Turkmenistan new manat"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Türkmence",
+        "en": "Turkmen"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "TN",
@@ -3597,7 +7319,25 @@
     "centroid": [33.687, 9.008],
     "flag": "tn.svg",
     "similarTo": ["TR"],
-    "neighbors": ["DZ", "LY"]
+    "neighbors": ["DZ", "LY"],
+    "population": 37100000,
+    "areaKm2": 163610,
+    "currencies": [
+      {
+        "code": "TND",
+        "name": {
+          "tr": "Tunus dinarı",
+          "en": "Tunisian dinar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "TO",
@@ -3617,7 +7357,29 @@
     "centroid": [-21.21, -175.163],
     "flag": "to.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 105697,
+    "areaKm2": 749,
+    "currencies": [
+      {
+        "code": "TOP",
+        "name": {
+          "tr": "Pa'anga",
+          "en": "Tongan paʻanga"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Tongaca",
+        "en": "Tongan"
+      }
+    ],
+    "populationYear": 2020
   },
   {
     "id": "TR",
@@ -3637,7 +7399,25 @@
     "centroid": [39.345, 34.508],
     "flag": "tr.svg",
     "similarTo": ["TN", "NCY"],
-    "neighbors": ["AM", "AZ", "BG", "GE", "GR", "IQ", "IR", "SY"]
+    "neighbors": ["AM", "AZ", "BG", "GE", "GR", "IQ", "IR", "SY"],
+    "population": 85372377,
+    "areaKm2": 783562,
+    "currencies": [
+      {
+        "code": "TRY",
+        "name": {
+          "tr": "Türk lirası",
+          "en": "Turkish lira"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Türkçe",
+        "en": "Turkish"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "TT",
@@ -3657,7 +7437,25 @@
     "centroid": [10.42, -61.294],
     "flag": "tt.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 1369125,
+    "areaKm2": 5128,
+    "currencies": [
+      {
+        "code": "TTD",
+        "name": {
+          "tr": "Trinidad ve Tobago doları",
+          "en": "Trinidad and Tobago dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2017
   },
   {
     "id": "TV",
@@ -3677,7 +7475,29 @@
     "centroid": [-8.514, 179.21],
     "flag": "tv.svg",
     "similarTo": ["FJ"],
-    "neighbors": []
+    "neighbors": [],
+    "population": 10643,
+    "areaKm2": 25.63,
+    "currencies": [
+      {
+        "code": "AUD",
+        "name": {
+          "tr": "Avustralya doları",
+          "en": "Australian dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Tuvalyanca",
+        "en": "Tuvaluan"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "TW",
@@ -3697,7 +7517,33 @@
     "centroid": [23.652, 120.868],
     "flag": "tw.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 23262544,
+    "areaKm2": 36197,
+    "currencies": [
+      {
+        "code": "TWD",
+        "name": {
+          "tr": "Yeni Tayvan doları",
+          "en": "New Taiwan dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Standart Çince",
+        "en": "Mandarin Chinese"
+      },
+      {
+        "tr": "Tayvanca",
+        "en": "Taiwanese Hokkien"
+      },
+      {
+        "tr": "Hakka dili",
+        "en": "Hakka"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "TZ",
@@ -3717,7 +7563,29 @@
     "centroid": [-6.052, 34.959],
     "flag": "tz.svg",
     "similarTo": [],
-    "neighbors": ["BI", "CD", "KE", "MW", "MZ", "RW", "UG", "ZM"]
+    "neighbors": ["BI", "CD", "KE", "MW", "MZ", "RW", "UG", "ZM"],
+    "population": 61741120,
+    "areaKm2": 947303,
+    "currencies": [
+      {
+        "code": "TZS",
+        "name": {
+          "tr": "Tanzanya şilini",
+          "en": "Tanzanian shilling"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Sevahilice",
+        "en": "Swahili"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "UA",
@@ -3737,7 +7605,25 @@
     "centroid": [49.725, 32.141],
     "flag": "ua.svg",
     "similarTo": [],
-    "neighbors": ["BY", "HU", "MD", "PL", "RO", "RU", "SK"]
+    "neighbors": ["BY", "HU", "MD", "PL", "RO", "RU", "SK"],
+    "population": 41167335,
+    "areaKm2": 603550,
+    "currencies": [
+      {
+        "code": "UAH",
+        "name": {
+          "tr": "Grivna",
+          "en": "hryvnia"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Ukraynaca",
+        "en": "Ukrainian"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "UG",
@@ -3757,7 +7643,29 @@
     "centroid": [1.973, 32.949],
     "flag": "ug.svg",
     "similarTo": [],
-    "neighbors": ["CD", "KE", "RW", "SS", "TZ"]
+    "neighbors": ["CD", "KE", "RW", "SS", "TZ"],
+    "population": 47123531,
+    "areaKm2": 241038,
+    "currencies": [
+      {
+        "code": "UGX",
+        "name": {
+          "tr": "Uganda şilini",
+          "en": "Ugandan shilling"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Sevahilice",
+        "en": "Swahili"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "US",
@@ -3777,7 +7685,25 @@
     "centroid": [39.538, -97.483],
     "flag": "us.svg",
     "similarTo": ["LR", "MY"],
-    "neighbors": ["CA", "MX"]
+    "neighbors": ["CA", "MX"],
+    "population": 340110988,
+    "areaKm2": 9833517,
+    "currencies": [
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "UY",
@@ -3797,7 +7723,25 @@
     "centroid": [-32.961, -55.967],
     "flag": "uy.svg",
     "similarTo": ["AR", "GR"],
-    "neighbors": ["AR", "BR"]
+    "neighbors": ["AR", "BR"],
+    "population": 3444263,
+    "areaKm2": 176215,
+    "currencies": [
+      {
+        "code": "UYU",
+        "name": {
+          "tr": "Uruguay pesosu",
+          "en": "Uruguayan peso"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "UZ",
@@ -3817,7 +7761,25 @@
     "centroid": [41.694, 64.005],
     "flag": "uz.svg",
     "similarTo": [],
-    "neighbors": ["AF", "KG", "KZ", "TJ", "TM"]
+    "neighbors": ["AF", "KG", "KZ", "TJ", "TM"],
+    "population": 34915100,
+    "areaKm2": 448978,
+    "currencies": [
+      {
+        "code": "UZS",
+        "name": {
+          "tr": "Özbekistan somu",
+          "en": "Uzbek som"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Özbekçe",
+        "en": "Uzbek"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "VA",
@@ -3837,7 +7799,29 @@
     "centroid": [41.902, 12.434],
     "flag": "va.svg",
     "similarTo": [],
-    "neighbors": ["IT"]
+    "neighbors": ["IT"],
+    "population": 949,
+    "areaKm2": 0.44,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İtalyanca",
+        "en": "Italian"
+      },
+      {
+        "tr": "Latince",
+        "en": "Latin"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "VC",
@@ -3857,7 +7841,25 @@
     "centroid": [13.253, -61.195],
     "flag": "vc.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 109296,
+    "areaKm2": 389,
+    "currencies": [
+      {
+        "code": "XCD",
+        "name": {
+          "tr": "Doğu Karayip doları",
+          "en": "Eastern Caribbean dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2023
   },
   {
     "id": "VE",
@@ -3877,7 +7879,25 @@
     "centroid": [7.182, -64.599],
     "flag": "ve.svg",
     "similarTo": ["CO", "EC"],
-    "neighbors": ["BR", "CO", "GY"]
+    "neighbors": ["BR", "CO", "GY"],
+    "population": 31250306,
+    "areaKm2": 912050,
+    "currencies": [
+      {
+        "code": "VES",
+        "name": {
+          "tr": "Venezuela bolivarı",
+          "en": "Venezuelan bolívar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İspanyolca",
+        "en": "Spanish"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "VN",
@@ -3897,7 +7917,25 @@
     "centroid": [21.715, 105.387],
     "flag": "vn.svg",
     "similarTo": ["CN"],
-    "neighbors": ["CN", "KH", "LA"]
+    "neighbors": ["CN", "KH", "LA"],
+    "population": 96208984,
+    "areaKm2": 331690,
+    "currencies": [
+      {
+        "code": "VND",
+        "name": {
+          "tr": "Đồng",
+          "en": "Vietnamese đồng"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Vietnamca",
+        "en": "Vietnamese"
+      }
+    ],
+    "populationYear": 2019
   },
   {
     "id": "VU",
@@ -3917,7 +7955,33 @@
     "centroid": [-15.372, 166.909],
     "flag": "vu.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 300019,
+    "areaKm2": 12190,
+    "currencies": [
+      {
+        "code": "VUV",
+        "name": {
+          "tr": "Vatu",
+          "en": "Vanuatu vatus"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Bislama",
+        "en": "Bislama"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Fransızca",
+        "en": "French"
+      }
+    ],
+    "populationYear": 2020
   },
   {
     "id": "WS",
@@ -3937,7 +8001,29 @@
     "centroid": [-13.639, -172.438],
     "flag": "ws.svg",
     "similarTo": [],
-    "neighbors": []
+    "neighbors": [],
+    "population": 200010,
+    "areaKm2": 2842,
+    "currencies": [
+      {
+        "code": "WST",
+        "name": {
+          "tr": "Samoa talası",
+          "en": "Samoan tālā"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Samoaca",
+        "en": "Samoan"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2021
   },
   {
     "id": "XK",
@@ -3957,7 +8043,29 @@
     "centroid": [42.594, 20.861],
     "flag": "xk.svg",
     "similarTo": ["BA", "CY"],
-    "neighbors": ["AL", "ME", "MK", "RS"]
+    "neighbors": ["AL", "ME", "MK", "RS"],
+    "population": 1586659,
+    "areaKm2": 10909,
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": {
+          "tr": "Euro",
+          "en": "euro"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arnavutça",
+        "en": "Albanian"
+      },
+      {
+        "tr": "Sırpça",
+        "en": "Serbian"
+      }
+    ],
+    "populationYear": 2024
   },
   {
     "id": "YE",
@@ -3977,7 +8085,25 @@
     "centroid": [15.328, 45.874],
     "flag": "ye.svg",
     "similarTo": ["EG", "SY"],
-    "neighbors": ["OM", "SA"]
+    "neighbors": ["OM", "SA"],
+    "population": 34400000,
+    "areaKm2": 455503,
+    "currencies": [
+      {
+        "code": "YER",
+        "name": {
+          "tr": "Yemen riyali",
+          "en": "Yemeni rial"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Arapça",
+        "en": "Arabic"
+      }
+    ],
+    "populationYear": 2026
   },
   {
     "id": "ZA",
@@ -3997,7 +8123,41 @@
     "centroid": [-29.709, 23.666],
     "flag": "za.svg",
     "similarTo": [],
-    "neighbors": ["BW", "LS", "MZ", "NA", "SZ", "ZW"]
+    "neighbors": ["BW", "LS", "MZ", "NA", "SZ", "ZW"],
+    "population": 62027503,
+    "areaKm2": 1220813,
+    "currencies": [
+      {
+        "code": "ZAR",
+        "name": {
+          "tr": "Güney Afrika randı",
+          "en": "rand"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "Zuluca",
+        "en": "Zulu"
+      },
+      {
+        "tr": "Kosaca",
+        "en": "Xhosa"
+      },
+      {
+        "tr": "Afrikaanca",
+        "en": "Afrikaans"
+      },
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Kuzey Sotho dili",
+        "en": "Northern Sotho"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "ZM",
@@ -4017,7 +8177,25 @@
     "centroid": [-14.661, 26.395],
     "flag": "zm.svg",
     "similarTo": [],
-    "neighbors": ["AO", "CD", "MW", "MZ", "NA", "TZ", "ZW"]
+    "neighbors": ["AO", "CD", "MW", "MZ", "NA", "TZ", "ZW"],
+    "population": 19610769,
+    "areaKm2": 752618,
+    "currencies": [
+      {
+        "code": "ZMW",
+        "name": {
+          "tr": "Zambiya kwachası",
+          "en": "Zambian Kwacha"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      }
+    ],
+    "populationYear": 2022
   },
   {
     "id": "ZW",
@@ -4037,6 +8215,43 @@
     "centroid": [-18.912, 29.925],
     "flag": "zw.svg",
     "similarTo": [],
-    "neighbors": ["BW", "MZ", "ZA", "ZM"]
+    "neighbors": ["BW", "MZ", "ZA", "ZM"],
+    "population": 15178979,
+    "areaKm2": 390757,
+    "currencies": [
+      {
+        "code": "ZWG",
+        "name": {
+          "tr": "Zimbabve altını",
+          "en": "Zimbabwe Gold"
+        }
+      },
+      {
+        "code": "USD",
+        "name": {
+          "tr": "Amerikan doları",
+          "en": "United States dollar"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "tr": "İngilizce",
+        "en": "English"
+      },
+      {
+        "tr": "Şonaca",
+        "en": "Shona"
+      },
+      {
+        "tr": "Kuzey Ndebelece",
+        "en": "Northern Ndebele"
+      },
+      {
+        "tr": "Tonga dili",
+        "en": "Tonga"
+      }
+    ],
+    "populationYear": 2022
   }
 ]

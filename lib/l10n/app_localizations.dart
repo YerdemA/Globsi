@@ -272,6 +272,54 @@ abstract class AppLocalizations {
   /// **'Kıta'**
   String get infoContinent;
 
+  /// No description provided for @infoPopulation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nüfus'**
+  String get infoPopulation;
+
+  /// No description provided for @infoPopulationValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number} ({year})'**
+  String infoPopulationValue(String number, String year);
+
+  /// No description provided for @infoArea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüzölçümü'**
+  String get infoArea;
+
+  /// No description provided for @infoAreaValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number} km²'**
+  String infoAreaValue(String number);
+
+  /// No description provided for @infoCurrency.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{Para birimi}}'**
+  String infoCurrency(int count);
+
+  /// No description provided for @infoLanguages.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, other{Resmî dil}}'**
+  String infoLanguages(int count);
+
+  /// No description provided for @infoMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha fazla bilgi'**
+  String get infoMore;
+
+  /// No description provided for @infoLess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daha az bilgi'**
+  String get infoLess;
+
   /// No description provided for @close.
   ///
   /// In tr, this message translates to:
@@ -725,7 +773,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutDataSources.
   ///
   /// In tr, this message translates to:
-  /// **'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Ayrıntılar lisanslar sayfasında.'**
+  /// **'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.'**
   String get aboutDataSources;
 }
 
