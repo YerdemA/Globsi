@@ -1,21 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/features/flags_learn/flag_detail_sheet.dart';
-import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+
+/// A country answered wrongly, with a line on what went wrong.
+typedef SummaryMistake = ({Country country, String detail});
 
 /// Score and mistakes after a round. Tapping a mistake opens its info card.
 class RoundSummaryView extends StatelessWidget {
   const new({
-    required this.state,
+    required this.score,
+    required this.total,
+    required this.mistakes,
     required this.onPlayAgain,
     required this.onChangeFilters,
     required this.onMainMenu,
     this.isNewBest = false,
+    this.note,
     super.key,
   });
 
-  final RoundState state;
+  final int score;
+  final int total;
+  final List<SummaryMistake> mistakes;
+
+  /// Optional line under the verdict (e.g. average accuracy).
+  final String? note;
   final VoidCallback onPlayAgain;
   final VoidCallback onChangeFilters;
   final VoidCallback onMainMenu;
@@ -28,8 +39,7 @@ class RoundSummaryView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
     final theme = Theme.of(context);
-    final ratio = state.score / state.length;
-    final mistakes = state.mistakes;
+    final ratio = score / total;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -39,7 +49,7 @@ class RoundSummaryView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 24),
             children: [
               Text(
-                l10n.summaryScore(state.score, state.length),
+                l10n.summaryScore(score, total),
                 style: theme.textTheme.displayMedium,
                 textAlign: TextAlign.center,
               ),
@@ -52,6 +62,15 @@ class RoundSummaryView extends StatelessWidget {
                 style: theme.textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
+              if (note case final note?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    note,
+                    style: theme.textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               if (isNewBest)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -84,13 +103,11 @@ class RoundSummaryView extends StatelessWidget {
               ),
               for (final m in mistakes)
                 ListTile(
-                  leading: FlagImage(country: m.answer, width: 48, height: 36),
-                  title: Text(m.answer.name.resolve(language)),
-                  subtitle: Text(
-                    l10n.summaryYourAnswer(m.chosen.name.resolve(language)),
-                  ),
+                  leading: FlagImage(country: m.country, width: 48, height: 36),
+                  title: Text(m.country.name.resolve(language)),
+                  subtitle: Text(m.detail),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => showFlagDetail(context, m.answer),
+                  onTap: () => showFlagDetail(context, m.country),
                 ),
             ],
           ),

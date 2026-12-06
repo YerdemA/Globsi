@@ -112,5 +112,19 @@
   "settingsAbout": "About",
   "privacyPolicy": "Privacy policy",
   "aboutDescription": "Explore the globe, learn flags and test yourself with map and flag practice. Globsi works offline; ads use a connection.",
-  "aboutDataSources": "Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page."
+  "aboutDataSources": "Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page.",
+  "menuNeighborPractice": "Neighbours",
+  "menuNeighborPracticeSubtitle": "Which countries share its border?",
+  "neighborQuestion": "Pick its land neighbours",
+  "neighborCountHint": "{count, plural, =1{It has 1 land neighbour} other{It has {count} land neighbours}}",
+  "neighborConfirm": "Confirm",
+  "neighborResult": "Found {found} of {total} neighbours, {wrong} wrong",
+  "neighborAccuracy": "Accuracy: {percent}",
+  "neighborLegendCorrect": "Correct",
+  "neighborLegendWrong": "Wrong",
+  "neighborLegendMissed": "Missed",
+  "neighborPerfectCount": "Perfect: {count}",
+  "neighborIslandsNote": "Island countries without land neighbours are not asked in this mode.",
+  "summaryAverageAccuracy": "Average accuracy: {percent}",
+  "summaryNeighborDetail": "Found {found} of {total}, {wrong} wrong"
 }

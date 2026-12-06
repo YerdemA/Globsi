@@ -775,6 +775,90 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.'**
   String get aboutDataSources;
+
+  /// No description provided for @menuNeighborPractice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınır Komşuları'**
+  String get menuNeighborPractice;
+
+  /// No description provided for @menuNeighborPracticeSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ülkenin komşuları hangileri?'**
+  String get menuNeighborPracticeSubtitle;
+
+  /// No description provided for @neighborQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kara sınırı komşularını seç'**
+  String get neighborQuestion;
+
+  /// No description provided for @neighborCountHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} kara komşusu var'**
+  String neighborCountHint(int count);
+
+  /// No description provided for @neighborConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get neighborConfirm;
+
+  /// No description provided for @neighborResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'{found} / {total} komşu bulundu, {wrong} yanlış seçim'**
+  String neighborResult(int found, int total, int wrong);
+
+  /// No description provided for @neighborAccuracy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğruluk: {percent}'**
+  String neighborAccuracy(String percent);
+
+  /// No description provided for @neighborLegendCorrect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru'**
+  String get neighborLegendCorrect;
+
+  /// No description provided for @neighborLegendWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış'**
+  String get neighborLegendWrong;
+
+  /// No description provided for @neighborLegendMissed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaçırılan'**
+  String get neighborLegendMissed;
+
+  /// No description provided for @neighborPerfectCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam isabet: {count}'**
+  String neighborPerfectCount(int count);
+
+  /// No description provided for @neighborIslandsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kara komşusu olmayan ada ülkeleri bu modda sorulmaz.'**
+  String get neighborIslandsNote;
+
+  /// No description provided for @summaryAverageAccuracy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama doğruluk: {percent}'**
+  String summaryAverageAccuracy(String percent);
+
+  /// No description provided for @summaryNeighborDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'{found} / {total} bulundu, {wrong} yanlış'**
+  String summaryNeighborDetail(int found, int total, int wrong);
 }
 
 class _AppLocalizationsDelegate

@@ -74,6 +74,13 @@ class HomeScreen extends StatelessWidget {
                     subtitle: l10n.menuFlagPracticeSubtitle,
                     route: Routes.flagPractice,
                   ),
+                  _MenuCard(
+                    icon: Icons.hub_outlined,
+                    iconColor: colors.tertiary,
+                    title: l10n.menuNeighborPractice,
+                    subtitle: l10n.menuNeighborPracticeSubtitle,
+                    route: Routes.neighborPractice,
+                  ),
                 ],
               ),
             ],

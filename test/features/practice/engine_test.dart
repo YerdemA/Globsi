@@ -187,7 +187,7 @@ void main() {
       for (final continents in subsets) {
         for (final difficulty in DifficultyFilter.values) {
           for (final similar in [true, false]) {
-            for (final mode in PracticeMode.values) {
+            for (final mode in [PracticeMode.map, PracticeMode.flag]) {
               final g = generator(
                 PracticeFilter(
                   continents: continents,

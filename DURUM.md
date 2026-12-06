@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-06_
 
 ## Önceki adım
-**Aşama 8 — Hızlı iyileştirmeler** tamamlandı: filtrelerin hatırlanması, karışık deste, parmak ortasına göre yakınlaştırma, Keşfet'te arama, bilgi kartında nüfus / yüzölçümü / para birimi / resmî dil (Wikidata + elle düzeltmeler).
+**Aşama 9 — Sınır Komşusu Modu** tamamlandı: motor + testler, çoklu seçimli soru ekranı, cevaptan sonra komşuların vurgulandığı küçük küre, tur özeti, istatistik, ana menü kartı.
 
 ## Şu an
-**Aşama 9 — Sınır Komşusu Modu.** Motor (saf Dart), puanlama, ekran, tur özeti ve istatistik.
+**Aşama 10 — Ekip Modu (Ajan / Subay).** Saf Dart oyun durumu, soru havuzu, rol dağıtma akışı, eleme (pas / eşitlik), Ajan'ın tahmini.
 
 ## Sonraki adım
-Aşama 10 — Ekip Modu (Ajan / Subay).
+Aşama 11 — Öğrenmeyi derinleştirme.
 
 ## Notlar
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
@@ -31,4 +31,5 @@ Aşama 10 — Ekip Modu (Ajan / Subay).
 
 ## Kullanıcıdan beklenenler (izin / elle)
 - Gerçek telefonda kontrol: iki parmakla yakınlaştırma parmakların arasındaki noktaya göre doğal hissettiriyor mu? (Aşama 8)
+- Gerçek telefonda Sınır Komşusu Modu: özellikle Rusya ve Çin gibi 28 şıklı sorular rahat kullanılıyor mu? (Aşama 9)
 - Bilgi kartındaki ülke bilgilerine göz atma: özellikle elle düzeltilen diller ve para birimleri (`tool/country_facts_overrides.json`). Yanlış görünen bir şey varsa not et.

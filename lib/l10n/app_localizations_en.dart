@@ -413,4 +413,66 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aboutDataSources =>
       'Map data: Natural Earth (public domain). Flags: flag-icons (MIT) and Wikimedia Commons (public domain). Population, area, currency and languages: Wikidata (CC0). Details on the licenses page.';
+
+  @override
+  String get menuNeighborPractice => 'Neighbours';
+
+  @override
+  String get menuNeighborPracticeSubtitle =>
+      'Which countries share its border?';
+
+  @override
+  String get neighborQuestion => 'Pick its land neighbours';
+
+  @override
+  String neighborCountHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It has $count land neighbours',
+      one: 'It has 1 land neighbour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get neighborConfirm => 'Confirm';
+
+  @override
+  String neighborResult(int found, int total, int wrong) {
+    return 'Found $found of $total neighbours, $wrong wrong';
+  }
+
+  @override
+  String neighborAccuracy(String percent) {
+    return 'Accuracy: $percent';
+  }
+
+  @override
+  String get neighborLegendCorrect => 'Correct';
+
+  @override
+  String get neighborLegendWrong => 'Wrong';
+
+  @override
+  String get neighborLegendMissed => 'Missed';
+
+  @override
+  String neighborPerfectCount(int count) {
+    return 'Perfect: $count';
+  }
+
+  @override
+  String get neighborIslandsNote =>
+      'Island countries without land neighbours are not asked in this mode.';
+
+  @override
+  String summaryAverageAccuracy(String percent) {
+    return 'Average accuracy: $percent';
+  }
+
+  @override
+  String summaryNeighborDetail(int found, int total, int wrong) {
+    return 'Found $found of $total, $wrong wrong';
+  }
 }

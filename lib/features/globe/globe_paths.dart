@@ -41,6 +41,7 @@ class GlobeFrame {
     required this.landBorders,
     required this.coasts,
     required this.selected,
+    this.related,
   });
 
   final GlobeLayout layout;
@@ -51,6 +52,9 @@ class GlobeFrame {
   final Path landBorders;
   final Path coasts;
   final Path? selected;
+
+  /// Countries shown with the selected one; `null` when there are none.
+  final Path? related;
 }
 
 /// Builds [GlobeFrame]s and reuses the last one while the camera, size and
@@ -63,8 +67,9 @@ class GlobePathCache {
     GlobeGeometry geometry,
     GlobeCamera camera,
     Size size,
-    String? selectedId,
-  ) {
+    String? selectedId, {
+    Set<String> relatedIds = const {},
+  }) {
     final key = (
       geometry,
       camera.centerLat,
@@ -72,11 +77,12 @@ class GlobePathCache {
       camera.zoom,
       size,
       selectedId,
+      (relatedIds.toList()..sort()).join(','),
     );
     final cached = _frame;
     if (cached != null && key == _key) return cached;
     _key = key;
-    return _frame = _build(geometry, camera, size, selectedId);
+    return _frame = _build(geometry, camera, size, selectedId, relatedIds);
   }
 
   static GlobeFrame _build(
@@ -84,6 +90,7 @@ class GlobePathCache {
     GlobeCamera camera,
     Size size,
     String? selectedId,
+    Set<String> relatedIds,
   ) {
     final layout = GlobeLayout(size, camera.zoom);
     final projection = camera.projection;
@@ -114,12 +121,16 @@ class GlobePathCache {
     final fills = List.generate(geometry.colorCount, (_) => newPath());
     final otherLand = newPath();
     Path? selected;
+    Path? related;
     for (final feature in geometry.features) {
       addFeature(
         feature,
         feature.isCountry ? fills[feature.colorIndex] : otherLand,
       );
       if (feature.id == selectedId) addFeature(feature, selected = newPath());
+      if (relatedIds.contains(feature.id)) {
+        addFeature(feature, related ??= newPath());
+      }
     }
 
     final landBorders = Path();
@@ -141,6 +152,7 @@ class GlobePathCache {
       landBorders: landBorders,
       coasts: coasts,
       selected: selected,
+      related: related,
     );
   }
 }

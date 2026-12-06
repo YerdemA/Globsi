@@ -394,4 +394,59 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get aboutDataSources =>
       'Harita verisi: Natural Earth (kamu malı). Bayraklar: flag-icons (MIT) ve Wikimedia Commons (kamu malı). Nüfus, yüzölçümü, para birimi ve dil: Wikidata (CC0). Ayrıntılar lisanslar sayfasında.';
+
+  @override
+  String get menuNeighborPractice => 'Sınır Komşuları';
+
+  @override
+  String get menuNeighborPracticeSubtitle => 'Bu ülkenin komşuları hangileri?';
+
+  @override
+  String get neighborQuestion => 'Kara sınırı komşularını seç';
+
+  @override
+  String neighborCountHint(int count) {
+    return '$count kara komşusu var';
+  }
+
+  @override
+  String get neighborConfirm => 'Onayla';
+
+  @override
+  String neighborResult(int found, int total, int wrong) {
+    return '$found / $total komşu bulundu, $wrong yanlış seçim';
+  }
+
+  @override
+  String neighborAccuracy(String percent) {
+    return 'Doğruluk: $percent';
+  }
+
+  @override
+  String get neighborLegendCorrect => 'Doğru';
+
+  @override
+  String get neighborLegendWrong => 'Yanlış';
+
+  @override
+  String get neighborLegendMissed => 'Kaçırılan';
+
+  @override
+  String neighborPerfectCount(int count) {
+    return 'Tam isabet: $count';
+  }
+
+  @override
+  String get neighborIslandsNote =>
+      'Kara komşusu olmayan ada ülkeleri bu modda sorulmaz.';
+
+  @override
+  String summaryAverageAccuracy(String percent) {
+    return 'Ortalama doğruluk: $percent';
+  }
+
+  @override
+  String summaryNeighborDetail(int found, int total, int wrong) {
+    return '$found / $total bulundu, $wrong yanlış';
+  }
 }

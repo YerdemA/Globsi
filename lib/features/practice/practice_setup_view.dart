@@ -14,6 +14,8 @@ class PracticeSetupView extends StatelessWidget {
     required this.poolSize,
     required this.onChanged,
     required this.onStart,
+    this.showSimilarChoices = true,
+    this.note,
     super.key,
   });
 
@@ -23,6 +25,12 @@ class PracticeSetupView extends StatelessWidget {
   final int poolSize;
   final ValueChanged<PracticeFilter> onChanged;
   final VoidCallback onStart;
+
+  /// Off for modes where the options setting does not apply.
+  final bool showSimilarChoices;
+
+  /// Extra explanation under the filters.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -81,13 +89,22 @@ class PracticeSetupView extends StatelessWidget {
                     onChanged(filter.copyWith(difficulty: s.single)),
               ),
               const SizedBox(height: 16),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.practiceSimilar),
-                subtitle: Text(l10n.practiceSimilarHint),
-                value: filter.similarChoices,
-                onChanged: (v) => onChanged(filter.copyWith(similarChoices: v)),
-              ),
+              if (showSimilarChoices)
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.practiceSimilar),
+                  subtitle: Text(l10n.practiceSimilarHint),
+                  value: filter.similarChoices,
+                  onChanged: (v) =>
+                      onChanged(filter.copyWith(similarChoices: v)),
+                ),
+              if (note case final note?)
+                Text(
+                  note,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
             ],
           ),
         ),

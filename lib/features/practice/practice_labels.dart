@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/features/flags_learn/flashcard_deck.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
@@ -16,11 +17,26 @@ extension PracticeModeName on PracticeMode {
   String label(AppLocalizations l10n) => switch (this) {
     PracticeMode.map => l10n.menuMapPractice,
     PracticeMode.flag => l10n.menuFlagPractice,
+    PracticeMode.neighbors => l10n.menuNeighborPractice,
   };
+
+  IconData get icon => switch (this) {
+    PracticeMode.map => Icons.travel_explore,
+    PracticeMode.flag => Icons.flag,
+    PracticeMode.neighbors => Icons.hub_outlined,
+  };
+
+  /// Whether the "similar options" switch applies.
+  bool get hasSimilarChoices => this != PracticeMode.neighbors;
 }
 
 /// One-line description, e.g. "Avrupa, Asya · Kolay · benzer şıklar".
-String describeFilter(PracticeFilter filter, AppLocalizations l10n) {
+/// Without [withChoices], the options setting is left out.
+String describeFilter(
+  PracticeFilter filter,
+  AppLocalizations l10n, {
+  bool withChoices = true,
+}) {
   final continents = filter.continents.isEmpty
       ? l10n.filterAll
       : [
@@ -30,9 +46,7 @@ String describeFilter(PracticeFilter filter, AppLocalizations l10n) {
   return [
     continents,
     filter.difficulty.label(l10n),
-    if (filter.similarChoices)
-      l10n.filterSimilarShort
-    else
-      l10n.filterRandomShort,
+    if (withChoices && filter.similarChoices) l10n.filterSimilarShort,
+    if (withChoices && !filter.similarChoices) l10n.filterRandomShort,
   ].join(' · ');
 }

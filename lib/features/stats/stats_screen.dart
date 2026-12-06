@@ -83,9 +83,7 @@ class _StatsBody extends StatelessWidget {
         for (final mode in PracticeMode.values)
           if (stats.totals(mode: mode.name) case final t when t.total > 0)
             ListTile(
-              leading: Icon(
-                mode == PracticeMode.map ? Icons.travel_explore : Icons.flag,
-              ),
+              leading: Icon(mode.icon),
               title: Text(mode.label(l10n)),
               subtitle: Text(l10n.statsAnswers(t.correct, t.total)),
               trailing: Text(
@@ -112,7 +110,13 @@ class _StatsBody extends StatelessWidget {
           for (final b in bests)
             ListTile(
               title: Text(b.mode?.label(l10n) ?? ''),
-              subtitle: Text(describeFilter(b.filter, l10n)),
+              subtitle: Text(
+                describeFilter(
+                  b.filter,
+                  l10n,
+                  withChoices: b.mode?.hasSimilarChoices ?? true,
+                ),
+              ),
               trailing: Text(
                 l10n.summaryScore(b.score.score, b.score.total),
                 style: theme.textTheme.titleMedium,

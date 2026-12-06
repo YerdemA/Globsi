@@ -1,6 +1,13 @@
 import 'package:globsi/core/data/country.dart';
 
-enum PracticeMode { map, flag }
+/// Practice modes; the name is the key in the statistics.
+enum PracticeMode {
+  map,
+  flag,
+
+  /// Pick a country's land neighbours (own engine: `neighbor_round.dart`).
+  neighbors,
+}
 
 enum DifficultyFilter {
   easy(1),

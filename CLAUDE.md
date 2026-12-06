@@ -164,6 +164,8 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - Cevaptan sonra: doğru şık yeşil, yanlış seçilen kırmızı. "Devam" ile sonraki soruya geçilir (otomatik geçiş yok).
 - Motor saf Dart'tır (`QuestionGenerator`, `RoundState`) ve rastgelelik testlerde sabitlenebilmesi için `Random` enjekte edilir. Konum: `lib/features/practice/engine/`.
 - Turdan geri tuşuyla çıkmak onay ister. Özetten "Tekrar oyna" (aynı filtre), "Filtreleri değiştir" ve "Ana menü".
+- Filtreler mod başına `shared_preferences` içinde hatırlanır (`practiceFilter.<mod>`).
+- **Sınır Komşusu Modu** (`engine/neighbor_round.dart`): kara komşusu olmayanlar sorulmaz; şık sayısı 2 × komşu (en az 4), yanlış şıklar önce komşuların komşuları, sonra en yakın ülkeler. Puan `doğru / (komşu + yanlış)`; tur skoru ve istatistikte "doğru" tam isabettir. "Benzer şıklar" bu modda yoktur.
 
 ---
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
@@ -15,6 +16,8 @@ class GlobeColors {
     required this.coast,
     required this.highlight,
     required this.highlightBorder,
+    required this.related,
+    required this.relatedBorder,
     required this.labelText,
     required this.labelHalo,
   });
@@ -37,6 +40,8 @@ class GlobeColors {
     coast: Color(0xFF3F7DAE),
     highlight: Color(0xFFFFA726),
     highlightBorder: Color(0xFFB45309),
+    related: Color(0xFF4DB6AC),
+    relatedBorder: Color(0xFF00695C),
     labelText: Color(0xFF141B33),
     labelHalo: Color(0xD9FFFFFF),
   );
@@ -56,6 +61,8 @@ class GlobeColors {
     coast: Color(0xFF7FB3DA),
     highlight: Color(0xFFFFB74D),
     highlightBorder: Color(0xFFFFE0B2),
+    related: Color(0xFF26A69A),
+    relatedBorder: Color(0xFFB2DFDB),
     labelText: Color(0xFFFFFFFF),
     labelHalo: Color(0xB3000000),
   );
@@ -70,6 +77,10 @@ class GlobeColors {
   final Color coast;
   final Color highlight;
   final Color highlightBorder;
+
+  /// Countries shown together with the highlighted one (e.g. neighbours).
+  final Color related;
+  final Color relatedBorder;
   final Color labelText;
   final Color labelHalo;
 }
@@ -84,6 +95,7 @@ class GlobePainter extends CustomPainter {
     required this.cache,
     this.selectedId,
     this.selectedMarker,
+    this.relatedIds = const {},
     this.labels,
   }) : super(repaint: controller);
 
@@ -95,6 +107,9 @@ class GlobePainter extends CustomPainter {
 
   /// Lat/lon of the selected tiny country, circled so it can be found.
   final ({double lat, double lon})? selectedMarker;
+
+  /// Countries drawn in the [GlobeColors.related] color.
+  final Set<String> relatedIds;
   final GlobeLabels? labels;
 
   static const double _markerRadius = 16;
@@ -102,7 +117,13 @@ class GlobePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final camera = controller.camera;
-    final frame = cache.frameFor(geometry, camera, size, selectedId);
+    final frame = cache.frameFor(
+      geometry,
+      camera,
+      size,
+      selectedId,
+      relatedIds: relatedIds,
+    );
     final layout = frame.layout;
     final rim = Rect.fromCircle(center: layout.center, radius: layout.radius);
 
@@ -142,6 +163,17 @@ class GlobePainter extends CustomPainter {
           ..color = colors.landBorder
           ..strokeWidth = 0.8,
       );
+
+    if (frame.related case final related?) {
+      canvas
+        ..drawPath(related, fill..color = colors.related)
+        ..drawPath(
+          related,
+          stroke
+            ..color = colors.relatedBorder
+            ..strokeWidth = 1.2,
+        );
+    }
 
     if (frame.selected case final selected?) {
       canvas
@@ -190,6 +222,7 @@ class GlobePainter extends CustomPainter {
       old.colors != colors ||
       old.selectedId != selectedId ||
       old.selectedMarker != selectedMarker ||
+      !setEquals(old.relatedIds, relatedIds) ||
       old.labels != labels ||
       old.controller != controller;
 }

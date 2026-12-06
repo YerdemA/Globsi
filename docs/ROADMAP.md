@@ -135,16 +135,18 @@ Rastgele bir ülke adı ve bayrağıyla gösterilir. Altında, komşu sayısın�
 
 Veri hazır: `neighbors` alanı `tool/build_geo_data.dart` tarafından üretiliyor ve §4.2 sınır kararlarına uyuyor (ör. Gürcistan'ın komşularında Abhazya ve Güney Osetya var).
 
-- [ ] Motor (saf Dart, `engine/neighbor_question.dart`):
+- [x] Motor (saf Dart, `engine/neighbor_question.dart`):
   - Komşusu olmayan ülkeler (adalar) havuzdan çıkarılır.
   - Şık sayısı = 2 × komşu sayısı, en az 4. Bu yüzden tek komşulu ülkelerde (ör. Haiti) 1 doğru + 3 yanlış şık olur.
   - Yanlış şıklar mümkün olduğunca yakından seçilir: önce komşuların komşuları, sonra centroid'e en yakın ülkeler. Böylece soru kolayca tahmin edilemez.
   - Şıklar karıştırılır, şık listesinde tekrar olmaz.
-- [ ] Puanlama: `doğru seçilen / (gerçek komşu sayısı + yanlış seçilen)`. Bu oran hem eksik bırakılan komşuları hem yanlış işaretlemeyi cezalandırır. Ekranda ayrıca "5 komşudan 4'ünü buldun, 1 yanlış" gibi açık bir özet gösterilir.
-- [ ] Ekran: bayrak + ad, seçilebilir çip ızgarası (Rusya ve Çin'de 28 şık olduğu için kaydırılabilir), "Onayla" butonu. Sonuçta doğru seçilenler yeşil, yanlışlar kırmızı, kaçırılanlar ayrı bir işaretle gösterilir; renkle birlikte ikon da kullanılır.
-- [ ] Sonuçta küçük küre: ülke ve komşuları vurgulanmış hâlde (`focusOn`, `fit: true`)
-- [ ] Mevcut filtreler (kıta, zorluk), 10 soruluk tur, tur özeti ve istatistik (`neighbors` modu)
-- [ ] Birim testleri: doğru komşuların hepsi şıklarda var, şık sayısı kurala uyuyor, puanlama sınır durumları (hiç seçmeme, hepsini seçme)
+- [x] Puanlama: `doğru seçilen / (gerçek komşu sayısı + yanlış seçilen)`. Bu oran hem eksik bırakılan komşuları hem yanlış işaretlemeyi cezalandırır. Ekranda ayrıca "5 komşudan 4'ünü buldun, 1 yanlış" gibi açık bir özet gösterilir.
+- [x] Ekran: bayrak + ad, seçilebilir çip ızgarası (Rusya ve Çin'de 28 şık olduğu için kaydırılabilir), "Onayla" butonu. Sonuçta doğru seçilenler yeşil, yanlışlar kırmızı, kaçırılanlar ayrı bir işaretle gösterilir; renkle birlikte ikon da kullanılır.
+- [x] Sonuçta küçük küre: ülke ve komşuları vurgulanmış hâlde (`focusOn`, `fit: true`)
+- [x] Mevcut filtreler (kıta, zorluk), 10 soruluk tur, tur özeti ve istatistik (`neighbors` modu)
+- [x] Birim testleri: doğru komşuların hepsi şıklarda var, şık sayısı kurala uyuyor, puanlama sınır durumları (hiç seçmeme, hepsini seçme)
+
+> Durum (2026-12-06): Tamam. Uygulama: `engine/neighbor_round.dart`, `neighbor_practice_screen.dart`, `neighbor_question_view.dart`. Tur skoru tam isabet sayısıdır (istatistikte "doğru" = tam isabet); özet ortalama doğruluğu da gösterir. Gerçek telefonda 28 şıklı soru (Rusya, Çin) elle denenmeli.
 
 **Kabul:** Tüm uygun ülkelerde soru üretiliyor, 28 şıklı soru küçük ekranda kullanılabiliyor, istatistik ekranında yeni mod görünüyor.
 

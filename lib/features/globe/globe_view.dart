@@ -16,6 +16,7 @@ class GlobeView extends StatefulWidget {
     this.tinyTargets = const [],
     this.selectedId,
     this.selectedMarker,
+    this.relatedIds = const {},
     this.labels,
     this.onCountryTap,
     this.interactive = true,
@@ -29,6 +30,9 @@ class GlobeView extends StatefulWidget {
   final List<TinyTarget> tinyTargets;
   final String? selectedId;
   final ({double lat, double lon})? selectedMarker;
+
+  /// Countries shown with the selected one in a second color.
+  final Set<String> relatedIds;
 
   /// Country names; left out in map practice, where they would give away the
   /// answer.
@@ -107,6 +111,7 @@ class _GlobeViewState extends State<GlobeView> {
         cache: _cache,
         selectedId: widget.selectedId,
         selectedMarker: widget.selectedMarker,
+        relatedIds: widget.relatedIds,
         labels: widget.labels,
       ),
     );

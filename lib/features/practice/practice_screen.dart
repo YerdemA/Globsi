@@ -219,8 +219,18 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       );
     }
     if (round.isFinished) {
+      final language = Localizations.localeOf(context).languageCode;
+      final l10n = AppLocalizations.of(context);
       return RoundSummaryView(
-        state: round,
+        score: round.score,
+        total: round.length,
+        mistakes: [
+          for (final m in round.mistakes)
+            (
+              country: m.answer,
+              detail: l10n.summaryYourAnswer(m.chosen.name.resolve(language)),
+            ),
+        ],
         isNewBest: _newBest,
         onPlayAgain: () => _leaveSummary(() => _start(catalog)),
         onChangeFilters: () =>
