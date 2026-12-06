@@ -271,7 +271,7 @@ class _NeighborChip extends StatelessWidget {
     return Chip(
       label: label,
       labelStyle: TextStyle(
-        color: dimmed ? scheme.onSurface.withValues(alpha: 0.5) : null,
+        color: dimmed ? scheme.onSurface.withValues(alpha: 0.7) : null,
       ),
       avatar: icon == null ? null : Icon(icon, color: accent, size: 20),
       side: BorderSide(

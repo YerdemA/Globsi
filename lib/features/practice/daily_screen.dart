@@ -210,9 +210,11 @@ class _DailyIntro extends ConsumerWidget {
                     Icons.local_fire_department,
                     color: theme.colorScheme.tertiary,
                   ),
-                  Text(
-                    l10n.dailyStreak(history.streak(today)),
-                    style: theme.textTheme.titleLarge,
+                  Flexible(
+                    child: Text(
+                      l10n.dailyStreak(history.streak(today)),
+                      style: theme.textTheme.titleLarge,
+                    ),
                   ),
                 ],
               ),

@@ -225,5 +225,7 @@
   "menuFootball": "Football",
   "menuFootballSubtitle": "Which player is from this country?",
   "footballQuestion": "Who played for this country's national team?",
-  "footballNote": "Only countries with player data are asked. Player data from Wikidata."
+  "footballNote": "Only countries with player data are asked. Player data from Wikidata.",
+  "globeSemantics": "World globe",
+  "globeSemanticsHint": "Use the search button to find a country"
 }

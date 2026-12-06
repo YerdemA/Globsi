@@ -359,5 +359,7 @@
   "menuFootball": "Futbol",
   "menuFootballSubtitle": "Hangi futbolcu bu ülkenin?",
   "footballQuestion": "Hangisi bu ülkenin milli takımında oynadı?",
-  "footballNote": "Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata'dan."
+  "footballNote": "Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata'dan.",
+  "globeSemantics": "Dünya küresi",
+  "globeSemanticsHint": "Ülke bulmak için arama düğmesini kullanın"
 }

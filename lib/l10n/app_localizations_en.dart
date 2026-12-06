@@ -855,4 +855,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get footballNote =>
       'Only countries with player data are asked. Player data from Wikidata.';
+
+  @override
+  String get globeSemantics => 'World globe';
+
+  @override
+  String get globeSemanticsHint => 'Use the search button to find a country';
 }

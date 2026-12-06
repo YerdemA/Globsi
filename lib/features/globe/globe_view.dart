@@ -5,6 +5,7 @@ import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_labels.dart';
 import 'package:globsi/features/globe/globe_painter.dart';
 import 'package:globsi/features/globe/globe_paths.dart';
+import 'package:globsi/l10n/app_localizations.dart';
 
 /// Interactive globe: drag to rotate (with inertia), pinch to zoom (around
 /// the fingers), tap to
@@ -115,22 +116,31 @@ class _GlobeViewState extends State<GlobeView> {
         labels: widget.labels,
       ),
     );
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        _size = constraints.biggest;
-        return RepaintBoundary(
-          child: widget.interactive
-              ? GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onScaleStart: _onScaleStart,
-                  onScaleUpdate: _onScaleUpdate,
-                  onScaleEnd: _onScaleEnd,
-                  onTapUp: _onTapUp,
-                  child: painter,
-                )
-              : painter,
-        );
-      },
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      // Countries cannot be picked by touch exploration; screens offer a
+      // search or options instead (ROADMAP stage 13).
+      label: l10n.globeSemantics,
+      hint: widget.onCountryTap == null ? null : l10n.globeSemanticsHint,
+      image: true,
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          _size = constraints.biggest;
+          return RepaintBoundary(
+            child: widget.interactive
+                ? GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onScaleStart: _onScaleStart,
+                    onScaleUpdate: _onScaleUpdate,
+                    onScaleEnd: _onScaleEnd,
+                    onTapUp: widget.onCountryTap == null ? null : _onTapUp,
+                    child: painter,
+                  )
+                : painter,
+          );
+        },
+      ),
     );
   }
 }

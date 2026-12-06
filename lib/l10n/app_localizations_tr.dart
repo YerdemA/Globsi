@@ -826,4 +826,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get footballNote =>
       'Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata\'dan.';
+
+  @override
+  String get globeSemantics => 'Dünya küresi';
+
+  @override
+  String get globeSemanticsHint => 'Ülke bulmak için arama düğmesini kullanın';
 }

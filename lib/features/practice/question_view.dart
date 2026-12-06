@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/ui/fill_or_scroll.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
@@ -122,124 +123,133 @@ class QuestionView extends StatelessWidget {
       ),
     };
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Row(
-            children: [
-              Expanded(
+    return FillOrScroll(
+      builder: (context, scrolls, pictureHeight) {
+        Widget fill(Widget child, {double factor = 1}) => scrolls
+            ? SizedBox(height: pictureHeight * factor, child: child)
+            : Expanded(child: child);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.questionProgress(state.index + 1, state.length),
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                  Text(
+                    l10n.scoreLabel(state.score),
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: LinearProgressIndicator(
+                value:
+                    (state.index + (state.isAnswered ? 1 : 0)) / state.length,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Text(
+                switch (mode) {
+                  PracticeMode.map => l10n.mapQuestion,
+                  PracticeMode.capital => l10n.capitalQuestion,
+                  PracticeMode.flagPick => l10n.flagPickQuestion,
+                  PracticeMode.oddNeighbor => l10n.oddNeighborQuestion,
+                  PracticeMode.football => l10n.footballQuestion,
+                  _ => l10n.flagQuestion,
+                },
+                style: theme.textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+            ),
+            if (mode == PracticeMode.flagPick) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: Text(
-                  l10n.questionProgress(state.index + 1, state.length),
-                  style: theme.textTheme.titleSmall,
+                  answer.name.resolve(language),
+                  style: theme.textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
                 ),
               ),
-              Text(
-                l10n.scoreLabel(state.score),
-                style: theme.textTheme.titleSmall,
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          child: LinearProgressIndicator(
-            value: (state.index + (state.isAnswered ? 1 : 0)) / state.length,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Text(
-            switch (mode) {
-              PracticeMode.map => l10n.mapQuestion,
-              PracticeMode.capital => l10n.capitalQuestion,
-              PracticeMode.flagPick => l10n.flagPickQuestion,
-              PracticeMode.oddNeighbor => l10n.oddNeighborQuestion,
-              PracticeMode.football => l10n.footballQuestion,
-              _ => l10n.flagQuestion,
-            },
-            style: theme.textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-        ),
-        if (mode == PracticeMode.flagPick) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Text(
-              answer.name.resolve(language),
-              style: theme.textTheme.headlineMedium,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: _FlagGrid(
-                options: question.options,
-                feedbackFor: feedbackFor,
-                showNames: choice != null,
-                language: language,
-                onPressed: choice == null ? onAnswer : null,
-              ),
-            ),
-          ),
-        ] else
-          Expanded(child: ClipRect(child: prompt)),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
-              children: [
-                if (mode != PracticeMode.flagPick)
-                  for (final option in question.options)
-                    OptionButton(
-                      key: ValueKey(option.id),
-                      label: answeredLabel(question, option),
-                      feedback: feedbackFor(option.id),
-                      onPressed: choice == null
-                          ? () => onAnswer(option.id)
-                          : null,
-                    ),
-                const SizedBox(height: 4),
-                if (choice != null) ...[
-                  Text(
-                    state.isCurrentCorrect
-                        ? l10n.answerCorrect
-                        : mode == PracticeMode.flagPick
-                        ? l10n.flagPickWrong(choice.name.resolve(language))
-                        : l10n.answerWrong(
-                            optionLabel(mode, question, answer, language),
-                          ),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: state.isCurrentCorrect
-                          ? AnswerColors.correct(theme.brightness)
-                          : AnswerColors.wrong(theme.colorScheme),
-                    ),
+              fill(
+                factor: 1.6,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: _FlagGrid(
+                    options: question.options,
+                    feedbackFor: feedbackFor,
+                    showNames: choice != null,
+                    language: language,
+                    onPressed: choice == null ? onAnswer : null,
                   ),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
-                    onPressed: onContinue,
-                    child: Text(
-                      state.index == state.length - 1
-                          ? l10n.seeResults
-                          : l10n.continueButton,
-                    ),
-                  ),
-                ] else
-                  // Keeps the layout from jumping when feedback appears.
-                  const SizedBox(height: 56 + 8 + 24),
-              ],
+                ),
+              ),
+            ] else
+              fill(ClipRect(child: prompt)),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [
+                    if (mode != PracticeMode.flagPick)
+                      for (final option in question.options)
+                        OptionButton(
+                          key: ValueKey(option.id),
+                          label: answeredLabel(question, option),
+                          feedback: feedbackFor(option.id),
+                          onPressed: choice == null
+                              ? () => onAnswer(option.id)
+                              : null,
+                        ),
+                    const SizedBox(height: 4),
+                    if (choice != null) ...[
+                      Text(
+                        state.isCurrentCorrect
+                            ? l10n.answerCorrect
+                            : mode == PracticeMode.flagPick
+                            ? l10n.flagPickWrong(choice.name.resolve(language))
+                            : l10n.answerWrong(
+                                optionLabel(mode, question, answer, language),
+                              ),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: state.isCurrentCorrect
+                              ? AnswerColors.correct(theme.brightness)
+                              : AnswerColors.wrong(theme.colorScheme),
+                        ),
+                      ),
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(56),
+                        ),
+                        onPressed: onContinue,
+                        child: Text(
+                          state.index == state.length - 1
+                              ? l10n.seeResults
+                              : l10n.continueButton,
+                        ),
+                      ),
+                    ] else
+                      // Keeps the layout from jumping when feedback appears.
+                      const SizedBox(height: 56 + 8 + 24),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 }
@@ -299,6 +309,8 @@ class _FlagGrid extends StatelessWidget {
         label: showNames
             ? option.name.resolve(language)
             : l10n.flagOption(i + 1),
+        // The InkWell's own action is excluded with its semantics.
+        onTap: onPressed == null ? null : () => onPressed(option.id),
         excludeSemantics: true,
         child: Material(
           key: ValueKey(option.id),

@@ -1453,6 +1453,18 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yalnızca futbolcu verisi olan ülkeler sorulur. Oyuncu bilgileri Wikidata\'dan.'**
   String get footballNote;
+
+  /// No description provided for @globeSemantics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dünya küresi'**
+  String get globeSemantics;
+
+  /// No description provided for @globeSemanticsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülke bulmak için arama düğmesini kullanın'**
+  String get globeSemanticsHint;
 }
 
 class _AppLocalizationsDelegate
