@@ -170,5 +170,11 @@
   "partyShowRole": "Show role",
   "menuCapitalPractice": "Capital Practice",
   "menuCapitalPracticeSubtitle": "What is this country's capital?",
-  "capitalQuestion": "What is its capital?"
+  "capitalQuestion": "What is its capital?",
+  "menuFindPractice": "Find on Map",
+  "menuFindPracticeSubtitle": "Find the country on the globe",
+  "findQuestion": "Find this country on the globe",
+  "findHint": "Tap the country, then confirm",
+  "findPicked": "Your pick: {name}",
+  "findWrong": "Wrong. You picked {picked}."
 }

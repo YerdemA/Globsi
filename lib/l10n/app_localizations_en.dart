@@ -632,4 +632,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get capitalQuestion => 'What is its capital?';
+
+  @override
+  String get menuFindPractice => 'Find on Map';
+
+  @override
+  String get menuFindPracticeSubtitle => 'Find the country on the globe';
+
+  @override
+  String get findQuestion => 'Find this country on the globe';
+
+  @override
+  String get findHint => 'Tap the country, then confirm';
+
+  @override
+  String findPicked(String name) {
+    return 'Your pick: $name';
+  }
+
+  @override
+  String findWrong(String picked) {
+    return 'Wrong. You picked $picked.';
+  }
 }

@@ -1123,6 +1123,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Başkenti neresi?'**
   String get capitalQuestion;
+
+  /// No description provided for @menuFindPractice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada Bul'**
+  String get menuFindPractice;
+
+  /// No description provided for @menuFindPracticeSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülkeyi kürede bul'**
+  String get menuFindPracticeSubtitle;
+
+  /// No description provided for @findQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ülkeyi kürede bul'**
+  String get findQuestion;
+
+  /// No description provided for @findHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ülkeye dokun, sonra onayla'**
+  String get findHint;
+
+  /// No description provided for @findPicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçimin: {name}'**
+  String findPicked(String name);
+
+  /// No description provided for @findWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış. Seçtiğin: {picked}'**
+  String findWrong(String picked);
 }
 
 class _AppLocalizationsDelegate

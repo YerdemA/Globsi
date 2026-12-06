@@ -6,10 +6,18 @@ import 'package:globsi/features/practice/engine/practice_filter.dart';
 /// One question: identify [answer] among [options] (shuffled, includes
 /// [answer], no duplicates).
 class Question {
-  const new({required this.answer, required this.options});
+  const new({
+    required this.answer,
+    required this.options,
+    this.openAnswer = false,
+  });
 
   final Country answer;
   final List<Country> options;
+
+  /// Any country may be given as the answer, not only [options] (find on
+  /// the map: the user taps the globe).
+  final bool openAnswer;
 }
 
 /// Builds practice rounds from the country list.
@@ -45,7 +53,10 @@ class QuestionGenerator {
     final answers = [...pool]..shuffle(_random);
     return [
       for (final answer in answers.take(roundLength))
-        Question(answer: answer, options: _optionsFor(answer)),
+        if (mode == PracticeMode.find)
+          Question(answer: answer, options: [answer], openAnswer: true)
+        else
+          Question(answer: answer, options: _optionsFor(answer)),
     ];
   }
 

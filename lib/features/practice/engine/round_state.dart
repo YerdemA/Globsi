@@ -66,7 +66,7 @@ class RoundState {
     if (isFinished || isAnswered) {
       throw StateError('Question already answered');
     }
-    if (!current.options.any((o) => o.id == option.id)) {
+    if (!current.openAnswer && !current.options.any((o) => o.id == option.id)) {
       throw ArgumentError.value(option.id, 'option', 'not one of the options');
     }
     return RoundState._(

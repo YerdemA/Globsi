@@ -18,6 +18,7 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.map => l10n.menuMapPractice,
     PracticeMode.flag => l10n.menuFlagPractice,
     PracticeMode.capital => l10n.menuCapitalPractice,
+    PracticeMode.find => l10n.menuFindPractice,
     PracticeMode.neighbors => l10n.menuNeighborPractice,
   };
 
@@ -25,11 +26,16 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.map => Icons.travel_explore,
     PracticeMode.flag => Icons.flag,
     PracticeMode.capital => Icons.location_city,
+    PracticeMode.find => Icons.touch_app_outlined,
     PracticeMode.neighbors => Icons.hub_outlined,
   };
 
   /// Whether the "similar options" switch applies.
-  bool get hasSimilarChoices => this != PracticeMode.neighbors;
+  bool get hasSimilarChoices =>
+      this != PracticeMode.neighbors && this != PracticeMode.find;
+
+  /// Whether questions are asked on the globe (geometry must be loaded).
+  bool get usesGlobe => this == PracticeMode.map || this == PracticeMode.find;
 }
 
 /// One-line description, e.g. "Avrupa, Asya · Kolay · benzer şıklar".

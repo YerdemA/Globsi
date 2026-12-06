@@ -8,6 +8,9 @@ enum PracticeMode {
   /// Name the capital of the shown country.
   capital,
 
+  /// Tap the named country on the globe.
+  find,
+
   /// Pick a country's land neighbours (own engine: `neighbor_round.dart`).
   neighbors,
 }

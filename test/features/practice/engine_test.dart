@@ -175,6 +175,20 @@ void main() {
       expect(ids(42), isNot(ids(43)));
     });
 
+    test('find rounds take any country as the answer', () {
+      final g = generator(const PracticeFilter(), mode: PracticeMode.find);
+      final round = g.generateRound();
+      expect(round, hasLength(10));
+      for (final q in round) {
+        expect(q.openAnswer, isTrue);
+        expect(q.options.map((o) => o.id), [q.answer.id]);
+      }
+      final other = countries.firstWhere((c) => c.id != round.first.answer.id);
+      final state = RoundState.start(round).answer(other);
+      expect(state.isCurrentCorrect, isFalse);
+      expect(state.mistakes.single.chosen.id, other.id);
+    });
+
     test('capital options never share a capital name', () {
       for (var seed = 0; seed < 200; seed++) {
         final g = generator(

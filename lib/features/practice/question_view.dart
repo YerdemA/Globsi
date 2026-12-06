@@ -46,8 +46,8 @@ class QuestionView extends StatelessWidget {
 
     final prompt = switch (mode) {
       PracticeMode.map => MapPrompt(geometry: geometry!, country: answer),
-      PracticeMode.neighbors => throw StateError(
-        'Neighbour questions use NeighborQuestionView',
+      PracticeMode.neighbors || PracticeMode.find => throw StateError(
+        '$mode questions have their own view',
       ),
       PracticeMode.capital => Center(
         child: Padding(

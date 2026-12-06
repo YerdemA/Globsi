@@ -606,4 +606,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get capitalQuestion => 'Başkenti neresi?';
+
+  @override
+  String get menuFindPractice => 'Haritada Bul';
+
+  @override
+  String get menuFindPracticeSubtitle => 'Ülkeyi kürede bul';
+
+  @override
+  String get findQuestion => 'Bu ülkeyi kürede bul';
+
+  @override
+  String get findHint => 'Ülkeye dokun, sonra onayla';
+
+  @override
+  String findPicked(String name) {
+    return 'Seçimin: $name';
+  }
+
+  @override
+  String findWrong(String picked) {
+    return 'Yanlış. Seçtiğin: $picked';
+  }
 }

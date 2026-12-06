@@ -21,6 +21,7 @@ abstract final class Routes {
   static const flagPractice = '/practice/flags';
   static const neighborPractice = '/practice/neighbors';
   static const capitalPractice = '/practice/capitals';
+  static const findPractice = '/practice/find';
   static const party = '/party';
   static const settings = '/settings';
   static const stats = '/stats';
@@ -54,6 +55,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'practice/flags',
             builder: (context, state) => const FlagPracticeScreen(),
+          ),
+          GoRoute(
+            path: 'practice/find',
+            builder: (context, state) =>
+                const PracticeScreen(mode: PracticeMode.find),
           ),
           GoRoute(
             path: 'practice/capitals',

@@ -10,7 +10,9 @@ import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
+import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
+import 'package:globsi/features/practice/find_question_view.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/practice_screen.dart';
 import 'package:globsi/l10n/app_localizations.dart';
@@ -147,6 +149,58 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('Question 2 of 10'), findsOneWidget);
+  });
+
+  testWidgets('find on map: tap a country, confirm, see the answer', (
+    tester,
+  ) async {
+    await pumpPractice(tester, PracticeMode.find);
+    // No similar choices in this mode.
+    expect(find.text('Similar choices'), findsNothing);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find this country on the globe'), findsOneWidget);
+    expect(find.text('Tap the country, then confirm'), findsOneWidget);
+    final confirm = find.widgetWithText(FilledButton, 'Confirm');
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+
+    final view = tester.widget<FindQuestionView>(find.byType(FindQuestionView));
+    final answer = view.state.current.answer;
+    final wrong = answer.id == 'FR' ? catalog['DE']! : catalog['FR']!;
+    final globe = tester.widget<GlobeView>(find.byType(GlobeView));
+    // Taps on the sea or on land outside the list are ignored.
+    globe.onCountryTap!(null);
+    globe.onCountryTap!('_GRL');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+
+    globe.onCountryTap!(wrong.id);
+    await tester.pump();
+    expect(find.text('Your pick: ${wrong.name.en}'), findsOneWidget);
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(find.text('Wrong. You picked ${wrong.name.en}.'), findsOneWidget);
+    final after = tester.widget<GlobeView>(find.byType(GlobeView));
+    expect(after.selectedId, answer.id);
+    expect(after.relatedIds, {wrong.id});
+    // Taps no longer change anything.
+    after.onCountryTap!(answer.id);
+    await tester.pump();
+    expect(find.text('Wrong. You picked ${wrong.name.en}.'), findsOneWidget);
+
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    final next = tester
+        .widget<FindQuestionView>(find.byType(FindQuestionView))
+        .state
+        .current
+        .answer;
+    tester.widget<GlobeView>(find.byType(GlobeView)).onCountryTap!(next.id);
+    await tester.pump();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+    expect(find.text('Score: 1'), findsOneWidget);
   });
 
   testWidgets('capital practice names capitals', (tester) async {

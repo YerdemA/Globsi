@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/ads/ad_service.dart';
+import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
@@ -15,6 +16,7 @@ import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
+import 'package:globsi/features/practice/find_question_view.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/features/practice/practice_setup_view.dart';
 import 'package:globsi/features/practice/question_view.dart';
@@ -80,13 +82,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     }
   }
 
-  void _answer(String id) {
+  void _answer(Country country) {
     final round = _round!;
-    setState(
-      () => _round = round.answer(
-        round.current.options.firstWhere((o) => o.id == id),
-      ),
-    );
+    setState(() => _round = round.answer(country));
   }
 
   void _continue(RoundState round) {
@@ -165,7 +163,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final catalog = ref.watch(countryCatalogProvider);
-    final geometry = widget.mode == PracticeMode.map
+    final geometry = widget.mode.usesGlobe
         ? ref.watch(globeGeometryProvider)
         : null;
     final title = widget.mode.label(l10n);
@@ -213,6 +211,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       return PracticeSetupView(
         filter: _filter,
         poolSize: _generator(catalog).pool.length,
+        showSimilarChoices: widget.mode.hasSimilarChoices,
         onChanged: _setFilter,
         onStart: () => _start(catalog),
       );
@@ -239,11 +238,21 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
         onMainMenu: () => _leaveSummary(() => context.go(Routes.home)),
       );
     }
+    if (widget.mode == PracticeMode.find) {
+      return FindQuestionView(
+        state: round,
+        geometry: geometry!,
+        countries: catalog.countries,
+        onAnswer: _answer,
+        onContinue: () => _continue(round),
+      );
+    }
     return QuestionView(
       mode: widget.mode,
       state: round,
       geometry: geometry,
-      onAnswer: _answer,
+      onAnswer: (id) =>
+          _answer(round.current.options.firstWhere((o) => o.id == id)),
       onContinue: () => _continue(round),
     );
   }
