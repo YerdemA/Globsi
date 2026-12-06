@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/ui/fill_or_scroll.dart';
@@ -10,6 +9,7 @@ import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One question: the prompt (highlighted country or flag), four options,
 /// feedback after answering and a Continue button. No ads here (§8).

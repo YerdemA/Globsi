@@ -5,16 +5,16 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-06_
 
 ## Önceki adım
-**Aşama 13 — Erişilebilirlik ve geniş ekran** tamamlandı: erişilebilirlik test paketi (kurallar, kontrast, %200 yazı, yatay telefon/tablet, ekran okuyucuyla tur), küre etiketi, bayrak seçme ve çevirmeli kartın ekran okuyucu desteği, iki sütunlu soru ekranları, tablette iki sütunlu menü, Keşfet'te yan bilgi kartı. Öncesinde Aşama 12 (Futbol) bitti.
+**Aşama 14 — Optimizasyon ve güvenlik** tamamlandı (profil ölçümü hariç, kullanıcıda). Bayraklar 667 KB (derleyici ayarı; Sırbistan arması hatası da düzeldi), yayın APK'sı 21,9 MB, material_ui geçişi, `flutter analyze` temiz, izinler azaltıldı, düz HTTP kapalı, bozuk kayıt verisi testleri, sır taraması temiz, gizlilik politikası güncel. Öncesinde Aşama 13 (erişilebilirlik ve geniş ekran) bitti.
 
 ## Şu an
-**Aşama 14 — Optimizasyon ve güvenlik.**
+**Aşama 15 — Play kapalı test.** Çoğu elle; hazırlık işleri yapılıyor.
 
 ## Sonraki adım
-Aşama 15 — Play kapalı test (çoğu elle).
+Aşama 16 — Web sürümü.
 
 ## Notlar
-- `dart fix --apply` KULLANMA: Flutter 3.50'de material → material_ui geçişini de uygular ve pubspec'e paket ekler (Aşama 14 işi). Lint düzeltmeleri elle yapılır.
+- material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
 - Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 
@@ -36,5 +36,8 @@ Aşama 15 — Play kapalı test (çoğu elle).
 - Zorluk etiketlerini gözden geçirme (Aşama 11): kapalı testten gelen istatistiklerle; hangi ülkelerin çok karıştırıldığına bakılıp `difficulty` değerleri ayarlanmalı
 - Futbolcu listesine göz atma (Aşama 12): `assets/data/footballers.json` otomatik seçildi. Yanlış/uygunsuz isim görürsen Wikidata kimliğini (`id`) `tool/footballers_overrides.json` içindeki `exclude` listesine ekleyip `dart run tool/fetch_footballers.dart` çalıştır (ör. Arda Güler'in Wikidata etiketi bozuk olduğu için elendi; `add` ile eklenebilir)
 - Gerçek cihazda TalkBack ile bir tur oynama ve en büyük yazı boyutunda menüye göz atma; tablet veya yatay telefonda pratik ekranlarına bakma (Aşama 13)
+- Profil modunda ölçüm (Aşama 14): `flutter run --profile` ile orta segment telefonda açılış süresi ve küre sürüklemede 60 fps korunuyor mu? DevTools > Performance
+- Gradle 9.5.0'a yükseltme: `android/gradle/wrapper/gradle-wrapper.properties` içinde `gradle-9.3.1-all.zip` → `gradle-9.5.0-all.zip` (ilk derlemede ~200 MB iner; bağlantı yavaştı, Flutter şimdilik yalnızca uyarıyor)
+- Her yayında `build/symbols/` klasörünü sürüm numarasıyla repo dışına yedekleme (gizlenmiş derlemenin çökme yığınlarını çözmek için)
 - Ekip Modu'nu gerçek bir grupla deneme: sorular eğlenceli mi, geri sayım yeterli mi, rol ekranı başkasına görünüyor mu? (Aşama 10)
 - Bilgi kartındaki ülke bilgilerine göz atma: özellikle elle düzeltilen diller ve para birimleri (`tool/country_facts_overrides.json`). Yanlış görünen bir şey varsa not et.

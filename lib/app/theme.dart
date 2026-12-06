@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Colors of the app icon: night indigo surfaces, turquoise for the main
 /// color and amber as the second one. The light theme uses darker versions so

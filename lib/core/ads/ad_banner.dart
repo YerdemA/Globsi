@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/ads/ad_service.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A single adaptive banner for the bottom of a screen. Takes no space until
 /// an ad has loaded, and stays empty if loading fails (§8).

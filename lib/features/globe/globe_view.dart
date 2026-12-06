@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/geo/globe_hit_test.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
@@ -6,6 +5,7 @@ import 'package:globsi/features/globe/globe_labels.dart';
 import 'package:globsi/features/globe/globe_painter.dart';
 import 'package:globsi/features/globe/globe_paths.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Interactive globe: drag to rotate (with inertia), pinch to zoom (around
 /// the fingers), tap to

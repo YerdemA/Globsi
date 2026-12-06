@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_camera.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_view.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The globe turned to the asked country, which is highlighted (and circled
 /// when tiny). Users can still drag and zoom to look around, but tapping

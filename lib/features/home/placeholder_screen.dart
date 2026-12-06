@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Temporary body for screens that are implemented in later phases.
 class PlaceholderScreen extends StatelessWidget {

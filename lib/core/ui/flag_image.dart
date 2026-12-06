@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
 /// A country's flag with a hairline outline (so white flags stay visible).

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A month grid; completed days are filled and carry a check mark (not
 /// color alone), today is outlined.

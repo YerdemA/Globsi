@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/neighbor_practice_screen.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/features/practice/practice_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A practice entry with several question types (e.g. name the flag / pick
 /// the flag). Shows the screen of the chosen type; its setup page switches

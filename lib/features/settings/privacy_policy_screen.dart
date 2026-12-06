@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The privacy policy from `assets/legal/privacy_<lang>.md`, readable
 /// offline. The same text is published on GitHub Pages for the Play listing.

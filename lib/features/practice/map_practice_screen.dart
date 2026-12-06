@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/practice_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Map practice: name the highlighted country.
 class MapPracticeScreen extends StatelessWidget {

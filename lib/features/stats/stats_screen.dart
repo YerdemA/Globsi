@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/stats/practice_stats.dart';
@@ -12,6 +11,7 @@ import 'package:globsi/features/stats/badge_labels.dart';
 import 'package:globsi/features/stats/badges.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Overall accuracy, most confused countries and best scores.
 class StatsScreen extends ConsumerWidget {

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/features/flags_learn/flashcard_deck.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension DifficultyFilterName on DifficultyFilter {
   String label(AppLocalizations l10n) => switch (this) {

@@ -29,10 +29,10 @@ Bu dosya projenin kalıcı kararlarını içerir. Aşamalı iş planı `docs/ROA
 
 | Alan | Seçim |
 |---|---|
-| Framework | Flutter (en güncel stable), Dart null-safety |
+| Framework | Flutter (en güncel stable), Dart null-safety. Material/Cupertino widget'ları `material_ui` / `cupertino_ui` paketlerinden (`package:flutter/material.dart` kullanılmaz) |
 | Durum yönetimi | `flutter_riverpod` |
 | Yönlendirme | `go_router` |
-| Bayrak çizimi | `vector_graphics` (SVG'ler derlemede `vector_graphics_compiler` asset transformer'ı ile ikili formata çevrilir; çalışma anında SVG ayrıştırıcı yok) |
+| Bayrak çizimi | `vector_graphics` (SVG'ler derlemede `vector_graphics_compiler` asset transformer'ı ile ikili formata çevrilir; çalışma anında SVG ayrıştırıcı yok). Seçenekler: `--no-optimize-overdraw` (açıkken dosyalar büyür ve Sırbistan armasında siyah lekeler çıkar) ve `--use-half-precision-control-points`; görünüm `test/data/flag_compile_options_test.dart` ile denetlenir |
 | Yerel kayıt | `shared_preferences` (istatistik JSON olarak). İhtiyaç büyürse Hive'a geçilebilir. |
 | Yerelleştirme | `flutter_localizations` + `intl`, ARB dosyaları (`lib/l10n/app_tr.arb`, `app_en.arb`) |
 | Reklam | `google_mobile_ads` + Google UMP onay akışı |
@@ -228,7 +228,7 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 
 ## 10. Kod kuralları
 
-- `flutter analyze` uyarısız geçmeli. `very_good_analysis` veya `flutter_lints` kuralları uygulanır.
+- `flutter analyze` hiç bulgu vermemeli ("No issues found"). `very_good_analysis` veya `flutter_lints` kuralları uygulanır.
 - Widget'lar küçük ve tek sorumlu. İş mantığı provider/servislerde.
 - Geo matematiği ve pratik motoru için birim testi zorunlu.
 - Commit mesajları İngilizce, Conventional Commits biçiminde (`feat:`, `fix:`, `refactor:` …).

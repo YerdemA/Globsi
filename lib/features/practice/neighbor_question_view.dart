@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/ui/flag_image.dart';
@@ -8,6 +7,7 @@ import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One neighbour question: the country, a grid of names to pick from,
 /// Confirm, then feedback per name and Continue. No ads here (§8).

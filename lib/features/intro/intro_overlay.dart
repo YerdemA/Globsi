@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:globsi/core/ui/app_logo.dart';
 import 'package:globsi/core/ui/globsi_wordmark.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Plays once per app start above [child], which is already built behind it.
 ///

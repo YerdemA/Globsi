@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/core/geo/country_labels.dart';
 import 'package:globsi/core/geo/geo_data.dart';
 import 'package:globsi/core/geo/globe_camera.dart';
 import 'package:globsi/core/geo/globe_hit_test.dart';
 import 'package:globsi/features/globe/globe_paths.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Draws country names on the globe; [placeCountryLabels] decides which ones.
 class GlobeLabels {

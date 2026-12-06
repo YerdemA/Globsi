@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/features/flags_learn/flag_grid_view.dart';
 import 'package:globsi/features/flags_learn/flashcards_view.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Learn Flags: a grouped grid and flashcards.
 class FlagsLearnScreen extends ConsumerWidget {

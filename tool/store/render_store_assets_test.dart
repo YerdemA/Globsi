@@ -12,11 +12,11 @@ library;
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:globsi/core/ui/app_logo.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Test fonts draw boxes; load Roboto from the Flutter SDK instead.
 Future<void> _loadRoboto() async {

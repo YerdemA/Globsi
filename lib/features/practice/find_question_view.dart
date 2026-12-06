@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_camera.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
@@ -11,6 +10,7 @@ import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Find on the map: a country is named and the user taps it on the globe,
 /// then confirms. Afterwards the globe turns to the right country; a wrong

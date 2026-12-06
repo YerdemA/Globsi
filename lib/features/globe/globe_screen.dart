@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
@@ -13,6 +12,7 @@ import 'package:globsi/features/globe/globe_painter.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Explore: free globe with an info card for the tapped country.
 class GlobeScreen extends ConsumerStatefulWidget {

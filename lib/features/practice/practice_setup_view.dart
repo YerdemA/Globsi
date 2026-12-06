@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/readable_width.dart';
@@ -7,6 +6,7 @@ import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Filter choices shown before a round.
 class PracticeSetupView extends StatelessWidget {

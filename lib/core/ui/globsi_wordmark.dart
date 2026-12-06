@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:globsi/core/ui/app_logo.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The name "Globsi" as a logo: bold letters with a gradient, a round "o"
 /// like a planet, with a star above it.

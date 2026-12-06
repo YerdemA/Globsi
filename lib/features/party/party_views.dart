@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/party/engine/party_game.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Page layout shared by the team mode screens: scrolling content and a
 /// button row at the bottom (main action on the right).

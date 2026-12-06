@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_labels.dart';
 import 'package:globsi/features/globe/globe_paths.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Map colors for light and dark themes.
 class GlobeColors {

@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/data/country_search.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Full-screen country search; closes with the picked country's id.
 class CountrySearchDelegate extends SearchDelegate<String?> {

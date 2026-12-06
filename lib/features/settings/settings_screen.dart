@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/app_info.dart';
 import 'package:globsi/app/router.dart';
@@ -14,6 +13,7 @@ import 'package:globsi/features/settings/locale_provider.dart';
 import 'package:globsi/features/settings/theme_mode_provider.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const new({super.key});

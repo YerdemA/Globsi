@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/app.dart';
 import 'package:globsi/app/app_info.dart';
@@ -9,6 +8,7 @@ import 'package:globsi/core/ads/ad_config.dart';
 import 'package:globsi/core/ads/ad_history.dart';
 import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/data/preferences.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {

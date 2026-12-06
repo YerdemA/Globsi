@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
@@ -8,6 +7,7 @@ import 'package:globsi/features/practice/daily_service.dart';
 import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends ConsumerWidget {
   const new({super.key});

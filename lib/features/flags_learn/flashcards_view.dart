@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/features/flags_learn/flashcard_deck.dart';
 import 'package:globsi/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Flashcards: a flag on the front, the country on the back. Tap to flip,
 /// swipe (or use the bottom buttons) to move on.

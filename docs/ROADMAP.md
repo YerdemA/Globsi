@@ -239,21 +239,32 @@ Bir bayrak gösterilir, kullanıcı 4 futbolcudan hangisinin o ülkenin milli ta
 
 ## Aşama 14 — Optimizasyon ve güvenlik
 **Boyut ve performans**
-- [ ] Bayrak boyutu: bayraklar şu an 1,3 MB, bunun 287 KB'ı yalnızca Sırbistan arması. En büyük 10–15 bayrak sadeleştirilir (görsel karşılaştırma testiyle).
-- [ ] APK/AAB boyut raporu (`--analyze-size`) ve kullanılmayan varlık/paket temizliği
+- [x] Bayrak boyutu: bayraklar şu an 1,3 MB, bunun 287 KB'ı yalnızca Sırbistan arması. En büyük 10–15 bayrak sadeleştirilir (görsel karşılaştırma testiyle).
+- [x] APK/AAB boyut raporu (`--analyze-size`) ve kullanılmayan varlık/paket temizliği
 - [ ] Profil modunda ölçüm: açılış süresi, küre sürükleme, yeni modlar. Orta segment cihazda 60 fps hedefi korunuyor mu?
-- [ ] Bellek: uzun oturumda bayrak önbelleği ve `GlobePathCache` büyümesi
-- [ ] `flutter pub outdated` ve bağımlılık güncellemeleri; Flutter stable sürüm yükseltmesi
-- [ ] Flutter 3.50 ile gelen kullanımdan kaldırma uyarıları: `package:flutter/material.dart` ve `Global*Localizations` artık `material_ui` / `cupertino_ui` paketlerine taşınıyor (`flutter analyze` ~64 info). Geçiş tek seferde yapılır.
+- [x] Bellek: uzun oturumda bayrak önbelleği ve `GlobePathCache` büyümesi
+- [x] `flutter pub outdated` ve bağımlılık güncellemeleri; Flutter stable sürüm yükseltmesi
+- [x] Flutter 3.50 ile gelen kullanımdan kaldırma uyarıları: `package:flutter/material.dart` ve `Global*Localizations` artık `material_ui` / `cupertino_ui` paketlerine taşınıyor (`flutter analyze` ~64 info). Geçiş tek seferde yapılır.
 
 **Güvenlik ve gizlilik**
-- [ ] Release derlemede `--obfuscate --split-debug-info` (sembol dosyaları repoya girmez, yedeklenir)
-- [ ] İzin denetimi: manifestte yalnızca `INTERNET`, `ACCESS_NETWORK_STATE` ve reklam kimliği olmalı; gereksiz izin varsa kaldırılır.
-- [ ] `network_security_config`: düz HTTP kapalı
-- [ ] Sır taraması: anahtarlar, `key.properties` ve gerçek reklam ID'leri git geçmişinde yok (ör. `gitleaks`)
-- [ ] Bozuk veya elle değiştirilmiş `shared_preferences` verisinde uygulamanın çökmediğinin testi
-- [ ] Gizlilik politikası ve veri güvenliği formunun yeni modlarla (veri toplanmadığı) tutarlılığı
+- [x] Release derlemede `--obfuscate --split-debug-info` (sembol dosyaları repoya girmez, yedeklenir)
+- [x] İzin denetimi: manifestte yalnızca `INTERNET`, `ACCESS_NETWORK_STATE` ve reklam kimliği olmalı; gereksiz izin varsa kaldırılır.
+- [x] `network_security_config`: düz HTTP kapalı
+- [x] Sır taraması: anahtarlar, `key.properties` ve gerçek reklam ID'leri git geçmişinde yok (ör. `gitleaks`)
+- [x] Bozuk veya elle değiştirilmiş `shared_preferences` verisinde uygulamanın çökmediğinin testi
+- [x] Gizlilik politikası ve veri güvenliği formunun yeni modlarla (veri toplanmadığı) tutarlılığı
 - [ ] `flutter analyze` temiz, tüm testler geçiyor, ROADMAP kabul kriterleri gözden geçirilmiş
+
+> Durum (2026-12-07):
+> - **Bayraklar:** Derlenmiş bayraklar APK'da 1,26 MB'tan 667 KB'a indi (sıkıştırılmış; ham 2,56 MB → 1,24 MB). SVG'ler değiştirilmedi. Derleyicinin kapsama (overdraw) iyileştiricisi kapatıldı: dosyaları büyütüyordu ve Sırbistan armasına siyah lekeler ekliyordu (hata). Kontrol noktaları yarım duyarlıkta. `test/data/flag_compile_options_test.dart` her bayrağı 800×600'de iki şekilde çizip 4×4 bloklarla karşılaştırır; en büyük fark %0,02.
+> - **Boyut:** arm64 APK, yayın komutuyla (`--obfuscate --split-debug-info`) 21,9 MB; sembolsüz derleme 23,1 MB.
+> - **Bellek:** `GlobePathCache` tek kare tutar. `vector_graphics` resimleri referans sayımıyla ekrandaki widget'lara bağlı tutar.
+> - **Bağımlılıklar:** Kısıtlar içinde güncellendi, AGP 9.1.1. Gradle 9.5.0'a yükseltme bekliyor (indirme çok yavaştı; Flutter şimdilik yalnızca uyarıyor).
+> - **material_ui geçişi:** `material_ui` / `cupertino_ui` doğrudan bağımlılık (zaten dolaylıydı, boyut değişmedi). `flutter analyze` hiç bulgu vermiyor.
+> - **İzinler:** Birleşik manifestten `FOREGROUND_SERVICE`, `ACCESS_ADSERVICES_TOPICS` ve `ACCESS_ADSERVICES_ATTRIBUTION` kaldırıldı. `WAKE_LOCK` WorkManager için kaldı. Düz HTTP kapalı.
+> - **Sır taraması:** `git log -p` ile yapıldı: anahtar dosyası, parola ya da gerçek AdMob kimliği yok, yalnızca Google'ın test kimlikleri var.
+> - **Bozuk kayıt verisi:** Yanlış tür, anlamsız değer ve yarım JSON durumları testlerle sınanıyor; okumalar `SafePreferences` üzerinden.
+> - **Kullanıcıya bırakılan:** Profil modunda gerçek cihaz ölçümü.
 
 **Kabul:** Bayrak varlıkları ≤ 700 KB, arm64 APK büyümemiş (yeni modlara rağmen ≤ 23 MB), sır taraması temiz.
 

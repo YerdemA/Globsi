@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/data/country.dart';
@@ -12,6 +11,7 @@ import 'package:globsi/features/party/party_questions.dart';
 import 'package:globsi/features/party/party_views.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Team mode: one phone passed around, one hidden agent. No ads (§8).
 class PartyScreen extends ConsumerStatefulWidget {
