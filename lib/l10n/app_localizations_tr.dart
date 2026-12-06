@@ -773,4 +773,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String badgeStreakDesc(int count) {
     return 'Günlük meydan okumayı $count gün üst üste tamamla';
   }
+
+  @override
+  String get modeFlagPick => 'Bayrak Seçme';
+
+  @override
+  String get modeOddNeighbor => 'Komşu Olmayan';
+
+  @override
+  String get questionType => 'Soru tipi';
+
+  @override
+  String get variantFlag => 'Bayrağı tanı';
+
+  @override
+  String get variantFlagPick => 'Bayrağı seç';
+
+  @override
+  String get variantNeighbors => 'Tüm komşular';
+
+  @override
+  String get variantOddNeighbor => 'Komşu olmayan';
+
+  @override
+  String get flagPickQuestion => 'Bu ülkenin bayrağı hangisi?';
+
+  @override
+  String get oddNeighborQuestion => 'Hangisi bu ülkenin komşusu değil?';
+
+  @override
+  String flagOption(int number) {
+    return '$number. bayrak';
+  }
+
+  @override
+  String flagPickWrong(String name) {
+    return 'Yanlış. Seçtiğin bayrak: $name';
+  }
+
+  @override
+  String get oddNeighborNote => 'En az üç kara komşusu olan ülkeler sorulur.';
 }

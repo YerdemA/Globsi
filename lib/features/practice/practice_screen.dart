@@ -29,9 +29,13 @@ import 'package:go_router/go_router.dart';
 
 /// Map or flag practice: filters → 10 questions → summary.
 class PracticeScreen extends ConsumerStatefulWidget {
-  const new({required this.mode, this.random, super.key});
+  const new({required this.mode, this.random, this.onTypeChanged, super.key});
 
   final PracticeMode mode;
+
+  /// Offers the question type switch on the setup page (see
+  /// `PracticeVariantsScreen`).
+  final ValueChanged<PracticeMode>? onTypeChanged;
 
   /// Randomness for question order and options; injectable for tests.
   final Random? random;
@@ -109,7 +113,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     final score = BestScore(round.score, round.length);
     final results = [
       for (final (i, q) in round.questions.indexed)
-        (countryId: q.answer.id, correct: round.choices[i].id == q.answer.id),
+        (countryId: q.asked.id, correct: round.choices[i].id == q.answer.id),
     ];
     unawaited(
       ref.read(reviewProvider.notifier).record(widget.mode.name, results),
@@ -178,7 +182,8 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     final geometry = widget.mode.usesGlobe
         ? ref.watch(globeGeometryProvider)
         : null;
-    final title = widget.mode.label(l10n);
+    // Question types of one menu entry share its title.
+    final title = (widget.mode.variants.firstOrNull ?? widget.mode).label(l10n);
 
     final Widget body;
     if (catalog.hasError || (geometry?.hasError ?? false)) {
@@ -224,6 +229,11 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
         filter: _filter,
         poolSize: _generator(catalog).pool.length,
         showSimilarChoices: widget.mode.hasSimilarChoices,
+        note: widget.mode == PracticeMode.oddNeighbor
+            ? AppLocalizations.of(context).oddNeighborNote
+            : null,
+        mode: widget.mode,
+        onTypeChanged: widget.onTypeChanged,
         onChanged: _setFilter,
         onStart: () => _start(catalog),
       );
@@ -235,13 +245,14 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
         score: round.score,
         total: round.length,
         mistakes: [
-          for (final m in round.mistakes)
-            (
-              country: m.answer,
-              detail: l10n.summaryYourAnswer(
-                optionLabel(widget.mode, m.chosen, language),
+          for (final (i, q) in round.questions.indexed)
+            if (round.choices[i].id != q.answer.id)
+              (
+                country: q.asked,
+                detail: l10n.summaryYourAnswer(
+                  optionLabel(widget.mode, round.choices[i], language),
+                ),
               ),
-            ),
         ],
         isNewBest: _newBest,
         newBadges: [for (final b in _newBadges) b.title(l10n)],

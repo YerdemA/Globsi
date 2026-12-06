@@ -800,4 +800,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String badgeStreakDesc(int count) {
     return 'Finish the daily challenge $count days in a row';
   }
+
+  @override
+  String get modeFlagPick => 'Flag Picking';
+
+  @override
+  String get modeOddNeighbor => 'Not a Neighbour';
+
+  @override
+  String get questionType => 'Question type';
+
+  @override
+  String get variantFlag => 'Name the flag';
+
+  @override
+  String get variantFlagPick => 'Pick the flag';
+
+  @override
+  String get variantNeighbors => 'All neighbours';
+
+  @override
+  String get variantOddNeighbor => 'Odd one out';
+
+  @override
+  String get flagPickQuestion => 'Which is this country\'s flag?';
+
+  @override
+  String get oddNeighborQuestion => 'Which is not a neighbour of this country?';
+
+  @override
+  String flagOption(int number) {
+    return 'Flag $number';
+  }
+
+  @override
+  String flagPickWrong(String name) {
+    return 'Wrong. You picked the flag of $name.';
+  }
+
+  @override
+  String get oddNeighborNote =>
+      'Only countries with at least three land neighbours are asked.';
 }

@@ -20,6 +20,29 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.capital => l10n.menuCapitalPractice,
     PracticeMode.find => l10n.menuFindPractice,
     PracticeMode.neighbors => l10n.menuNeighborPractice,
+    PracticeMode.flagPick => l10n.modeFlagPick,
+    PracticeMode.oddNeighbor => l10n.modeOddNeighbor,
+  };
+
+  /// Short name among the question types of one screen ([variants]).
+  String variantLabel(AppLocalizations l10n) => switch (this) {
+    PracticeMode.flag => l10n.variantFlag,
+    PracticeMode.flagPick => l10n.variantFlagPick,
+    PracticeMode.neighbors => l10n.variantNeighbors,
+    PracticeMode.oddNeighbor => l10n.variantOddNeighbor,
+    _ => label(l10n),
+  };
+
+  /// Question types offered together on one practice screen; empty when
+  /// the mode stands alone.
+  List<PracticeMode> get variants => switch (this) {
+    PracticeMode.flag ||
+    PracticeMode.flagPick => const [PracticeMode.flag, PracticeMode.flagPick],
+    PracticeMode.neighbors || PracticeMode.oddNeighbor => const [
+      PracticeMode.neighbors,
+      PracticeMode.oddNeighbor,
+    ],
+    _ => const [],
   };
 
   IconData get icon => switch (this) {
@@ -28,6 +51,8 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.capital => Icons.location_city,
     PracticeMode.find => Icons.touch_app_outlined,
     PracticeMode.neighbors => Icons.hub_outlined,
+    PracticeMode.flagPick => Icons.grid_view,
+    PracticeMode.oddNeighbor => Icons.block,
   };
 
   /// Whether the "similar options" switch applies.

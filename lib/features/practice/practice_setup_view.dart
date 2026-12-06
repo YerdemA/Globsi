@@ -16,6 +16,8 @@ class PracticeSetupView extends StatelessWidget {
     required this.onStart,
     this.showSimilarChoices = true,
     this.note,
+    this.mode,
+    this.onTypeChanged,
     super.key,
   });
 
@@ -31,6 +33,11 @@ class PracticeSetupView extends StatelessWidget {
 
   /// Extra explanation under the filters.
   final String? note;
+
+  /// With [onTypeChanged], a question type switch is shown at the top
+  /// among [mode]'s variants.
+  final PracticeMode? mode;
+  final ValueChanged<PracticeMode>? onTypeChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +62,24 @@ class PracticeSetupView extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if ((mode, onTypeChanged) case (final mode?, final onTypeChanged?)
+                  when mode.variants.isNotEmpty) ...[
+                Text(l10n.questionType, style: theme.textTheme.titleMedium),
+                const SizedBox(height: 8),
+                SegmentedButton<PracticeMode>(
+                  segments: [
+                    for (final v in mode.variants)
+                      ButtonSegment(
+                        value: v,
+                        icon: Icon(v.icon),
+                        label: Text(v.variantLabel(l10n)),
+                      ),
+                  ],
+                  selected: {mode},
+                  onSelectionChanged: (s) => onTypeChanged(s.single),
+                ),
+                const SizedBox(height: 24),
+              ],
               Text(l10n.practiceContinents, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
               Wrap(

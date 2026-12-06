@@ -24,10 +24,13 @@ import 'package:intl/intl.dart';
 
 /// Neighbour practice: filters → up to 10 countries → summary.
 class NeighborPracticeScreen extends ConsumerStatefulWidget {
-  const new({this.random, super.key});
+  const new({this.random, this.onTypeChanged, super.key});
 
   /// Randomness for questions and options; injectable for tests.
   final Random? random;
+
+  /// Offers the question type switch on the setup page.
+  final ValueChanged<PracticeMode>? onTypeChanged;
 
   @override
   ConsumerState<NeighborPracticeScreen> createState() =>
@@ -196,6 +199,8 @@ class _NeighborPracticeScreenState
         poolSize: _generator(catalog).pool.length,
         showSimilarChoices: false,
         note: l10n.neighborIslandsNote,
+        mode: _mode,
+        onTypeChanged: widget.onTypeChanged,
         onChanged: _setFilter,
         onStart: () => _start(catalog),
       );

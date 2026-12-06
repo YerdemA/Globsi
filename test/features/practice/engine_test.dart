@@ -85,6 +85,7 @@ void main() {
     test('similar options come from similar flags, neighbours or the '
         'same continent', () {
       for (final mode in PracticeMode.values) {
+        if (mode == PracticeMode.oddNeighbor) continue; // tested below
         final g = generator(const PracticeFilter(), mode: mode);
         for (var i = 0; i < 20; i++) {
           for (final q in g.generateRound()) {
@@ -187,6 +188,62 @@ void main() {
       final state = RoundState.start(round).answer(other);
       expect(state.isCurrentCorrect, isFalse);
       expect(state.mistakes.single.chosen.id, other.id);
+    });
+
+    test('odd-neighbour questions: three neighbours and one outsider', () {
+      for (final similar in [true, false]) {
+        final g = generator(
+          PracticeFilter(similarChoices: similar),
+          mode: PracticeMode.oddNeighbor,
+        );
+        expect(g.pool.every((c) => c.neighbors.length >= 3), isTrue);
+        for (var i = 0; i < 30; i++) {
+          for (final q in g.generateRound()) {
+            final subject = q.subject!;
+            expect(q.asked, subject);
+            final ids = q.options.map((o) => o.id).toList();
+            expect(ids.toSet(), hasLength(4));
+            expect(ids, contains(q.answer.id));
+            expect(ids, isNot(contains(subject.id)));
+            for (final o in q.options) {
+              expect(
+                subject.neighbors.contains(o.id),
+                o.id != q.answer.id,
+                reason: '${subject.id}: ${o.id}',
+              );
+            }
+            if (similar) {
+              // The outsider borders one of the neighbours, or shares the
+              // continent.
+              final nearby = subject.neighbors.any(
+                (n) => byId[n]!.neighbors.contains(q.answer.id),
+              );
+              expect(
+                nearby || q.answer.continent == subject.continent,
+                isTrue,
+                reason: '${subject.id} → ${q.answer.id}',
+              );
+            }
+          }
+        }
+      }
+    });
+
+    test('flag picking uses look-alike flags as options', () {
+      final g = generator(
+        const PracticeFilter(),
+        mode: PracticeMode.flagPick,
+        seed: 4,
+      );
+      var lookAlikes = 0;
+      for (var i = 0; i < 20; i++) {
+        for (final q in g.generateRound()) {
+          lookAlikes += q.options
+              .where((o) => q.answer.similarTo.contains(o.id))
+              .length;
+        }
+      }
+      expect(lookAlikes, greaterThan(0));
     });
 
     test('capital options never share a capital name', () {

@@ -341,5 +341,19 @@
   "badgeStreak": "{count} günlük seri",
   "@badgeStreak": {"placeholders": {"count": {"type": "int"}}},
   "badgeStreakDesc": "Günlük meydan okumayı {count} gün üst üste tamamla",
-  "@badgeStreakDesc": {"placeholders": {"count": {"type": "int"}}}
+  "@badgeStreakDesc": {"placeholders": {"count": {"type": "int"}}},
+  "modeFlagPick": "Bayrak Seçme",
+  "modeOddNeighbor": "Komşu Olmayan",
+  "questionType": "Soru tipi",
+  "variantFlag": "Bayrağı tanı",
+  "variantFlagPick": "Bayrağı seç",
+  "variantNeighbors": "Tüm komşular",
+  "variantOddNeighbor": "Komşu olmayan",
+  "flagPickQuestion": "Bu ülkenin bayrağı hangisi?",
+  "oddNeighborQuestion": "Hangisi bu ülkenin komşusu değil?",
+  "flagOption": "{number}. bayrak",
+  "@flagOption": {"placeholders": {"number": {"type": "int"}}},
+  "flagPickWrong": "Yanlış. Seçtiğin bayrak: {name}",
+  "@flagPickWrong": {"placeholders": {"name": {"type": "String"}}},
+  "oddNeighborNote": "En az üç kara komşusu olan ülkeler sorulur."
 }

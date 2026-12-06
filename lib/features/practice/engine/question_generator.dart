@@ -10,10 +10,20 @@ class Question {
     required this.answer,
     required this.options,
     this.openAnswer = false,
+    this.subject,
   });
 
   final Country answer;
   final List<Country> options;
+
+  /// The country the question is about, when that is not [answer] (the
+  /// odd-neighbour question asks about [subject]; [answer] is the option
+  /// that is not its neighbour).
+  final Country? subject;
+
+  /// The country the question is about: statistics and smart repetition
+  /// count it.
+  Country get asked => subject ?? answer;
 
   /// Any country may be given as the answer, not only [options] (find on
   /// the map: the user taps the globe).
@@ -33,7 +43,10 @@ class QuestionGenerator {
        _random = random ?? Random(),
        pool = [
          for (final c in countries)
-           if (filter.matches(c)) c,
+           if (filter.matches(c) &&
+               (mode != PracticeMode.oddNeighbor ||
+                   c.neighbors.length >= optionCount - 1))
+             c,
        ];
 
   static const int roundLength = 10;
@@ -45,7 +58,8 @@ class QuestionGenerator {
   final PracticeFilter filter;
   final PracticeMode mode;
 
-  /// Countries the filter allows as answers.
+  /// Countries the filter allows to be asked about (for the odd-neighbour
+  /// question: those with at least three neighbours).
   final List<Country> pool;
 
   /// Relative chance of each country being asked (smart repetition); all
@@ -61,10 +75,46 @@ class QuestionGenerator {
     ];
   }
 
-  /// A question about [answer] in this generator's mode.
-  Question questionFor(Country answer) => mode == PracticeMode.find
-      ? Question(answer: answer, options: [answer], openAnswer: true)
-      : Question(answer: answer, options: _optionsFor(answer));
+  /// A question about [country] in this generator's mode.
+  Question questionFor(Country country) => switch (mode) {
+    PracticeMode.find => Question(
+      answer: country,
+      options: [country],
+      openAnswer: true,
+    ),
+    PracticeMode.oddNeighbor => _oddNeighborFor(country),
+    _ => Question(answer: country, options: _optionsFor(country)),
+  };
+
+  /// Three of [subject]'s neighbours and one country that is not.
+  Question _oddNeighborFor(Country subject) {
+    final neighbourIds = subject.neighbors.toSet();
+    final neighbours = [for (final id in subject.neighbors) ?_byId[id]]
+      ..shuffle(_random);
+    bool outsider(Country c) =>
+        c.id != subject.id && !neighbourIds.contains(c.id);
+    // With similar choices the odd one is close by (a neighbour's
+    // neighbour, else the same continent), so geography matters.
+    final candidates = filter.similarChoices
+        ? [
+            for (final n in neighbours)
+              for (final id in n.neighbors)
+                if (_byId[id] case final c? when outsider(c)) c,
+          ]
+        : <Country>[];
+    if (candidates.isEmpty && filter.similarChoices) {
+      candidates.addAll(
+        _all.where((c) => c.continent == subject.continent && outsider(c)),
+      );
+    }
+    if (candidates.isEmpty) candidates.addAll(_all.where(outsider));
+    final odd = candidates[_random.nextInt(candidates.length)];
+    return Question(
+      answer: odd,
+      subject: subject,
+      options: [...neighbours.take(optionCount - 1), odd]..shuffle(_random),
+    );
+  }
 
   /// The pool in random order; with [weight], heavier countries tend to
   /// come first (weighted sampling without replacement, Efraimidis–Spirakis:
@@ -110,7 +160,8 @@ class QuestionGenerator {
       // Flags are confused by look, places by location: look-alike flags
       // only help in flag questions.
       [
-        if (mode == PracticeMode.flag) similarFlags,
+        if (mode == PracticeMode.flag || mode == PracticeMode.flagPick)
+          similarFlags,
         neighbours,
         pool.where((c) => c.continent == answer.continent),
         _all.where((c) => c.continent == answer.continent),

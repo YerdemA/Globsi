@@ -16,6 +16,7 @@ import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/find_question_view.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/practice_screen.dart';
+import 'package:globsi/features/practice/practice_variants_screen.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -30,7 +31,11 @@ void main() {
     geometry = GlobeGeometry(await repository.loadGeo());
   });
 
-  Future<void> pumpPractice(WidgetTester tester, PracticeMode mode) async {
+  Future<void> pumpPractice(
+    WidgetTester tester,
+    PracticeMode mode, {
+    bool variants = false,
+  }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.625;
     addTearDown(tester.view.reset);
@@ -62,8 +67,12 @@ void main() {
                 child: FilledButton(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) =>
-                          PracticeScreen(mode: mode, random: Random(3)),
+                      builder: (_) => variants
+                          ? PracticeVariantsScreen(
+                              initial: mode,
+                              random: Random(3),
+                            )
+                          : PracticeScreen(mode: mode, random: Random(3)),
                     ),
                   ),
                   child: const Text('open'),
@@ -207,6 +216,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Correct!'), findsOneWidget);
     expect(find.text('Score: 1'), findsOneWidget);
+  });
+
+  testWidgets('flag practice switches to picking the flag, remembered', (
+    tester,
+  ) async {
+    await pumpPractice(tester, PracticeMode.flag, variants: true);
+    expect(find.text('Question type'), findsOneWidget);
+    await tester.tap(find.text('Pick the flag'));
+    await tester.pumpAndSettle();
+    expect(
+      container.read(sharedPreferencesProvider).getString('practiceType.flag'),
+      'flagPick',
+    );
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(find.text("Which is this country's flag?"), findsOneWidget);
+    expect(find.bySemanticsLabel('Flag 1'), findsOneWidget);
+    expect(find.bySemanticsLabel('Flag 4'), findsOneWidget);
+    expect(find.byType(OptionButton), findsNothing);
+
+    await tester.tap(find.bySemanticsLabel('Flag 1'));
+    await tester.pumpAndSettle();
+    // Names appear once answered.
+    expect(find.bySemanticsLabel('Flag 1'), findsNothing);
+    expect(
+      find.textContaining(RegExp(r'^(Correct!|Wrong\. You picked)')),
+      findsOneWidget,
+    );
+    expect(find.text('Continue'), findsOneWidget);
+  });
+
+  testWidgets('neighbour practice offers the odd-one-out question', (
+    tester,
+  ) async {
+    await pumpPractice(tester, PracticeMode.neighbors, variants: true);
+    expect(find.text('All neighbours'), findsOneWidget);
+    await tester.tap(find.text('Odd one out'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Only countries with at least three land neighbours are asked.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Which is not a neighbour of this country?'),
+      findsOneWidget,
+    );
+    expect(find.byType(OptionButton), findsNWidgets(4));
+    await answerFirst(tester);
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 2 of 10'), findsOneWidget);
   });
 
   testWidgets('capital practice names capitals', (tester) async {

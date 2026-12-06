@@ -13,6 +13,12 @@ enum PracticeMode {
 
   /// Pick a country's land neighbours (own engine: `neighbor_round.dart`).
   neighbors,
+
+  /// Pick the flag of the named country.
+  flagPick,
+
+  /// Which of four countries is not a neighbour of the shown one?
+  oddNeighbor,
 }
 
 enum DifficultyFilter {

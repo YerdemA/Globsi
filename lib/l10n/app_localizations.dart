@@ -1357,6 +1357,78 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Günlük meydan okumayı {count} gün üst üste tamamla'**
   String badgeStreakDesc(int count);
+
+  /// No description provided for @modeFlagPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bayrak Seçme'**
+  String get modeFlagPick;
+
+  /// No description provided for @modeOddNeighbor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Komşu Olmayan'**
+  String get modeOddNeighbor;
+
+  /// No description provided for @questionType.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru tipi'**
+  String get questionType;
+
+  /// No description provided for @variantFlag.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bayrağı tanı'**
+  String get variantFlag;
+
+  /// No description provided for @variantFlagPick.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bayrağı seç'**
+  String get variantFlagPick;
+
+  /// No description provided for @variantNeighbors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm komşular'**
+  String get variantNeighbors;
+
+  /// No description provided for @variantOddNeighbor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Komşu olmayan'**
+  String get variantOddNeighbor;
+
+  /// No description provided for @flagPickQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ülkenin bayrağı hangisi?'**
+  String get flagPickQuestion;
+
+  /// No description provided for @oddNeighborQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangisi bu ülkenin komşusu değil?'**
+  String get oddNeighborQuestion;
+
+  /// No description provided for @flagOption.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. bayrak'**
+  String flagOption(int number);
+
+  /// No description provided for @flagPickWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış. Seçtiğin bayrak: {name}'**
+  String flagPickWrong(String name);
+
+  /// No description provided for @oddNeighborNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az üç kara komşusu olan ülkeler sorulur.'**
+  String get oddNeighborNote;
 }
 
 class _AppLocalizationsDelegate

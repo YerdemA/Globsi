@@ -7,8 +7,8 @@ import 'package:globsi/features/practice/daily_screen.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/flag_practice_screen.dart';
 import 'package:globsi/features/practice/map_practice_screen.dart';
-import 'package:globsi/features/practice/neighbor_practice_screen.dart';
 import 'package:globsi/features/practice/practice_screen.dart';
+import 'package:globsi/features/practice/practice_variants_screen.dart';
 import 'package:globsi/features/settings/privacy_policy_screen.dart';
 import 'package:globsi/features/settings/settings_screen.dart';
 import 'package:globsi/features/stats/stats_screen.dart';
@@ -70,7 +70,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'practice/neighbors',
-            builder: (context, state) => const NeighborPracticeScreen(),
+            builder: (context, state) =>
+                const PracticeVariantsScreen(initial: PracticeMode.neighbors),
           ),
           GoRoute(
             path: 'daily',

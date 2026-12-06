@@ -209,5 +209,17 @@
   "badgeNeighbors": "Border guard",
   "badgeNeighborsDesc": "Name all neighbours of {count} different countries",
   "badgeStreak": "{count}-day streak",
-  "badgeStreakDesc": "Finish the daily challenge {count} days in a row"
+  "badgeStreakDesc": "Finish the daily challenge {count} days in a row",
+  "modeFlagPick": "Flag Picking",
+  "modeOddNeighbor": "Not a Neighbour",
+  "questionType": "Question type",
+  "variantFlag": "Name the flag",
+  "variantFlagPick": "Pick the flag",
+  "variantNeighbors": "All neighbours",
+  "variantOddNeighbor": "Odd one out",
+  "flagPickQuestion": "Which is this country's flag?",
+  "oddNeighborQuestion": "Which is not a neighbour of this country?",
+  "flagOption": "Flag {number}",
+  "flagPickWrong": "Wrong. You picked the flag of {name}.",
+  "oddNeighborNote": "Only countries with at least three land neighbours are asked."
 }
