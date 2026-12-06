@@ -11,6 +11,7 @@ import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/stats/practice_stats.dart';
+import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
@@ -67,6 +68,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     filter: _filter,
     mode: widget.mode,
     random: _random,
+    weight: (c) => ref.read(reviewProvider).weight(widget.mode.name, c.id),
   );
 
   void _start(CountryCatalog catalog) {
@@ -98,18 +100,19 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
 
   Future<void> _record(RoundState round) async {
     final score = BestScore(round.score, round.length);
+    final results = [
+      for (final (i, q) in round.questions.indexed)
+        (countryId: q.answer.id, correct: round.choices[i].id == q.answer.id),
+    ];
+    unawaited(
+      ref.read(reviewProvider.notifier).record(widget.mode.name, results),
+    );
     final previous = await ref
         .read(statsProvider.notifier)
         .recordRound(
           mode: widget.mode.name,
           filterKey: _filter.key,
-          results: [
-            for (final (i, q) in round.questions.indexed)
-              (
-                countryId: q.answer.id,
-                correct: round.choices[i].id == q.answer.id,
-              ),
-          ],
+          results: results,
         );
     if (!mounted) return;
     // Preload a full-screen ad now, in case leaving the summary may show one.

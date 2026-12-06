@@ -199,7 +199,7 @@ Tek telefonla, elden ele oynanan çevrimdışı bir grup oyunu.
 Benzer uygulamaların kullanıcıyı geri getiren özellikleri. Hepsi cihazda çalışır, hesap gerektirmez.
 - [x] **Başkent pratiği:** başkentler zaten veride var. Mevcut motorda yeni bir mod olarak eklendi ("Bu ülkenin başkenti?"). Ters yön ("X hangi ülkenin başkenti?") sonraya bırakıldı.
 - [x] **Haritada bul:** ülke adı verilir, kullanıcı küreye dokunur ve onaylar. Cevaptan sonra doğru ülkeye `focusOn` ile gidilir, yanlış seçim ikinci renkle kalır (`find_question_view.dart`, mod `find`).
-- [ ] **Akıllı tekrar:** sık yanlış yapılan ve uzun süredir sorulmayan ülkelerin seçilme ağırlığı artar (basit Leitner kutuları). "Tekrar oyna" bu ağırlığı kullanır.
+- [x] **Akıllı tekrar:** sık yanlış yapılan ve uzun süredir sorulmayan ülkelerin seçilme ağırlığı artar (basit Leitner kutuları, `core/stats/review_schedule.dart`). Harita, bayrak, başkent ve haritada bul turlarının hepsi bu ağırlığı kullanır. Sınır komşusu modu henüz kullanmıyor.
 - [ ] **Günlük meydan okuma:** tarihten türetilen tohumla herkese aynı 10 soru, internet gerekmeden. Takvimde tamamlanan günler gösterilir.
 - [ ] **Seri ve rozetler:** günlük seri; "tüm Afrika bayrakları", "100 doğru cevap" gibi rozetler. Yalnızca cihazda tutulur, istatistik JSON'u `version: 2`'ye geçer ve eski veri taşınır.
 - [ ] Yeni soru tipleri: addan bayrak seçme, "hangisi komşusu değil?"

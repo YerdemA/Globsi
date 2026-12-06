@@ -162,6 +162,7 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - Bir turda aynı ülke iki kez sorulmaz. Şıklar karıştırılır ve şık listesinde tekrar olmaz.
 - Filtre sonucu havuzda 10'dan az ülke kalırsa tur kısaltılır ve kullanıcıya bildirilir.
 - Cevaptan sonra: doğru şık yeşil, yanlış seçilen kırmızı. "Devam" ile sonraki soruya geçilir (otomatik geçiş yok).
+- **Akıllı tekrar:** `core/stats/review_schedule.dart` (Leitner kutuları, mod başına; `shared_preferences` anahtarı `review`, istatistik sıfırlanınca o da silinir). Yanlış → kutu 0, doğru → bir üst kutu; ağırlıklar 6 / 3 / 1.5 / 1 / 0.5, vakti gelen ülke ×2, hiç sorulmamış 1. `QuestionGenerator.weight` ile ağırlıklı çekiliş yapılır.
 - Motor saf Dart'tır (`QuestionGenerator`, `RoundState`) ve rastgelelik testlerde sabitlenebilmesi için `Random` enjekte edilir. Konum: `lib/features/practice/engine/`.
 - Turdan geri tuşuyla çıkmak onay ister. Özetten "Tekrar oyna" (aynı filtre), "Filtreleri değiştir" ve "Ana menü".
 - Filtreler mod başına `shared_preferences` içinde hatırlanır (`practiceFilter.<mod>`).

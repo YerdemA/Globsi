@@ -27,6 +27,7 @@ class QuestionGenerator {
     required this.filter,
     required this.mode,
     Random? random,
+    this.weight,
   }) : _all = countries,
        _byId = {for (final c in countries) c.id: c},
        _random = random ?? Random(),
@@ -47,10 +48,14 @@ class QuestionGenerator {
   /// Countries the filter allows as answers.
   final List<Country> pool;
 
+  /// Relative chance of each country being asked (smart repetition); all
+  /// equal when `null`. Must be positive.
+  final double Function(Country country)? weight;
+
   /// Questions for one round: up to [roundLength] different countries from
   /// [pool]. Shorter when the pool is smaller.
   List<Question> generateRound() {
-    final answers = [...pool]..shuffle(_random);
+    final answers = _drawAnswers();
     return [
       for (final answer in answers.take(roundLength))
         if (mode == PracticeMode.find)
@@ -58,6 +63,19 @@ class QuestionGenerator {
         else
           Question(answer: answer, options: _optionsFor(answer)),
     ];
+  }
+
+  /// The pool in random order; with [weight], heavier countries tend to
+  /// come first (weighted sampling without replacement, Efraimidis–Spirakis:
+  /// sort by u^(1/w)).
+  List<Country> _drawAnswers() {
+    final weight = this.weight;
+    if (weight == null) return [...pool]..shuffle(_random);
+    final keyed = [
+      for (final c in pool)
+        (country: c, key: pow(_random.nextDouble(), 1 / weight(c)).toDouble()),
+    ]..sort((a, b) => b.key.compareTo(a.key));
+    return [for (final k in keyed) k.country];
   }
 
   List<Country> _optionsFor(Country answer) {

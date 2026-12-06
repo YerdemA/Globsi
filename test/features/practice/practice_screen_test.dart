@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/globe/globe_view.dart';
@@ -112,6 +113,10 @@ void main() {
     final stats = container.read(statsProvider);
     expect(stats.roundsCompleted, 1);
     expect(stats.totals(mode: 'flag').total, 10);
+    // Smart repetition remembers every asked country.
+    final review = container.read(reviewProvider);
+    expect(review.rounds['flag'], 1);
+    expect(review.entries['flag'], hasLength(10));
     // The first round on a filter sets, but does not beat, a best score.
     expect(find.text('New best score!'), findsNothing);
     expect(find.text('Main menu'), findsOneWidget);
