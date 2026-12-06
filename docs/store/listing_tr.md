@@ -6,10 +6,10 @@
 Globsi: Coğrafya ve Bayraklar
 ```
 
-**Kısa açıklama** (79/80)
+**Kısa açıklama** (71/80)
 
 ```
-Döndürülebilir kürede ülkeleri ve bayrakları öğren, harita ve bayrak testi çöz.
+Döndürülebilir kürede ülkeleri ve bayrakları öğren, günlük testler çöz.
 ```
 
 **Tam açıklama**
@@ -27,11 +27,20 @@ Dünyayı avucunun içinde keşfet! Globsi ile ülkelerin yerini döndürülebil
 • Kart çevirme moduyla kendini dene: bayrağı gör, kartı çevir, cevabı öğren.
 • "Kürede göster" ile bayraktan haritaya tek dokunuşla geç.
 
-🗺️ HARİTA PRATİĞİ
-• Kürede vurgulanan ülkeyi dört seçenek arasından bul.
+📅 GÜNLÜK MEYDAN OKUMA
+• Her gün herkese aynı 10 soru: bayrak, harita ve başkent karışık.
+• Takvimde geçmiş günlerin, serinde kaç gün üst üste oynadığın görünür.
 
-🏳️ BAYRAK PRATİĞİ
-• Gösterilen bayrağın hangi ülkeye ait olduğunu bil.
+🧭 PRATİK MODLARI
+• Harita Pratiği: kürede vurgulanan ülkeyi dört seçenek arasından bul.
+• Haritada Bul: adı verilen ülkeyi küreye dokunarak kendin bul.
+• Bayrak Pratiği: bayrağı tanı ya da adı verilen ülkenin bayrağını seç.
+• Başkent Pratiği: ülkenin başkentini bil.
+• Sınır Komşuları: bir ülkenin tüm kara komşularını işaretle ya da komşu olmayanı bul.
+• Futbol: hangi futbolcunun o ülkenin milli takımında oynadığını bil.
+
+👥 EKİP MODU
+• Tek telefonla 3–12 kişilik grup oyunu. Herkes aynı ülkeyi görür, ajan görmez. Sorularla ajanı bul, ajan da ülkeyi tahmin etmeye çalışsın!
 
 ⚙️ SANA GÖRE AYARLA
 • Kıta (bir veya birkaç), zorluk (kolay, orta, zor, karışık) seç.
@@ -40,15 +49,20 @@ Dünyayı avucunun içinde keşfet! Globsi ile ülkelerin yerini döndürülebil
 
 📊 İLERLEMENİ GÖR
 • Doğruluk oranın, en çok karıştırdığın ülkeler ve en iyi skorların cihazında saklanır.
+• Akıllı tekrar: yanlış bildiğin ülkeler sonraki turlarda daha sık karşına çıkar.
+• Rozetler: bir kıtanın tüm bayraklarını bil, seriyi sürdür, kusursuz tur yap.
+
+♿ HERKES İÇİN
+• Ekran okuyucu desteği, büyük yazı boyutu, açık ve koyu tema; tablette ve yatay ekranda geniş düzen.
 
 ✈️ İNTERNETSİZ ÇALIŞIR
-Harita ve bayraklar uygulamanın içinde; uçakta, yolda, her yerde öğren. Hesap gerekmez, istatistiklerin yalnızca cihazında saklanır. Reklamlar için internet kullanılır.
+Harita, bayraklar ve tüm sorular uygulamanın içinde; uçakta, yolda, her yerde öğren. Hesap gerekmez, istatistiklerin yalnızca cihazında saklanır. Reklamlar için internet kullanılır.
 
 193 BM üyesi ülkenin yanı sıra Vatikan, Filistin ve Kosova, Tayvan, KKTC, Batı Sahra, Somaliland, Abhazya, Güney Osetya gibi kısmen tanınan ülkeler de dahildir.
 
 Uygulama ücretsizdir ve reklam içerir. Reklamlar soru ekranlarında ve küre kullanılırken gösterilmez.
 
-Harita verisi: Natural Earth. Bayraklar: flag-icons (MIT) ve Wikimedia Commons.
+Harita verisi: Natural Earth. Bayraklar: flag-icons (MIT) ve Wikimedia Commons. Ülke bilgileri ve futbolcular: Wikidata.
 ```
 
 **Kategori:** Eğitim  

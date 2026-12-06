@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Shown in Settings > About. Must match `version:` in pubspec.yaml (a test
 /// checks this), so no plugin is needed to read it at runtime.
-const String appVersion = '1.0.0';
+const String appVersion = '1.1.0';
 
 const String appLegalese = '© 2026 Yusuf Erdem Aykaç';
 

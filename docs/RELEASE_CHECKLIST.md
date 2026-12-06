@@ -112,3 +112,12 @@ kullanmaz; izin reklam SDK'sının arka plan işlerinden gelir.
 tr: Globsi'nin ilk sürümü: küreyi keşfet, 202 ülkenin bayrağını öğren, harita ve bayrak pratiğiyle kendini sına.
 en: First release of Globsi: explore the globe, learn the flags of 202 countries and test yourself with map and flag practice.
 ```
+
+### 1.1.0 sürüm notu (öneri, kapalı test)
+
+```
+tr: Yeni: günlük meydan okuma, Haritada Bul, Başkent, Sınır Komşuları ve Futbol modları, arkadaşlarla Ekip Modu, rozetler ve akıllı tekrar. Tablet ve ekran okuyucu desteği iyileşti.
+en: New: daily challenge, Find on Map, Capitals, Neighbours and Football modes, Team Mode with friends, badges and smart review. Better tablet and screen reader support.
+```
+
+Testçilere gönderilecek rehber: `docs/TESTER_GUIDE.md`.

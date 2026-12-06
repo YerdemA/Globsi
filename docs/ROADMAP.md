@@ -283,6 +283,8 @@ Aşama 6 ve 7'den taşınan maddeler buradadır.
 - [ ] 14 gün boyunca geri bildirim toplama ve düzeltme sürümleri (sürüm kodu her yüklemede artar)
 - [ ] Üretim erişimi başvurusu (Play Console'daki test soruları cevaplanır)
 
+> Durum (2026-12-07): Hazırlık tamam: mağaza açıklamaları TR/EN yeni modlarla güncellendi (`docs/store/listing_*.md`), testçi rehberi `docs/TESTER_GUIDE.md`, 1.1.0 sürüm notu `docs/RELEASE_CHECKLIST.md` içinde, sürüm 1.1.0+2. Kalanların hepsi Play Console'da ve gerçek cihazda elle yapılır (DURUM.md > Kullanıcıdan beklenenler). Yeni ekran görüntüleri (günlük meydan okuma, Ekip Modu, yeni pratik modları) cihazdan alınmalı.
+
 **Kabul:** 14 gün tamamlandı, üretim erişimi alındı, testçilerden gelen kritik hatalar kapandı.
 
 ---

@@ -27,11 +27,20 @@ Explore the world in the palm of your hand! With Globsi you learn where countrie
 • Flashcards: see the flag, flip the card, learn the answer.
 • "Show on globe" takes you from a flag to the map in one tap.
 
-🗺️ MAP PRACTICE
-• Find the highlighted country among four choices.
+📅 DAILY CHALLENGE
+• The same 10 questions for everyone each day: flags, maps and capitals.
+• A calendar shows past days and your streak keeps count.
 
-🏳️ FLAG PRACTICE
-• Name the country a flag belongs to.
+🧭 PRACTICE MODES
+• Map Practice: find the highlighted country among four choices.
+• Find on Map: tap the named country on the globe yourself.
+• Flag Practice: name a flag's country, or pick the flag of a named country.
+• Capital Practice: know each country's capital.
+• Neighbours: mark all of a country's land neighbours, or spot the odd one out.
+• Football: tell which player played for a country's national team.
+
+👥 TEAM MODE
+• A party game for 3–12 players on one phone. Everyone sees the same country except the agent. Ask questions to catch the agent, while the agent tries to guess the country!
 
 ⚙️ MAKE IT YOURS
 • Pick one or more continents and a difficulty (easy, medium, hard, mixed).
@@ -40,15 +49,20 @@ Explore the world in the palm of your hand! With Globsi you learn where countrie
 
 📊 TRACK YOUR PROGRESS
 • Your accuracy, most confused countries and best scores are kept on your device.
+• Smart review: countries you get wrong come back more often.
+• Badges: know every flag of a continent, keep a streak, play a perfect round.
+
+♿ FOR EVERYONE
+• Screen reader support, large text, light and dark themes, and a wide layout on tablets and in landscape.
 
 ✈️ WORKS OFFLINE
-Maps and flags are built in, so you can learn on a plane, on the road, anywhere. No account needed, and your statistics are stored only on your device. Ads use an internet connection.
+Maps, flags and all questions are built in, so you can learn on a plane, on the road, anywhere. No account needed, and your statistics are stored only on your device. Ads use an internet connection.
 
 Includes the 193 UN member states, Vatican City and Palestine, as well as partially recognised countries such as Kosovo, Taiwan, Northern Cyprus, Western Sahara, Somaliland, Abkhazia and South Ossetia.
 
 Globsi is free and contains ads. No ads are shown on question screens or while you use the globe.
 
-Map data: Natural Earth. Flags: flag-icons (MIT) and Wikimedia Commons.
+Map data: Natural Earth. Flags: flag-icons (MIT) and Wikimedia Commons. Country facts and footballers: Wikidata.
 ```
 
 **Category:** Education
