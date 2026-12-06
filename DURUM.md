@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-06_
 
 ## Önceki adım
-**Aşama 16 — Web sürümü** (kod tarafı) tamamlandı: web hedefi, reklamsız web servisi (koşullu import), `compute`, fare tekerleğiyle yakınlaştırma, 1–4/Enter klavye kısayolları, PWA manifesti ve simgeleri, çevrimdışı service worker, gizlilik politikasında web bölümü, GitHub Pages iş akışı. Öncesinde Aşama 15 hazırlığı (mağaza metinleri, testçi rehberi, 1.1.0+2) ve Aşama 14 bitti.
+**Yayın hazırlığı** (2026-12-07): v1.1-dev → main birleştirildi, GitHub Pages kaynağı "GitHub Actions" yapıldı; web sürümü https://yerdema.github.io/Globsi/app/ adresinde yayında, gizlilik politikası adresi çalışıyor. Emülatörden TR/EN telefon (8'er) ve tablet (4'er) ekran görüntüleri alındı. İmzalı 1.1.0+2 AAB (gerçek reklam kimlikleriyle) ve semboller, mağaza metinleri, görseller, sürüm notları, uygulama içeriği form cevapları ve testçi davet metni yerel `play-store/` klasöründe (git dışı).
 
 ## Şu an
-Yol haritasındaki kodlanabilir işler bitti. Kalanlar elle yapılacak ya da izin gerektiren işler (aşağıdaki liste).
+Kodlanabilir işler bitti. Sıra Play Console'da: `play-store/README.md` adımları.
 
 ## Sonraki adım
-Kullanıcının kararıyla: v1.1-dev → main birleştirme, Pages kaynağını değiştirme, kapalı test.
+Kapalı test sürecinden gelecek geri bildirimler.
 
 ## Notlar
 - material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
@@ -36,10 +36,9 @@ Kullanıcının kararıyla: v1.1-dev → main birleştirme, Pages kaynağını d
 - Zorluk etiketlerini gözden geçirme (Aşama 11): kapalı testten gelen istatistiklerle; hangi ülkelerin çok karıştırıldığına bakılıp `difficulty` değerleri ayarlanmalı
 - Futbolcu listesine göz atma (Aşama 12): `assets/data/footballers.json` otomatik seçildi. Yanlış/uygunsuz isim görürsen Wikidata kimliğini (`id`) `tool/footballers_overrides.json` içindeki `exclude` listesine ekleyip `dart run tool/fetch_footballers.dart` çalıştır (ör. Arda Güler'in Wikidata etiketi bozuk olduğu için elendi; `add` ile eklenebilir)
 - Gerçek cihazda TalkBack ile bir tur oynama ve en büyük yazı boyutunda menüye göz atma; tablet veya yatay telefonda pratik ekranlarına bakma (Aşama 13)
-- **Aşama 15 — kapalı test (elle):** gerçek reklam ID'leri ve AB onay formuyla son deneme (`docs/ADS_TEST_CHECKLIST.md`); yeni modların ekran görüntülerini cihazdan alıp `docs/store/screenshots/{tr,en}/` altına koy ve `dart run tool/store/strip_png_alpha.dart`; Play Console'a güncel açıklamalar (`docs/store/listing_*.md`), veri güvenliği, içerik derecelendirmesi; dahili test → kapalı test (en az 12 testçi, Google Grubu, `docs/TESTER_GUIDE.md`); 14 gün; üretim erişimi başvurusu. AAB için yayın komutu `docs/RELEASE_CHECKLIST.md` adım 6 (sürüm 1.1.0+2)
-- v1.1-dev dalını main'e birleştirme kararı (izin gerekir). Birleştirmeden önce: Settings > Pages > Source → "GitHub Actions" yap; yoksa iş akışının dağıtım adımı başarısız olur (eski site bozulmaz)
+- **Aşama 15 — kapalı test (elle):** gerçek reklam ID'leri ve AB onay formuyla gerçek telefonda son deneme (`docs/ADS_TEST_CHECKLIST.md`); dahili test → kapalı test (en az 12 testçi, Google Grubu); 14 gün; üretim erişimi başvurusu. Yüklenecek dosyalar ve form cevapları hazır: `play-store/` (ekran görüntüleri emülatörden alındı, AAB 1.1.0+2 imzalı)
+- Play Console: `play-store/README.md` sırasıyla (uygulama içeriği, mağaza girişi, kapalı test, AAB yükle, testçileri davet et). `symbols-1.1.0+2.zip` dosyasını güvenli bir yere yedekle
 - Web sürümünü dene (Aşama 16): https://yerdema.github.io/Globsi/app/ masaüstü Chrome'da (küre akıcı mı, tekerlek/klavye çalışıyor mu) ve iPhone Safari'de (Paylaş > Ana Ekrana Ekle, uçak modunda açılıyor mu); gizlilik politikası adresi hâlâ açılıyor mu
-- Gönderilmemiş commit'ler olabilir: internet kesikti; `git push` çalıştır
 - Profil modunda ölçüm (Aşama 14): `flutter run --profile` ile orta segment telefonda açılış süresi ve küre sürüklemede 60 fps korunuyor mu? DevTools > Performance
 - Gradle 9.5.0'a yükseltme: `android/gradle/wrapper/gradle-wrapper.properties` içinde `gradle-9.3.1-all.zip` → `gradle-9.5.0-all.zip` (ilk derlemede ~200 MB iner; bağlantı yavaştı, Flutter şimdilik yalnızca uyarıyor)
 - Her yayında `build/symbols/` klasörünü sürüm numarasıyla repo dışına yedekleme (gizlenmiş derlemenin çökme yığınlarını çözmek için)

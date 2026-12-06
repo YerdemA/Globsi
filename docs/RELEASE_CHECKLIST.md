@@ -46,7 +46,7 @@ gerçek kimliklerle derlendi, gerçek telefonda deneme açık. 5 ve B bölümü 
    flutter build appbundle --release \
      -P ADMOB_APP_ID=ca-app-pub-...~... \
      --dart-define=ADMOB_BANNER_ID=ca-app-pub-.../... \
-     --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-.../...      --obfuscate --split-debug-info=build/symbols
+     --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-.../... \n     --obfuscate --split-debug-info=build/symbols
    ```
    Çıktı: `build/app/outputs/bundle/release/app-release.aab`.
    `build/symbols/` klasörünü sürüm numarasıyla repo dışında yedekle (çökme
@@ -54,6 +54,10 @@ gerçek kimliklerle derlendi, gerçek telefonda deneme açık. 5 ve B bölümü 
    Gerçek bir telefonda dene.
 
 ## B. Play Console
+
+Yüklenecek her şey (AAB, semboller, ekran görüntüleri, metinler, form cevapları)
+yerelde `play-store/` klasöründe toplanır; klasör git'e eklenmez, içeriği ve
+yükleme sırası `play-store/README.md` dosyasındadır.
 
 7. **Uygulama oluştur**: ad "Globsi", varsayılan dil Türkçe, uygulama, ücretsiz.
 8. **Mağaza sayfası**: `docs/store/listing_tr.md`, İngilizce çeviri olarak
