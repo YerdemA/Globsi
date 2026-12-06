@@ -597,4 +597,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get partyShowRole => 'Rolü göster';
+
+  @override
+  String get menuCapitalPractice => 'Başkent Pratiği';
+
+  @override
+  String get menuCapitalPracticeSubtitle => 'Bu ülkenin başkenti neresi?';
+
+  @override
+  String get capitalQuestion => 'Başkenti neresi?';
 }

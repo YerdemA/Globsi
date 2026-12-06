@@ -175,6 +175,22 @@ void main() {
       expect(ids(42), isNot(ids(43)));
     });
 
+    test('capital options never share a capital name', () {
+      for (var seed = 0; seed < 200; seed++) {
+        final g = generator(
+          const PracticeFilter(),
+          mode: PracticeMode.capital,
+          seed: seed,
+        );
+        for (final q in g.generateRound()) {
+          for (final lang in ['tr', 'en']) {
+            final names = q.options.map((o) => o.capital.resolve(lang));
+            expect(names.toSet(), hasLength(4), reason: '${q.answer.id} $lang');
+          }
+        }
+      }
+    });
+
     test('every filter combination completes a valid round', () {
       final subsets = [
         for (var mask = 0; mask < 1 << Continent.values.length; mask++)
@@ -187,7 +203,11 @@ void main() {
       for (final continents in subsets) {
         for (final difficulty in DifficultyFilter.values) {
           for (final similar in [true, false]) {
-            for (final mode in [PracticeMode.map, PracticeMode.flag]) {
+            for (final mode in [
+              PracticeMode.map,
+              PracticeMode.flag,
+              PracticeMode.capital,
+            ]) {
               final g = generator(
                 PracticeFilter(
                   continents: continents,
@@ -217,7 +237,7 @@ void main() {
           }
         }
       }
-      expect(rounds, 64 * 4 * 2 * 2);
+      expect(rounds, 64 * 4 * 2 * 3);
     });
   });
 

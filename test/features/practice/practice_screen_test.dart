@@ -149,6 +149,23 @@ void main() {
     expect(find.text('Question 2 of 10'), findsOneWidget);
   });
 
+  testWidgets('capital practice names capitals', (tester) async {
+    await pumpPractice(tester, PracticeMode.capital);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
+    expect(find.text('What is its capital?'), findsOneWidget);
+    final labels = [
+      for (final b in tester.widgetList<OptionButton>(
+        find.byType(OptionButton),
+      ))
+        b.label,
+    ];
+    final capitals = {for (final c in catalog.countries) c.capital.en};
+    expect(labels.every(capitals.contains), isTrue);
+    await answerFirst(tester);
+    expect(find.textContaining(RegExp(r'^(Correct!|Wrong\.)')), findsOneWidget);
+  });
+
   testWidgets('leaving a round asks for confirmation', (tester) async {
     await pumpPractice(tester, PracticeMode.flag);
     await tester.tap(find.text('Start'));

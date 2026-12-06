@@ -623,4 +623,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partyShowRole => 'Show role';
+
+  @override
+  String get menuCapitalPractice => 'Capital Practice';
+
+  @override
+  String get menuCapitalPracticeSubtitle => 'What is this country\'s capital?';
+
+  @override
+  String get capitalQuestion => 'What is its capital?';
 }

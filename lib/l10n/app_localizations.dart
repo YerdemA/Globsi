@@ -1105,6 +1105,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Rolü göster'**
   String get partyShowRole;
+
+  /// No description provided for @menuCapitalPractice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başkent Pratiği'**
+  String get menuCapitalPractice;
+
+  /// No description provided for @menuCapitalPracticeSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ülkenin başkenti neresi?'**
+  String get menuCapitalPracticeSubtitle;
+
+  /// No description provided for @capitalQuestion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başkenti neresi?'**
+  String get capitalQuestion;
 }
 
 class _AppLocalizationsDelegate

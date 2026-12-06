@@ -17,12 +17,14 @@ extension PracticeModeName on PracticeMode {
   String label(AppLocalizations l10n) => switch (this) {
     PracticeMode.map => l10n.menuMapPractice,
     PracticeMode.flag => l10n.menuFlagPractice,
+    PracticeMode.capital => l10n.menuCapitalPractice,
     PracticeMode.neighbors => l10n.menuNeighborPractice,
   };
 
   IconData get icon => switch (this) {
     PracticeMode.map => Icons.travel_explore,
     PracticeMode.flag => Icons.flag,
+    PracticeMode.capital => Icons.location_city,
     PracticeMode.neighbors => Icons.hub_outlined,
   };
 

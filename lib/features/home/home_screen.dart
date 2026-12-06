@@ -60,7 +60,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   static const _sectionCount = 3;
-  static const _cardCount = 6;
+  static const _cardCount = 7;
 
   List<Widget> _sections(AppLocalizations l10n, ColorScheme colors) => [
     _MenuSection(
@@ -100,6 +100,13 @@ class HomeScreen extends StatelessWidget {
           title: l10n.menuFlagPractice,
           subtitle: l10n.menuFlagPracticeSubtitle,
           route: Routes.flagPractice,
+        ),
+        _MenuCard(
+          icon: Icons.location_city,
+          iconColor: colors.tertiary,
+          title: l10n.menuCapitalPractice,
+          subtitle: l10n.menuCapitalPracticeSubtitle,
+          route: Routes.capitalPractice,
         ),
         _MenuCard(
           icon: Icons.hub_outlined,
@@ -210,8 +217,18 @@ class _MenuCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: theme.textTheme.titleLarge),
-                    Text(subtitle, style: theme.textTheme.bodyMedium),
+                    Text(
+                      title,
+                      style: theme.textTheme.titleLarge,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      subtitle,
+                      style: theme.textTheme.bodyMedium,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),

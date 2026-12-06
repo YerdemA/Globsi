@@ -197,7 +197,7 @@ Tek telefonla, elden ele oynanan çevrimdışı bir grup oyunu.
 
 ## Aşama 11 — Öğrenmeyi derinleştirme
 Benzer uygulamaların kullanıcıyı geri getiren özellikleri. Hepsi cihazda çalışır, hesap gerektirmez.
-- [ ] **Başkent pratiği:** başkentler zaten veride var. Mevcut motorda yeni bir mod olarak eklenir ("Bu ülkenin başkenti?" ve tersi).
+- [x] **Başkent pratiği:** başkentler zaten veride var. Mevcut motorda yeni bir mod olarak eklendi ("Bu ülkenin başkenti?"). Ters yön ("X hangi ülkenin başkenti?") sonraya bırakıldı.
 - [ ] **Haritada bul:** ülke adı verilir, kullanıcı küreye dokunur. Dokunma algılama hazır. Yanlışta doğru ülkeye `focusOn` ile gidilir.
 - [ ] **Akıllı tekrar:** sık yanlış yapılan ve uzun süredir sorulmayan ülkelerin seçilme ağırlığı artar (basit Leitner kutuları). "Tekrar oyna" bu ağırlığı kullanır.
 - [ ] **Günlük meydan okuma:** tarihten türetilen tohumla herkese aynı 10 soru, internet gerekmeden. Takvimde tamamlanan günler gösterilir.

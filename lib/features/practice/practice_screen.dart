@@ -15,6 +15,7 @@ import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
+import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/features/practice/practice_setup_view.dart';
 import 'package:globsi/features/practice/question_view.dart';
 import 'package:globsi/features/practice/round_summary_view.dart';
@@ -167,9 +168,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
     final geometry = widget.mode == PracticeMode.map
         ? ref.watch(globeGeometryProvider)
         : null;
-    final title = widget.mode == PracticeMode.map
-        ? l10n.menuMapPractice
-        : l10n.menuFlagPractice;
+    final title = widget.mode.label(l10n);
 
     final Widget body;
     if (catalog.hasError || (geometry?.hasError ?? false)) {
@@ -228,7 +227,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
           for (final m in round.mistakes)
             (
               country: m.answer,
-              detail: l10n.summaryYourAnswer(m.chosen.name.resolve(language)),
+              detail: l10n.summaryYourAnswer(
+                optionLabel(widget.mode, m.chosen, language),
+              ),
             ),
         ],
         isNewBest: _newBest,

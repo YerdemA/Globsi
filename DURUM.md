@@ -8,7 +8,7 @@ _Son güncelleme: 2026-12-06_
 **Aşama 10 — Ekip Modu** tamamlandı: oyun motoru + testler, 50 soruluk TR/EN havuz, kurulum / rol / geri sayım / soru / oylama (pas) / Ajan tahmini / sonuç ekranları, ana menüde "Arkadaşlarla" bölümü.
 
 ## Şu an
-**Aşama 11 — Öğrenmeyi derinleştirme.** Sıra: başkent pratiği → haritada bul → akıllı tekrar → günlük meydan okuma → seri ve rozetler → yeni soru tipleri.
+**Aşama 11 — Öğrenmeyi derinleştirme.** Başkent pratiği tamam. Sıra: haritada bul → akıllı tekrar → günlük meydan okuma → seri ve rozetler → yeni soru tipleri.
 
 ## Sonraki adım
 Aşama 12 — Futbol Modu.

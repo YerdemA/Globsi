@@ -5,6 +5,9 @@ enum PracticeMode {
   map,
   flag,
 
+  /// Name the capital of the shown country.
+  capital,
+
   /// Pick a country's land neighbours (own engine: `neighbor_round.dart`).
   neighbors,
 }

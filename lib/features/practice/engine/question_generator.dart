@@ -53,11 +53,20 @@ class QuestionGenerator {
     final chosen = <Country>[answer];
     final seen = {answer.id};
 
+    // Capital options are shown by capital name, which two countries can
+    // share in one language (Lefkoşa for Cyprus and Northern Cyprus).
+    bool clashes(Country c) =>
+        mode == PracticeMode.capital &&
+        chosen.any(
+          (o) => o.capital.tr == c.capital.tr || o.capital.en == c.capital.en,
+        );
+
     void takeFrom(Iterable<Country> candidates) {
       final list = candidates.where((c) => !seen.contains(c.id)).toList()
         ..shuffle(_random);
       for (final c in list) {
         if (chosen.length >= optionCount) return;
+        if (clashes(c)) continue;
         if (seen.add(c.id)) chosen.add(c);
       }
     }

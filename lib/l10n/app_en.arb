@@ -167,5 +167,8 @@
   "partyQuitTitle": "Leave the game?",
   "partyQuitBody": "The game will end.",
   "partyRoleHidden": "Role hidden.",
-  "partyShowRole": "Show role"
+  "partyShowRole": "Show role",
+  "menuCapitalPractice": "Capital Practice",
+  "menuCapitalPracticeSubtitle": "What is this country's capital?",
+  "capitalQuestion": "What is its capital?"
 }

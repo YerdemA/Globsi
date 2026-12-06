@@ -278,5 +278,8 @@
   "partyQuitTitle": "Oyundan çıkılsın mı?",
   "partyQuitBody": "Oyun sona erecek.",
   "partyRoleHidden": "Rol gizlendi.",
-  "partyShowRole": "Rolü göster"
+  "partyShowRole": "Rolü göster",
+  "menuCapitalPractice": "Başkent Pratiği",
+  "menuCapitalPracticeSubtitle": "Bu ülkenin başkenti neresi?",
+  "capitalQuestion": "Başkenti neresi?"
 }

@@ -3,9 +3,11 @@ import 'package:globsi/features/flags_learn/flags_learn_screen.dart';
 import 'package:globsi/features/globe/globe_screen.dart';
 import 'package:globsi/features/home/home_screen.dart';
 import 'package:globsi/features/party/party_screen.dart';
+import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/flag_practice_screen.dart';
 import 'package:globsi/features/practice/map_practice_screen.dart';
 import 'package:globsi/features/practice/neighbor_practice_screen.dart';
+import 'package:globsi/features/practice/practice_screen.dart';
 import 'package:globsi/features/settings/privacy_policy_screen.dart';
 import 'package:globsi/features/settings/settings_screen.dart';
 import 'package:globsi/features/stats/stats_screen.dart';
@@ -18,6 +20,7 @@ abstract final class Routes {
   static const mapPractice = '/practice/map';
   static const flagPractice = '/practice/flags';
   static const neighborPractice = '/practice/neighbors';
+  static const capitalPractice = '/practice/capitals';
   static const party = '/party';
   static const settings = '/settings';
   static const stats = '/stats';
@@ -51,6 +54,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'practice/flags',
             builder: (context, state) => const FlagPracticeScreen(),
+          ),
+          GoRoute(
+            path: 'practice/capitals',
+            builder: (context, state) =>
+                const PracticeScreen(mode: PracticeMode.capital),
           ),
           GoRoute(
             path: 'practice/neighbors',
