@@ -32,7 +32,7 @@ class _PracticeVariantsScreenState
   late PracticeMode _mode = _restore();
 
   PracticeMode _restore() {
-    final saved = ref.read(sharedPreferencesProvider).getString(_prefKey);
+    final saved = ref.read(sharedPreferencesProvider).stringOrNull(_prefKey);
     return _group.where((m) => m.name == saved).firstOrNull ?? widget.initial;
   }
 

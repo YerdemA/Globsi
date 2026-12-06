@@ -46,9 +46,11 @@ gerçek kimliklerle derlendi, gerçek telefonda deneme açık. 5 ve B bölümü 
    flutter build appbundle --release \
      -P ADMOB_APP_ID=ca-app-pub-...~... \
      --dart-define=ADMOB_BANNER_ID=ca-app-pub-.../... \
-     --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-.../...
+     --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-.../...      --obfuscate --split-debug-info=build/symbols
    ```
    Çıktı: `build/app/outputs/bundle/release/app-release.aab`.
+   `build/symbols/` klasörünü sürüm numarasıyla repo dışında yedekle (çökme
+   yığınlarını çözmek için gerekir; README > Reklamlar).
    Gerçek bir telefonda dene.
 
 ## B. Play Console
@@ -75,11 +77,14 @@ gerçek kimliklerle derlendi, gerçek telefonda deneme açık. 5 ve B bölümü 
     hesaplarında üretime çıkmadan önce **en az 12 test kullanıcısı ile 14 gün**
     kapalı test zorunlu olabilir; Play Console'daki güncel şartı kontrol et.
 11. Kapalı testte gerçek cihazda baştan sona akış: Keşfet, bayrak listesi ve
-    kartlar, iki pratik modu, istatistik, sıfırlama, dil değişimi, reklamlar.
+    kartlar, tüm pratik modları ve soru tipleri, günlük meydan okuma, Ekip
+    Modu, rozetler, istatistik, sıfırlama, dil değişimi, reklamlar.
 
 ### Veri güvenliği formu (Data safety)
 
-Uygulamanın kendisi veri toplamaz; aşağıdakiler Google Mobile Ads SDK'sına aittir
+Uygulamanın kendisi veri toplamaz; v1.1'in yeni modları (başkent, haritada
+bul, günlük meydan okuma, rozetler, Ekip Modu, futbol) da yalnızca cihazda
+saklar, form değişmez. Aşağıdakiler Google Mobile Ads SDK'sına aittir
 (Google'ın AdMob için yayımladığı rehbere göre — formu doldururken güncel
 rehberle karşılaştır).
 

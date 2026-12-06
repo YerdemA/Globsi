@@ -29,8 +29,14 @@ Gerçek AdMob kimlikleri koda yazılmaz; release derlemesinde verilir:
 flutter build appbundle --release \
   -P ADMOB_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY \
   --dart-define=ADMOB_BANNER_ID=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ \
-  --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/WWWWWWWWWW
+  --dart-define=ADMOB_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/WWWWWWWWWW   --obfuscate --split-debug-info=build/symbols
 ```
+
+`--obfuscate` Dart sınıf ve fonksiyon adlarını karartır. Hata yığınlarını
+çözmek için gereken sembol dosyaları `build/symbols/` altına yazılır; repoya
+girmez (`build/` yok sayılır). Her yayımlanan sürüm için bu klasörü sürüm
+numarasıyla yedekle, sonra yığını şöyle çöz:
+`flutter symbolize -i <yığın.txt> -d build/symbols/app.android-arm64.symbols`.
 
 Birim kimlikleri verilmezse release derlemesinde reklam gösterilmez.
 `ADMOB_APP_ID` ortam değişkeni olarak da verilebilir.

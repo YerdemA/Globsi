@@ -44,7 +44,7 @@ class _NeighborPracticeScreenState
 
   late final Random _random = widget.random ?? Random();
   late PracticeFilter _filter = PracticeFilter.fromKey(
-    ref.read(sharedPreferencesProvider).getString(_filterPrefKey) ?? '',
+    ref.read(sharedPreferencesProvider).stringOrNull(_filterPrefKey) ?? '',
   );
   NeighborRoundState? _round;
   bool _newBest = false;

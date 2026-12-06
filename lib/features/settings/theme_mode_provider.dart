@@ -12,7 +12,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
   @override
   ThemeMode build() {
-    final name = ref.read(sharedPreferencesProvider).getString(_key);
+    final name = ref.read(sharedPreferencesProvider).stringOrNull(_key);
     return ThemeMode.values.asNameMap()[name] ?? ThemeMode.system;
   }
 

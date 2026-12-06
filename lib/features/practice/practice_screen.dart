@@ -52,7 +52,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   String get _filterPrefKey => 'practiceFilter.${widget.mode.name}';
 
   late PracticeFilter _filter = PracticeFilter.fromKey(
-    ref.read(sharedPreferencesProvider).getString(_filterPrefKey) ?? '',
+    ref.read(sharedPreferencesProvider).stringOrNull(_filterPrefKey) ?? '',
   );
 
   void _setFilter(PracticeFilter filter) {

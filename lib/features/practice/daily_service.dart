@@ -17,7 +17,7 @@ class DailyService extends Notifier<DailyHistory> {
 
   @override
   DailyHistory build() {
-    final raw = ref.read(sharedPreferencesProvider).getString(storageKey);
+    final raw = ref.read(sharedPreferencesProvider).stringOrNull(storageKey);
     if (raw == null) return const DailyHistory();
     try {
       return DailyHistory.fromJson(jsonDecode(raw));

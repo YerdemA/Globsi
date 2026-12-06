@@ -12,7 +12,7 @@ class LocaleNotifier extends Notifier<Locale?> {
 
   @override
   Locale? build() {
-    final code = ref.read(sharedPreferencesProvider).getString(_key);
+    final code = ref.read(sharedPreferencesProvider).stringOrNull(_key);
     return code == null ? null : Locale(code);
   }
 

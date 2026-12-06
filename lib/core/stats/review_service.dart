@@ -15,7 +15,7 @@ class ReviewService extends Notifier<ReviewSchedule> {
 
   @override
   ReviewSchedule build() {
-    final raw = ref.read(sharedPreferencesProvider).getString(storageKey);
+    final raw = ref.read(sharedPreferencesProvider).stringOrNull(storageKey);
     if (raw == null) return const ReviewSchedule();
     try {
       return ReviewSchedule.fromJson(jsonDecode(raw));

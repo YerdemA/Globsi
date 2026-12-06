@@ -34,7 +34,7 @@ Future<void> _loadRoboto() async {
     final file = File('$dir/$name');
     if (file.existsSync()) {
       loader.addFont(
-        Future.value(ByteData.sublistView(file.readAsBytesSync())),
+        Future.syncValue(ByteData.sublistView(file.readAsBytesSync())),
       );
     }
   }

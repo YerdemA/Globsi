@@ -15,7 +15,7 @@ class StatsService extends Notifier<PracticeStats> {
 
   @override
   PracticeStats build() {
-    final raw = ref.read(sharedPreferencesProvider).getString(storageKey);
+    final raw = ref.read(sharedPreferencesProvider).stringOrNull(storageKey);
     if (raw == null) return const PracticeStats();
     try {
       return PracticeStats.fromJson(jsonDecode(raw));

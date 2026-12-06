@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 30 October 2026
+Last updated: 6 December 2026
 
 Globsi is an offline geography learning app developed by Yusuf Erdem Aykaç. This policy explains what data is processed when you use the app.
 
@@ -8,9 +8,10 @@ Globsi is an offline geography learning app developed by Yusuf Erdem Aykaç. Thi
 
 Globsi does not ask you to create an account and does not collect personal information such as your name or email address.
 
-- Your practice statistics (correct and wrong answers per country, best scores, completed rounds), your language and theme choices and the counters that limit how often ads appear (number of sessions, time of the last full-screen ad) are stored only on your device. They are never sent to a server.
-- You can delete your statistics at any time in Settings > Reset statistics. Uninstalling the app removes all local data.
-- Map and flag data are bundled with the app; no internet connection is used for them.
+- Your practice statistics (correct and wrong answers per country, best scores, completed rounds), your daily challenge results, when each country is due again for spaced repetition, your last practice filters and question types, your language and theme choices and the counters that limit how often ads appear (number of sessions, time of the last full-screen ad) are stored only on your device. They are never sent to a server.
+- You can delete your statistics, daily results and repetition schedule at any time in Settings > Reset statistics. Badges are worked out from this data and are not stored separately. Uninstalling the app removes all local data.
+- Map, flag, country and footballer data are bundled with the app; no internet connection is used for them.
+- Team Mode asks for no player names and keeps no game results.
 
 ## Advertising
 
