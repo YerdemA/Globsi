@@ -79,7 +79,7 @@ Her aşama, bir öncekinin kabul kriterleri sağlandıktan sonra başlar. Tamaml
 
 ## Aşama 6 — Reklamlar
 - [x] AdMob uygulama kaydı ve reklam birimleri — ID'ler `--dart-define` ve `-PADMOB_APP_ID` ile veriliyor
-- [ ] Gerçek ID'lerle ve AB onay formuyla son deneme (`docs/ADS_TEST_CHECKLIST.md`)
+- [ ] Gerçek ID'lerle ve AB onay formuyla son deneme (`docs/ADS_TEST_CHECKLIST.md`) → **Aşama 15'e taşındı**
 - [x] UMP onay akışı + Ayarlar'da "Gizlilik seçenekleri"
 - [x] `AdService`: banner yerleşimleri ve interstitial sıklık kuralları (`CLAUDE.md` §8)
 - [x] Debug'da test ID'leri
@@ -94,39 +94,201 @@ Her aşama, bir öncekinin kabul kriterleri sağlandıktan sonra başlar. Tamaml
 - [x] Ayarlar > Hakkında: sürüm, lisanslar, gizlilik politikası (uygulama içi)
 - [x] Gizlilik politikası sayfası (AdMob nedeniyle zorunlu) — `docs/privacy-policy/`; iletişim e-postası ve GitHub Pages elle (`docs/RELEASE_CHECKLIST.md`)
 - [x] `flutter build appbundle --release`, R8/küçültme açık, APK/AAB boyutu kontrolü (arm64 APK 23 MB)
-- [ ] Play Console: mağaza açıklaması TR/EN, ekran görüntüleri, veri güvenliği formu (reklam kimliği), hedef kitle beyanı — materyaller hazır (`docs/store/`, `docs/RELEASE_CHECKLIST.md`), girişler elle
-- [ ] Kapalı test sürümü
+- [ ] Play Console: mağaza açıklaması TR/EN, ekran görüntüleri, veri güvenliği formu (reklam kimliği), hedef kitle beyanı — materyaller hazır (`docs/store/`, `docs/RELEASE_CHECKLIST.md`), girişler elle → **Aşama 15'e taşındı**
+- [ ] Kapalı test sürümü → **Aşama 15'e taşındı**
 
 **Kabul:** Kapalı test kanalına yüklendi, gerçek cihazda baştan sona akış hatasız.
 
+> Karar (2026-12-06): Kapalı test ve Play Console girişleri yeni özelliklerden sonraya, Aşama 15'e alındı. Aşama 6 ve 7'nin açık maddeleri orada kapatılır; Aşama 8'e bu maddeler açıkken geçilebilir.
+
 ---
 
-## Sonraki sürümler için fikir havuzu
+## v1.1 ve sonrası (plan: 2026-12-06)
 
-### Uygulamanın geliştirilebilir yönleri
-1. **Bayrak boyutu:** Bayraklar APK'da 1,3 MB, bunun 287 KB'ı yalnızca Sırbistan'ın arması. En büyük 10–15 bayrak sadeleştirilirse yarıya iner.
-2. **Tablet ve yatay ekran:** Arayüz dikey telefona göre tasarlandı. Geniş ekranda pratikte küre ve şıklar yan yana, bayrak listesi daha çok sütunlu olabilir.
-3. **Yakınlaştırma:** İki parmakla yakınlaştırma şu an ekranın merkezine göre çalışıyor. Parmakların arasındaki noktaya göre olması daha doğal hissettirir.
-4. **Erişilebilirlik:** Ekran okuyucuyla (TalkBack) küreden ülke seçilemiyor. Bir "listeden seç" alternatifi, büyük yazı boyutunda kontrol ve koyu tema kontrast kontrolü yapılmalı; koyu tema hiç test edilmedi.
-5. **Küçük kullanım iyileştirmeleri:**
-   - Pratik filtrelerinin hatırlanması
-   - Kart destesinin karışık başlaması (şu an hep Abhazya ile başlıyor)
-   - "Tekrar oyna"nın aynı yanlışlara ağırlık vermesi
-6. **Zorluk etiketleri:** İlk elden kabaca dağıtıldı. Kendi istatistiklerle ya da test kullanıcılarının sonuçlarıyla güncellenmeli.
+Sıralama mantığı: önce verisi ve altyapısı hazır olan işler, sonra yeni oyun modları, sonra veri toplama gerektiren işler. Sonda optimizasyon/güvenlik, ardından Play Store kapalı test ve web yayını gelir.
 
-### Eklenebilir özellikler
+Benzer uygulamalardan (Seterra, GeoWiz, miniAtlas, Worldly) çıkan genel eğilimler: günlük görev ve rozetler, aralıklı tekrar (spaced repetition), çok sayıda kısa mod ve yazarak cevaplama. Kullanıcı yorumlarında en sık şikâyet edilenler ise reklam yoğunluğu, ödeme duvarı, haritada dokunma hassasiyeti ve eksik bölgeler. Globsi'nin bu konularda zaten iyi durumda olduğu noktalar: seyrek reklam, 202 ülke, küçük ülke toleransı ve çevrimdışı çalışma. Bunları koruyarak ilerliyoruz.
 
-**Hızlı kazanımlar (veri ve altyapı hazır):**
-- **Başkent pratiği:** Başkentler `countries.json` içinde zaten var; mevcut motorda yeni bir mod olarak eklenir.
-- **"Haritada bul" modu:** Ülke adı verilir, kullanıcı küreye dokunur. Dokunma algılama hazır.
-- **Akıllı tekrar:** Sık yanlış yapılan ülkeleri daha sık sorma. İstatistikler zaten tutuluyor.
-- **Kürede ülke arama.**
-- **Günlük meydan okuma:** Tarihten türetilen sabit bir rastgelelik ile herkese aynı 10 soru, internet gerekmeden.
+Tüm yeni modlar için geçerli kurallar:
+- Soru ve oyun ekranlarında reklam yok (`CLAUDE.md` §8).
+- Metinler ARB'den gelir, mantık saf Dart ve birim testli olur.
+- Pratik moduna benzeyen modlar mevcut motoru ve filtre ekranını kullanır.
 
-**Orta vadeli:**
-- Yeni soru tipleri: addan bayrak seçme, "hangisi komşusu değil?", kıta sorusu.
-- Seri (streak) ve rozetler (cihazda).
-- Ülke kartına nüfus, yüzölçümü, para birimi ve dil eklenmesi.
-- Ana ekran widget'ı: "Günün bayrağı".
+---
 
-**Uzun vadeli (v1 kapsamı dışı):** iOS, reklamsız sürüm için tek seferlik satın alma, ülke adlarının sesli telaffuzu.
+## Aşama 8 — Hızlı iyileştirmeler
+Eski fikir havuzundan, az iş gerektiren ve her kullanıcının fark edeceği maddeler.
+- [ ] Pratik filtrelerinin hatırlanması (`shared_preferences`)
+- [ ] Kart destesinin karışık başlaması (şu an hep Abhazya ile başlıyor)
+- [ ] İki parmakla yakınlaştırmanın parmakların ortasına göre olması
+- [ ] Keşfet'te ülke arama: yazınca öneri listesi çıkar, seçilince `focusOn` ve bilgi kartı açılır. TalkBack kullanıcıları için de alternatif olur.
+- [ ] Bilgi kartına nüfus, yüzölçümü, para birimi ve resmî dil eklenmesi (`countries.json` yeni alanları; kaynak kamu malı veya CC0 olmalı, ör. Wikidata; `ATTRIBUTIONS.md`'ye işlenir). Ekip modundaki sorulara cevap verirken de işe yarar.
+
+**Kabul:** Filtreler uygulama yeniden açılınca korunuyor. Pinch'te parmak altındaki nokta yerinde kalıyor. Aramayla 202 ülkenin hepsine ulaşılabiliyor ve sıralama/eşleşme Türkçe karakterlerde doğru (ör. "isvic" yazınca "İsviçre" bulunuyor).
+
+---
+
+## Aşama 9 — Sınır Komşusu Modu
+Rastgele bir ülke adı ve bayrağıyla gösterilir. Altında, komşu sayısının 2 katı kadar ülke adı listelenir; gerçek komşular da bu listededir. Kullanıcı istediği kadar ülke seçip onaylar. Ardından gerçek komşular ve doğruluk oranı gösterilir.
+
+Veri hazır: `neighbors` alanı `tool/build_geo_data.dart` tarafından üretiliyor ve §4.2 sınır kararlarına uyuyor (ör. Gürcistan'ın komşularında Abhazya ve Güney Osetya var).
+
+- [ ] Motor (saf Dart, `engine/neighbor_question.dart`):
+  - Komşusu olmayan ülkeler (adalar) havuzdan çıkarılır.
+  - Şık sayısı = 2 × komşu sayısı, en az 4. Bu yüzden tek komşulu ülkelerde (ör. Haiti) 1 doğru + 3 yanlış şık olur.
+  - Yanlış şıklar mümkün olduğunca yakından seçilir: önce komşuların komşuları, sonra centroid'e en yakın ülkeler. Böylece soru kolayca tahmin edilemez.
+  - Şıklar karıştırılır, şık listesinde tekrar olmaz.
+- [ ] Puanlama: `doğru seçilen / (gerçek komşu sayısı + yanlış seçilen)`. Bu oran hem eksik bırakılan komşuları hem yanlış işaretlemeyi cezalandırır. Ekranda ayrıca "5 komşudan 4'ünü buldun, 1 yanlış" gibi açık bir özet gösterilir.
+- [ ] Ekran: bayrak + ad, seçilebilir çip ızgarası (Rusya ve Çin'de 28 şık olduğu için kaydırılabilir), "Onayla" butonu. Sonuçta doğru seçilenler yeşil, yanlışlar kırmızı, kaçırılanlar ayrı bir işaretle gösterilir; renkle birlikte ikon da kullanılır.
+- [ ] Sonuçta küçük küre: ülke ve komşuları vurgulanmış hâlde (`focusOn`, `fit: true`)
+- [ ] Mevcut filtreler (kıta, zorluk), 10 soruluk tur, tur özeti ve istatistik (`neighbors` modu)
+- [ ] Birim testleri: doğru komşuların hepsi şıklarda var, şık sayısı kurala uyuyor, puanlama sınır durumları (hiç seçmeme, hepsini seçme)
+
+**Kabul:** Tüm uygun ülkelerde soru üretiliyor, 28 şıklı soru küçük ekranda kullanılabiliyor, istatistik ekranında yeni mod görünüyor.
+
+---
+
+## Aşama 10 — Ekip Modu (Ajan / Subay)
+Tek telefonla, elden ele oynanan çevrimdışı bir grup oyunu.
+
+**Akış:**
+1. "Kaç kişi oynayacaksınız?" sorusu ve sayı girişi gösterilir (en az 3, en fazla 12).
+2. "Telefonu kimse görmeyecek şekilde tutun, size bir rol verilecek." açıklaması ve **Başla** butonu gösterilir.
+3. Başla'ya basılınca rol ekranı açılır:
+   - **Subay:** ülke adı, bayrağı ve rol açıklaması.
+   - **Ajan:** ülke ve bayrak yok, yalnızca rol açıklaması ("Ülkeyi bilmiyorsun, belli etme").
+   - Sağ altta **Sonraki** butonu bulunur.
+4. Sonraki'ye basılınca 5 saniyelik geri sayım başlar. Bu sürede ekranda hiçbir ülke görünmez; arkadaşlar telefonu birbirine verir.
+5. Geri sayım bitince telefonu alan kişinin rolü gösterilir. Bu döngü herkes rolünü öğrenene kadar sürer.
+6. Son kişide Sonraki yerine **Oyuna Başla** butonu çıkar.
+7. Oyun başlayınca soru havuzundan rastgele bir soru gelir (ör. "Bu ülkenin en önemli sektörü nedir?"). Herkes sırayla sözlü cevap verir. **Sonraki** ile yeni bir soru gelir; bir oyunda aynı soru tekrar gelmez.
+8. 3. sorudan sonra ve sonraki her sorudan sonra bir eleme yapılır. Grup oylamayla Ajan olduğunu düşündüğü kişiyi seçer. Elenen kişinin rolü açıklanır: Ajan ise ülkeyi tahmin eder ve oyun biter, Subay ise oyun devam eder.
+
+**Kurallar:**
+- 1 kişiye rastgele Ajan rolü verilir, kalan herkes Subay olur. Tüm Subaylara aynı ülke gösterilir.
+- Ajan elenirse ülkeyi tahmin eder: bilirse Ajan, bilemezse Subaylar kazanır. Tek Subay kalırsa Ajan kazanır.
+- Pas veya oy eşitliğinde kimse elenmez, oyun sonraki soruyla sürer.
+- 3 kişilik oyunda ilk elemede bir Subay giderse oyun hemen Ajan'ın zaferiyle biter. Bu kurala uygundur, ama oyuncu sayısı ekranında kısaca belirtilmeli.
+
+**Görevler:**
+- [ ] Saf Dart oyun durumu (`features/party/engine/`): rol dağıtımı (enjekte `Random`), soru sırası, eleme ve kazanma koşulu. Birim testli.
+- [ ] Soru havuzu: ülkeden bağımsız, sözlü cevaplanabilen en az 40 soru (TR/EN, ARB veya `assets/data/party_questions.json`). Sorular Ajan'ı zorlayacak kadar ülkeye özgü olmalı, ama Subay'ın ülkeyi açık etmesini gerektirmemeli.
+- [ ] Ülke havuzu: varsayılan olarak zorluk 1–2 (herkesin bir şey söyleyebileceği ülkeler). İsteğe bağlı kıta ve zorluk filtresi.
+- [ ] Gizlilik ayrıntıları: geri sayımda ve uygulama arka plana alındığında rol gizlenir. Rol ekranında yanlışlıkla iki kez basılmasın diye kısa bir kilit konur. Geri tuşu onay ister.
+- [ ] Eleme ekranı: oyuncular numarayla (isteğe bağlı isimle) listelenir. Seçilen kişinin rolünü uygulama açıklar, böylece elenen kişi yalan söyleyemez.
+- [ ] Ajan'ın tahmin ekranı: elenince ülke arama listesinden tek seçim, ardından sonuç.
+- [ ] Oyun sonu ekranı: kazanan taraf, Ajan'ın kim olduğu ve ülke. "Tekrar oyna" seçeneği aynı oyuncu sayısıyla başlar.
+- [ ] Ana menüye üçüncü bölüm: **Arkadaşlarla** (Ekip Modu)
+
+**Kararlar (2026-12-06):**
+- Oylama uygulama dışında sözlü yapılır. Uygulamaya yalnızca elenen kişi girilir, rolünü uygulama açıklar.
+- Ajan elendiğinde ülkeyi tahmin etme hakkı vardır. Ülkeyi Aşama 8'deki ülke arama listesinden seçer (şıklı değil, böylece şans payı olmaz). Doğru bilirse Ajan kazanır, bilemezse Subaylar kazanır.
+- Eleme turunda "pas" hakkı vardır: grup kimseyi elemeden sonraki soruya geçebilir. Oylarda eşitlik çıkarsa da pas sayılır. Eleme ekranında oyuncu listesinin yanında "Pas / eşitlik" seçeneği bulunur.
+
+**Kabul:** 3, 4 ve 12 oyunculu oyunlar baştan sona sorunsuz oynanıyor. Rol hiçbir geçiş anında başka oyuncuya görünmüyor. Kazanma koşulları (Ajan'ın tahmini dahil) testlerle doğrulanmış.
+
+---
+
+## Aşama 11 — Öğrenmeyi derinleştirme
+Benzer uygulamaların kullanıcıyı geri getiren özellikleri. Hepsi cihazda çalışır, hesap gerektirmez.
+- [ ] **Başkent pratiği:** başkentler zaten veride var. Mevcut motorda yeni bir mod olarak eklenir ("Bu ülkenin başkenti?" ve tersi).
+- [ ] **Haritada bul:** ülke adı verilir, kullanıcı küreye dokunur. Dokunma algılama hazır. Yanlışta doğru ülkeye `focusOn` ile gidilir.
+- [ ] **Akıllı tekrar:** sık yanlış yapılan ve uzun süredir sorulmayan ülkelerin seçilme ağırlığı artar (basit Leitner kutuları). "Tekrar oyna" bu ağırlığı kullanır.
+- [ ] **Günlük meydan okuma:** tarihten türetilen tohumla herkese aynı 10 soru, internet gerekmeden. Takvimde tamamlanan günler gösterilir.
+- [ ] **Seri ve rozetler:** günlük seri; "tüm Afrika bayrakları", "100 doğru cevap" gibi rozetler. Yalnızca cihazda tutulur, istatistik JSON'u `version: 2`'ye geçer ve eski veri taşınır.
+- [ ] Yeni soru tipleri: addan bayrak seçme, "hangisi komşusu değil?"
+- [ ] Zorluk etiketlerinin kendi istatistiklerimizle ve test sonuçlarıyla gözden geçirilmesi
+
+**Kabul:** Akıllı tekrar testlerle doğrulanmış (yanlış yapılan ülke belirgin biçimde daha sık geliyor). Günlük sorular aynı gün iki cihazda aynı. İstatistik taşıma testi geçiyor.
+
+---
+
+## Aşama 12 — Futbol Modu
+Bir bayrak gösterilir, kullanıcı 4 futbolcudan hangisinin o ülkenin milli takımında oynadığını bulur.
+- [ ] Veri: `assets/data/footballers.json` (ad, milli takım ülke kodu, isteğe bağlı mevki). Ülke başına 3–10 tanınmış oyuncu, elle seçilir.
+  - Kaynak: Wikidata (CC0). Gerekirse Wikidata'dan aday listesi çeken bir `tool/` betiği yazılır ve son liste elle ayıklanır.
+  - **Fotoğraf ve kulüp/federasyon logoları kullanılmaz** (telif ve marka hakkı). Yalnızca isim kullanılır.
+- [ ] Ölçüt: oyuncunun temsil ettiği milli takım esas alınır, doğum yeri değil (ör. çifte vatandaşlar).
+- [ ] Havuz yalnızca oyuncusu olan ülkelerden oluşur (FIFA üyesi olmayan KKTC, Abhazya, Somaliland vb. doğal olarak dışarıda kalır). Yanlış şıklar diğer ülkelerin oyuncularıdır; "benzer şıklar" açıkken aynı kıtadan seçilir.
+- [ ] Mevcut motor, filtreler, tur özeti ve istatistik
+- [ ] Veri doğrulama testi: her oyuncunun ülke kodu geçerli, aynı isim iki kez yok
+
+**Kabul:** En az 100 ülke için oyuncu verisi var, tüm filtre kombinasyonlarında tur tamamlanıyor, kaynaklar `ATTRIBUTIONS.md`'de.
+
+---
+
+## Aşama 13 — Erişilebilirlik ve geniş ekran
+- [ ] TalkBack ile tüm akışlar (küreden seçim yerine arama/liste alternatifi, Aşama 8)
+- [ ] Büyük yazı boyutunda taşma kontrolü (en büyük sistem ölçeğiyle)
+- [ ] Koyu tema kontrast kontrolü (WCAG AA)
+- [ ] Tablet ve yatay ekran: pratikte küre ve şıklar yan yana, bayrak ızgarası daha çok sütunlu. Web sürümünde masaüstü için de gerekli (Aşama 16).
+
+**Kabul:** TalkBack ile bir tur baştan sona oynanabiliyor; 200% yazı ölçeğinde taşma yok.
+
+---
+
+## Aşama 14 — Optimizasyon ve güvenlik
+**Boyut ve performans**
+- [ ] Bayrak boyutu: bayraklar şu an 1,3 MB, bunun 287 KB'ı yalnızca Sırbistan arması. En büyük 10–15 bayrak sadeleştirilir (görsel karşılaştırma testiyle).
+- [ ] APK/AAB boyut raporu (`--analyze-size`) ve kullanılmayan varlık/paket temizliği
+- [ ] Profil modunda ölçüm: açılış süresi, küre sürükleme, yeni modlar. Orta segment cihazda 60 fps hedefi korunuyor mu?
+- [ ] Bellek: uzun oturumda bayrak önbelleği ve `GlobePathCache` büyümesi
+- [ ] `flutter pub outdated` ve bağımlılık güncellemeleri; Flutter stable sürüm yükseltmesi
+
+**Güvenlik ve gizlilik**
+- [ ] Release derlemede `--obfuscate --split-debug-info` (sembol dosyaları repoya girmez, yedeklenir)
+- [ ] İzin denetimi: manifestte yalnızca `INTERNET`, `ACCESS_NETWORK_STATE` ve reklam kimliği olmalı; gereksiz izin varsa kaldırılır.
+- [ ] `network_security_config`: düz HTTP kapalı
+- [ ] Sır taraması: anahtarlar, `key.properties` ve gerçek reklam ID'leri git geçmişinde yok (ör. `gitleaks`)
+- [ ] Bozuk veya elle değiştirilmiş `shared_preferences` verisinde uygulamanın çökmediğinin testi
+- [ ] Gizlilik politikası ve veri güvenliği formunun yeni modlarla (veri toplanmadığı) tutarlılığı
+- [ ] `flutter analyze` temiz, tüm testler geçiyor, ROADMAP kabul kriterleri gözden geçirilmiş
+
+**Kabul:** Bayrak varlıkları ≤ 700 KB, arm64 APK büyümemiş (yeni modlara rağmen ≤ 23 MB), sır taraması temiz.
+
+---
+
+## Aşama 15 — Play Store kapalı test
+Aşama 6 ve 7'den taşınan maddeler buradadır.
+
+**Önemli kural:** 13 Kasım 2023'ten sonra açılan kişisel geliştirici hesapları, üretime çıkmadan önce **en az 12 testçinin 14 gün kesintisiz katıldığı** bir kapalı test yapmak zorundadır. Testçi etkileşimi yetersizse başvuru reddedilip 14 günlük süre baştan başlayabilir. Kurallar değişebileceği için Play Console yardım sayfası başlamadan önce yeniden kontrol edilmeli.
+
+- [ ] Gerçek reklam ID'leri ve AB onay formuyla son deneme (`docs/ADS_TEST_CHECKLIST.md`)
+- [ ] Play Console girişleri: mağaza açıklaması TR/EN (yeni modlarla güncellenmiş), ekran görüntüleri (`flutter test tool/store/render_store_assets_test.dart` + alfa temizliği), veri güvenliği formu, hedef kitle beyanı, içerik derecelendirmesi
+- [ ] Önce dahili test (internal testing) ile hızlı bir duman testi
+- [ ] Kapalı test kanalı: en az 12 testçi (hedef 15–20, düşenler olabilir). Testçi listesi Google Grubu ile yönetilir.
+- [ ] Testçilere kısa bir görev listesi: her modu bir kez oynayın, Ekip Modu'nu arkadaşlarla deneyin, geri bildirim formunu doldurun
+- [ ] 14 gün boyunca geri bildirim toplama ve düzeltme sürümleri (sürüm kodu her yüklemede artar)
+- [ ] Üretim erişimi başvurusu (Play Console'daki test soruları cevaplanır)
+
+**Kabul:** 14 gün tamamlandı, üretim erişimi alındı, testçilerden gelen kritik hatalar kapandı.
+
+---
+
+## Aşama 16 — Web yayınına hazırlık (bilgisayar ve iOS için)
+Hedef: GitHub Pages üzerinden ücretsiz, iOS Safari'de ana ekrana eklenebilen (PWA) bir sürüm. Repo herkese açık olduğu için Pages ücretsizdir.
+
+- [ ] `flutter create --platforms web .` ile web hedefinin eklenmesi
+- [ ] Platform engelleri:
+  - `google_mobile_ads` yalnızca Android/iOS'u destekler. Web'de reklam servisi koşullu import ile boş bir uygulamaya bağlanır; web sürümü reklamsızdır.
+  - `Isolate.run` web'de çalışmaz (`globe_providers.dart`). Web'de `compute` veya doğrudan çağrı kullanılır.
+  - UMP onay akışı web'de devre dışı bırakılır.
+- [ ] Masaüstü kontrolleri: fare tekerleğiyle yakınlaştırma, sürükleme, klavyeyle şık seçme (1–4 tuşları)
+- [ ] Performans: CanvasKit/skwasm ile `CustomPainter` ölçümü (masaüstü Chrome ve iPhone Safari)
+- [ ] Gizlilik politikasına web bölümü (reklam yok, veri yalnızca tarayıcıda)
+- [ ] Dağıtım: GitHub Actions ile `flutter build web --release --base-href /Globsi/app/`.
+  - Pages şu an `main` / `/docs` klasöründen yayın yapıyor ve gizlilik politikası adresi (`/Globsi/privacy-policy/`) uygulamada sabit. Bu adres bozulmamalı.
+  - Öneri: Pages kaynağı "GitHub Actions" yapılır; iş akışı `docs/` içeriğini ve web derlemesini (`/app/` altına) birlikte yayınlar.
+- [ ] PWA manifesti, ikonlar (logo geometrisinden), çevrimdışı önbellek
+- [ ] README'ye web bağlantısı
+
+**Kabul:** `https://yerdema.github.io/Globsi/app/` adresinde uygulama masaüstü Chrome'da ve iPhone Safari'de açılıyor. Küre akıcı, tüm modlar oynanabiliyor ve gizlilik politikası adresi hâlâ çalışıyor.
+
+---
+
+## Uzun vadeli fikir havuzu
+- iOS mağaza sürümü (web sürümünün ilgisine göre)
+- Reklamsız sürüm için tek seferlik satın alma
+- Ülke adlarının sesli telaffuzu
+- Ana ekran widget'ı: "Günün bayrağı"
+- Yazarak cevaplama modu (şıksız, ülke adını yazma)

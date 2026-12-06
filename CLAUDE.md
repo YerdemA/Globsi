@@ -8,7 +8,7 @@ Globsi, Android için çevrimdışı çalışan bir coğrafya öğrenme uygulama
 - **Diller:** Türkçe (varsayılan) + İngilizce
 - **Hedef:** Küçük APK boyutu, akıcı performans, sade ve anlaşılır arayüz, kullanıcıyı rahatsız etmeyen reklam
 
-Bu dosya projenin kalıcı kararlarını içerir. Aşamalı iş planı `docs/ROADMAP.md` dosyasındadır. Her oturumda önce ROADMAP'teki güncel aşamaya bak.
+Bu dosya projenin kalıcı kararlarını içerir. Aşamalı iş planı `docs/ROADMAP.md` dosyasındadır. Her oturumda önce kökteki `DURUM.md` dosyasına (önceki / şu anki / sonraki adım), sonra ROADMAP'teki güncel aşamaya bak. Her iş adımının sonunda `DURUM.md` güncellenir.
 
 ---
 
