@@ -226,10 +226,12 @@ Bir bayrak gösterilir, kullanıcı 4 futbolcudan hangisinin o ülkenin milli ta
 ---
 
 ## Aşama 13 — Erişilebilirlik ve geniş ekran
-- [ ] TalkBack ile tüm akışlar (küreden seçim yerine arama/liste alternatifi, Aşama 8)
-- [ ] Büyük yazı boyutunda taşma kontrolü (en büyük sistem ölçeğiyle)
-- [ ] Koyu tema kontrast kontrolü (WCAG AA)
-- [ ] Tablet ve yatay ekran: pratikte küre ve şıklar yan yana, bayrak ızgarası daha çok sütunlu. Web sürümünde masaüstü için de gerekli (Aşama 16).
+- [x] TalkBack ile tüm akışlar (küreden seçim yerine arama/liste alternatifi, Aşama 8)
+- [x] Büyük yazı boyutunda taşma kontrolü (en büyük sistem ölçeğiyle)
+- [x] Koyu tema kontrast kontrolü (WCAG AA)
+- [x] Tablet ve yatay ekran: pratikte küre ve şıklar yan yana, bayrak ızgarası daha çok sütunlu. Web sürümünde masaüstü için de gerekli (Aşama 16).
+
+> Durum (2026-12-06): Tamam. `test/a11y/accessibility_test.dart` tüm ana ekranlarda (açık ve koyu tema) Flutter'ın dokunma hedefi, etiket ve WCAG metin kontrastı kurallarını; %200 yazıda, yatay telefonda ve tablette taşma olmadığını; ekran okuyucu eylemleriyle baştan sona bir tur oynanabildiğini sınar. Küre ekran okuyucuya etiketlenir, ülke seçimi için arama yolu gösterilir. Bayrak seçme kutuları ve çevirmeli kart ekran okuyucuyla kullanılabilir hale geldi. Soru ekranları geniş ekranda iki sütun (`core/ui/split_layout.dart`), büyük yazıda kayar (`core/ui/fill_or_scroll.dart`). Metin ağırlıklı sayfalar 720 dp ile sınırlı (`core/ui/readable_width.dart`). Ana menü tablette iki sütun, Keşfet'te bilgi kartı yanda. Gerçek cihazda TalkBack denemesi kullanıcıya bırakıldı.
 
 **Kabul:** TalkBack ile bir tur baştan sona oynanabiliyor; 200% yazı ölçeğinde taşma yok.
 

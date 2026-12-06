@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 
 /// The privacy policy from `assets/legal/privacy_<lang>.md`, readable
@@ -16,18 +17,22 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final language = Localizations.localeOf(context).languageCode;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.privacyPolicy)),
-      body: FutureBuilder(
-        future: rootBundle.loadString(assetFor(language)),
-        builder: (context, snapshot) => switch (snapshot) {
-          AsyncSnapshot(:final data?) => SelectionArea(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-              children: markdownBlocks(context, data),
+      body: ReadableWidth(
+        child: FutureBuilder(
+          future: rootBundle.loadString(assetFor(language)),
+          builder: (context, snapshot) => switch (snapshot) {
+            AsyncSnapshot(:final data?) => SelectionArea(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+                children: markdownBlocks(context, data),
+              ),
             ),
-          ),
-          AsyncSnapshot(hasError: true) => Center(child: Text(l10n.loadError)),
-          _ => const Center(child: CircularProgressIndicator()),
-        },
+            AsyncSnapshot(hasError: true) => Center(
+              child: Text(l10n.loadError),
+            ),
+            _ => const Center(child: CircularProgressIndicator()),
+          },
+        ),
       ),
     );
   }

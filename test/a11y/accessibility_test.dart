@@ -117,6 +117,13 @@ void main() {
   final screens = <String, (Widget, Future<void> Function(WidgetTester))>{
     'home': (const HomeScreen(), (_) async {}),
     'flag list': (const FlagsLearnScreen(), (_) async {}),
+    'flip cards': (
+      const FlagsLearnScreen(),
+      (tester) async {
+        await tapVisible(tester, find.text('Kartlar'));
+        await tester.pumpAndSettle();
+      },
+    ),
     'stats': (const StatsScreen(), (_) async {}),
     'settings': (const SettingsScreen(), (_) async {}),
     'daily intro': (const DailyScreen(), (_) async {}),
@@ -215,6 +222,7 @@ void main() {
       },
     ),
     'globe': (const GlobeScreen(), (_) async {}),
+    'globe with info card': (const GlobeScreen(focusId: 'FR'), (_) async {}),
   };
 
   for (final dark in [false, true]) {
@@ -261,6 +269,19 @@ void main() {
       expect(find.semantics.byLabel('Ana menü'), findsOne);
       handle.dispose();
     });
+  }
+
+  for (final (label, size) in [
+    ('landscape phone', const Size(892, 412)),
+    ('tablet', const Size(1280, 800)),
+  ]) {
+    for (final MapEntry(key: name, value: (screen, prepare))
+        in screens.entries) {
+      testWidgets('$name has no overflow on a $label', (tester) async {
+        await pump(tester, screen, dark: false, size: size);
+        await prepare(tester);
+      });
+    }
   }
 
   for (final MapEntry(key: name, value: (screen, prepare)) in screens.entries) {

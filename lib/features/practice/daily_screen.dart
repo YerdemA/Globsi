@@ -6,6 +6,7 @@ import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/practice/daily_calendar.dart';
 import 'package:globsi/features/practice/daily_service.dart';
@@ -187,59 +188,64 @@ class _DailyIntro extends ConsumerWidget {
     final history = ref.watch(dailyProvider);
     final score = history.scoreOn(today);
     final total = DailyChallenge.modeMix.length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              Text(
-                score == null
-                    ? l10n.dailyIntro
-                    : l10n.dailyDoneToday(score, total),
-                style: theme.textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 8,
-                children: [
-                  Icon(
-                    Icons.local_fire_department,
-                    color: theme.colorScheme.tertiary,
-                  ),
-                  Flexible(
-                    child: Text(
-                      l10n.dailyStreak(history.streak(today)),
-                      style: theme.textTheme.titleLarge,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Text(l10n.dailyCalendarTitle, style: theme.textTheme.titleSmall),
-              const SizedBox(height: 8),
-              DailyCalendar(month: today, today: today, history: history),
-            ],
-          ),
-        ),
-        if (score == null)
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
+    return ReadableWidth(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  score == null
+                      ? l10n.dailyIntro
+                      : l10n.dailyDoneToday(score, total),
+                  style: theme.textTheme.titleMedium,
+                  textAlign: TextAlign.center,
                 ),
-                onPressed: onStart,
-                child: Text(l10n.practiceStart),
-              ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 8,
+                  children: [
+                    Icon(
+                      Icons.local_fire_department,
+                      color: theme.colorScheme.tertiary,
+                    ),
+                    Flexible(
+                      child: Text(
+                        l10n.dailyStreak(history.streak(today)),
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  l10n.dailyCalendarTitle,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                DailyCalendar(month: today, today: today, history: history),
+              ],
             ),
           ),
-      ],
+          if (score == null)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(56),
+                  ),
+                  onPressed: onStart,
+                  child: Text(l10n.practiceStart),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

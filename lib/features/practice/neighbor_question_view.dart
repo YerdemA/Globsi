@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/ui/flag_image.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/engine/neighbor_round.dart';
 import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
@@ -51,164 +52,166 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
     final country = question.country;
     final result = state.currentResult;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.questionProgress(state.index + 1, state.length),
+    return ReadableWidth(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.questionProgress(state.index + 1, state.length),
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ),
+                Text(
+                  l10n.neighborPerfectCount(state.perfectCount),
                   style: theme.textTheme.titleSmall,
                 ),
-              ),
-              Text(
-                l10n.neighborPerfectCount(state.perfectCount),
-                style: theme.textTheme.titleSmall,
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          child: LinearProgressIndicator(
-            value: (state.index + (state.isAnswered ? 1 : 0)) / state.length,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: LinearProgressIndicator(
+              value: (state.index + (state.isAnswered ? 1 : 0)) / state.length,
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Row(
-            spacing: 12,
-            children: [
-              FlagImage(country: country, width: 64, height: 48),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      country.name.resolve(language),
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    Text(
-                      '${l10n.neighborQuestion} · '
-                      '${l10n.neighborCountHint(country.neighbors.length)}',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: Row(
               spacing: 12,
               children: [
-                if (result != null && widget.geometry != null)
-                  SizedBox(
-                    height: 200,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: MapPrompt(
-                        key: ValueKey(country.id),
-                        geometry: widget.geometry!,
-                        country: country,
-                        related: [
-                          for (final id in country.neighbors)
-                            ?widget.countryById?.call(id),
-                        ],
+                FlagImage(country: country, width: 64, height: 48),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        country.name.resolve(language),
+                        style: theme.textTheme.titleLarge,
                       ),
-                    ),
+                      Text(
+                        '${l10n.neighborQuestion} · '
+                        '${l10n.neighborCountHint(country.neighbors.length)}',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final option in question.options)
-                      _NeighborChip(
-                        key: ValueKey(option.id),
-                        country: option,
-                        language: language,
-                        selected: _picked.contains(option.id),
-                        feedback: _feedbackFor(option.id, result),
-                        onChanged: result != null
-                            ? null
-                            : (on) => setState(
-                                () => on
-                                    ? _picked.add(option.id)
-                                    : _picked.remove(option.id),
-                              ),
-                      ),
-                  ],
                 ),
               ],
             ),
           ),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 8,
-              children: [
-                if (result != null) ...[
-                  _Legend(l10n: l10n),
-                  Text(
-                    l10n.neighborResult(
-                      result.correct.length,
-                      result.neighborCount,
-                      result.wrong.length,
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 12,
+                children: [
+                  if (result != null && widget.geometry != null)
+                    SizedBox(
+                      height: 200,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: MapPrompt(
+                          key: ValueKey(country.id),
+                          geometry: widget.geometry!,
+                          country: country,
+                          related: [
+                            for (final id in country.neighbors)
+                              ?widget.countryById?.call(id),
+                          ],
+                        ),
+                      ),
                     ),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: result.isPerfect
-                          ? AnswerColors.correct(theme.brightness)
-                          : null,
-                    ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final option in question.options)
+                        _NeighborChip(
+                          key: ValueKey(option.id),
+                          country: option,
+                          language: language,
+                          selected: _picked.contains(option.id),
+                          feedback: _feedbackFor(option.id, result),
+                          onChanged: result != null
+                              ? null
+                              : (on) => setState(
+                                  () => on
+                                      ? _picked.add(option.id)
+                                      : _picked.remove(option.id),
+                                ),
+                        ),
+                    ],
                   ),
-                  Text(
-                    l10n.neighborAccuracy(
-                      NumberFormat.percentPattern(l10n.localeName)
-                          .format(result.accuracy),
-                    ),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
-                    onPressed: widget.onContinue,
-                    child: Text(
-                      state.index == state.length - 1
-                          ? l10n.seeResults
-                          : l10n.continueButton,
-                    ),
-                  ),
-                ] else
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
-                    onPressed: _picked.isEmpty
-                        ? null
-                        : () => widget.onConfirm({..._picked}),
-                    child: Text(l10n.neighborConfirm),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [
+                  if (result != null) ...[
+                    _Legend(l10n: l10n),
+                    Text(
+                      l10n.neighborResult(
+                        result.correct.length,
+                        result.neighborCount,
+                        result.wrong.length,
+                      ),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: result.isPerfect
+                            ? AnswerColors.correct(theme.brightness)
+                            : null,
+                      ),
+                    ),
+                    Text(
+                      l10n.neighborAccuracy(
+                        NumberFormat.percentPattern(l10n.localeName)
+                            .format(result.accuracy),
+                      ),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                      ),
+                      onPressed: widget.onContinue,
+                      child: Text(
+                        state.index == state.length - 1
+                            ? l10n.seeResults
+                            : l10n.continueButton,
+                      ),
+                    ),
+                  ] else
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                      ),
+                      onPressed: _picked.isEmpty
+                          ? null
+                          : () => widget.onConfirm({..._picked}),
+                      child: Text(l10n.neighborConfirm),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

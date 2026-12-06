@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/ui/globsi_wordmark.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/daily_service.dart';
 import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/l10n/app_localizations.dart';
@@ -35,9 +36,41 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
+            final sections = _sections(l10n, colors, _dailySubtitle(ref, l10n));
+            final scale = MediaQuery.textScalerOf(context).scale(1);
+            // Tablets and desktop: Practice on the right, the other two
+            // sections on the left; cards keep their height.
+            if (constraints.maxWidth >= 840) {
+              final [learn, practice, friends] = sections;
+              final menu = Padding(
+                padding: const EdgeInsets.all(16),
+                child: _MenuLayout(
+                  fill: false,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 16,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          spacing: 20,
+                          children: [learn, friends],
+                        ),
+                      ),
+                      Expanded(child: practice),
+                    ],
+                  ),
+                ),
+              );
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1100),
+                  child: SingleChildScrollView(child: menu),
+                ),
+              );
+            }
             // Cards share the height; on short screens (or with large text)
             // they get a fixed height and the menu scrolls instead.
-            final scale = MediaQuery.textScalerOf(context).scale(1);
             // Cards and the 8 dp gap above each, section headers, the gaps
             // between sections and the padding.
             final needed =
@@ -53,11 +86,13 @@ class HomeScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 20,
-                  children: _sections(l10n, colors, _dailySubtitle(ref, l10n)),
+                  children: sections,
                 ),
               ),
             );
-            return fill ? menu : SingleChildScrollView(child: menu);
+            return ReadableWidth(
+              child: fill ? menu : SingleChildScrollView(child: menu),
+            );
           },
         ),
       ),

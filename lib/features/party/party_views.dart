@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/flag_image.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/party/engine/party_game.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 
@@ -15,28 +16,30 @@ class _PartyPage extends StatelessWidget {
   final List<Widget> actions;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-          children: children,
-        ),
-      ),
-      if (actions.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            spacing: 8,
-            // A single main action sits on the right; several share the row.
-            children: actions.length == 1
-                ? actions
-                : [for (final a in actions) Expanded(child: a)],
+  Widget build(BuildContext context) => ReadableWidth(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+            children: children,
           ),
         ),
-    ],
+        if (actions.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              spacing: 8,
+              // A single main action sits on the right; several share the row.
+              children: actions.length == 1
+                  ? actions
+                  : [for (final a in actions) Expanded(child: a)],
+            ),
+          ),
+      ],
+    ),
   );
 }
 

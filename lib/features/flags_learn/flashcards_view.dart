@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -104,7 +105,13 @@ class _FlashcardsViewState extends State<FlashcardsView> {
             onPageChanged: (page) => setState(() => _page = page),
             itemBuilder: (context, i) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: FlipCard(country: deck[i]),
+              // Not wider than a card should be on tablets and landscape.
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: FlipCard(country: deck[i]),
+                ),
+              ),
             ),
           ),
         ),
@@ -176,13 +183,16 @@ class _FlipCardState extends State<FlipCard>
     super.dispose();
   }
 
+  bool get _turned => switch (_flip.status) {
+    AnimationStatus.completed || AnimationStatus.forward => true,
+    _ => false,
+  };
+
   void _toggle() {
-    if (_flip.status
-        case AnimationStatus.completed || AnimationStatus.forward) {
-      _flip.reverse();
-    } else {
-      _flip.forward();
-    }
+    // Rebuilds the screen reader label for the side now shown.
+    final turned = _turned;
+    setState(() {});
+    unawaited(turned ? _flip.reverse() : _flip.forward());
   }
 
   @override
@@ -234,7 +244,7 @@ class _FlipCardState extends State<FlipCard>
       ],
     );
 
-    return GestureDetector(
+    final card = GestureDetector(
       onTap: _toggle,
       child: AnimatedBuilder(
         animation: _flip,
@@ -251,19 +261,34 @@ class _FlipCardState extends State<FlipCard>
               child: SizedBox.expand(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
-                  child: showBack
-                      ? Transform(
-                          alignment: Alignment.center,
-                          transform: Matrix4.rotationY(pi),
-                          child: back,
-                        )
-                      : front,
+                  // Shrinks on short screens (landscape, large text).
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: showBack
+                        ? Transform(
+                            alignment: Alignment.center,
+                            transform: Matrix4.rotationY(pi),
+                            child: back,
+                          )
+                        : front,
+                  ),
                 ),
               ),
             ),
           );
         },
       ),
+    );
+    return Semantics(
+      button: true,
+      label: _turned
+          ? '${country.name.resolve(language)}, '
+                '${l10n.infoCapital}: ${country.capital.resolve(language)}, '
+                '${country.continent.label(l10n)}'
+          : l10n.tapToReveal,
+      onTap: _toggle,
+      excludeSemantics: true,
+      child: card,
     );
   }
 }

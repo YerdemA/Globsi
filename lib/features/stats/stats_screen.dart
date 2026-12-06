@@ -4,6 +4,7 @@ import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/stats/practice_stats.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/core/ui/flag_image.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/flags_learn/flag_detail_sheet.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
@@ -24,10 +25,12 @@ class StatsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.statsTitle)),
-      body: _StatsBody(
-        stats: stats,
-        catalog: catalog,
-        badges: ref.watch(badgesProvider),
+      body: ReadableWidth(
+        child: _StatsBody(
+          stats: stats,
+          catalog: catalog,
+          badges: ref.watch(badgesProvider),
+        ),
       ),
     );
   }

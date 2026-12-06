@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/ui/country_search_delegate.dart';
+import 'package:globsi/core/ui/split_layout.dart';
 import 'package:globsi/features/globe/country_info_card.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_labels.dart';
@@ -145,7 +146,7 @@ class _GlobeScreenState extends ConsumerState<GlobeScreen>
       }
     }
     final selected = _selectedId == null ? null : catalog[_selectedId!];
-    return Stack(
+    final globeLayer = Stack(
       children: [
         Positioned.fill(
           child: GlobeView(
@@ -189,32 +190,56 @@ class _GlobeScreenState extends ConsumerState<GlobeScreen>
             ],
           ),
         ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: SafeArea(
-            top: false,
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              transitionBuilder: (child, animation) => SlideTransition(
-                position: Tween(
-                  begin: const Offset(0, 1),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
-              ),
-              child: selected == null
-                  ? const SizedBox.shrink()
-                  : CountryInfoCard(
-                      key: ValueKey(selected.id),
-                      country: selected,
-                      onClose: () => setState(() => _selectedId = null),
-                    ),
-            ),
-          ),
-        ),
       ],
+    );
+    final card = AnimatedSwitcher(
+      duration: const Duration(milliseconds: 200),
+      transitionBuilder: (child, animation) => SlideTransition(
+        position: Tween(
+          begin: const Offset(0, 1),
+          end: Offset.zero,
+        ).animate(animation),
+        child: child,
+      ),
+      child: selected == null
+          ? const SizedBox.shrink()
+          : CountryInfoCard(
+              key: ValueKey(selected.id),
+              country: selected,
+              onClose: () => setState(() => _selectedId = null),
+            ),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Wide screens: the card beside the globe, which stays in view.
+        if (SplitLayout.isWide(constraints)) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: globeLayer),
+              if (selected != null)
+                SizedBox(
+                  width: SplitLayout.sideWidth(constraints).clamp(320, 400),
+                  child: SafeArea(
+                    left: false,
+                    child: SingleChildScrollView(child: card),
+                  ),
+                ),
+            ],
+          );
+        }
+        return Stack(
+          children: [
+            Positioned.fill(child: globeLayer),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: SafeArea(top: false, child: card),
+            ),
+          ],
+        );
+      },
     );
   }
 }

@@ -221,7 +221,8 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 - Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Günlük Meydan Okuma, Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları, Futbol) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
 - Tüm metinler ARB dosyalarından gelir. Koda sabit Türkçe/İngilizce metin yazılmaz.
 - Ülke adı sıralaması dile göre yapılır (Türkçe sıralamada Ç, Ğ, İ, Ö, Ş, Ü doğru konumda olmalı). Dart'ta yerel collation olmadığı için `core/data/name_collation.dart` kullanılır.
-- Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir.
+- Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir. `test/a11y/accessibility_test.dart` kurallar, kontrast (açık/koyu), %200 yazı ve geniş ekranlarda taşma için tüm yeni ekranlara eklenir.
+- Geniş ekran: genişlik ≥ 600 ve yataysa soru ekranları resim solda, metin/şıklar sağda (`core/ui/split_layout.dart`); büyük yazıda sayfa kayar (`core/ui/fill_or_scroll.dart`); metin ağırlıklı sayfalar `ReadableWidth` (720 dp). Ana menü ≥ 840 dp'de iki sütun; Keşfet'te bilgi kartı yanda.
 
 ---
 

@@ -8,6 +8,7 @@ import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/core/ui/app_logo.dart';
+import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/daily_service.dart';
 import 'package:globsi/features/settings/locale_provider.dart';
 import 'package:globsi/features/settings/theme_mode_provider.dart';
@@ -29,94 +30,96 @@ class SettingsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings)),
-      body: ListView(
-        children: [
-          ListTile(title: Text(l10n.settingsLanguage)),
-          RadioGroup<String?>(
-            groupValue: current,
-            onChanged: (code) =>
-                notifier.setLocale(code == null ? null : Locale(code)),
-            child: Column(
-              children: [
-                RadioListTile<String?>(
-                  value: null,
-                  title: Text(l10n.languageSystem),
-                ),
-                for (final MapEntry(:key, :value) in _languages.entries)
-                  RadioListTile<String?>(value: key, title: Text(value)),
+      body: ReadableWidth(
+        child: ListView(
+          children: [
+            ListTile(title: Text(l10n.settingsLanguage)),
+            RadioGroup<String?>(
+              groupValue: current,
+              onChanged: (code) =>
+                  notifier.setLocale(code == null ? null : Locale(code)),
+              child: Column(
+                children: [
+                  RadioListTile<String?>(
+                    value: null,
+                    title: Text(l10n.languageSystem),
+                  ),
+                  for (final MapEntry(:key, :value) in _languages.entries)
+                    RadioListTile<String?>(value: key, title: Text(value)),
+                ],
+              ),
+            ),
+            const Divider(),
+            ListTile(title: Text(l10n.settingsTheme)),
+            RadioGroup<ThemeMode>(
+              groupValue: themeMode,
+              onChanged: (mode) {
+                if (mode != null) {
+                  unawaited(
+                    ref.read(themeModeProvider.notifier).setThemeMode(mode),
+                  );
+                }
+              },
+              child: Column(
+                children: [
+                  RadioListTile<ThemeMode>(
+                    value: ThemeMode.system,
+                    title: Text(l10n.themeSystem),
+                  ),
+                  RadioListTile<ThemeMode>(
+                    value: ThemeMode.light,
+                    title: Text(l10n.themeLight),
+                  ),
+                  RadioListTile<ThemeMode>(
+                    value: ThemeMode.dark,
+                    title: Text(l10n.themeDark),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(),
+            ValueListenableBuilder(
+              valueListenable: ref
+                  .watch(adServiceProvider)
+                  .privacyOptionsRequired,
+              builder: (context, required, _) => required
+                  ? ListTile(
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: Text(l10n.settingsPrivacy),
+                      subtitle: Text(l10n.settingsPrivacyHint),
+                      onTap: () =>
+                          ref.read(adServiceProvider).showPrivacyOptions(),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            ListTile(
+              leading: const Icon(Icons.restart_alt),
+              title: Text(l10n.settingsResetStats),
+              subtitle: Text(l10n.settingsResetStatsHint),
+              onTap: () => _confirmReset(context, ref),
+            ),
+            const Divider(),
+            ListTile(title: Text(l10n.settingsAbout)),
+            ListTile(
+              leading: const Icon(Icons.policy_outlined),
+              title: Text(l10n.privacyPolicy),
+              onTap: () => context.push(Routes.privacy),
+            ),
+            AboutListTile(
+              icon: const Icon(Icons.info_outline),
+              applicationName: l10n.appTitle,
+              applicationVersion: appVersion,
+              applicationIcon: const AppLogo(),
+              applicationLegalese: appLegalese,
+              aboutBoxChildren: [
+                const SizedBox(height: 16),
+                Text(l10n.aboutDescription),
+                const SizedBox(height: 12),
+                Text(l10n.aboutDataSources),
               ],
             ),
-          ),
-          const Divider(),
-          ListTile(title: Text(l10n.settingsTheme)),
-          RadioGroup<ThemeMode>(
-            groupValue: themeMode,
-            onChanged: (mode) {
-              if (mode != null) {
-                unawaited(
-                  ref.read(themeModeProvider.notifier).setThemeMode(mode),
-                );
-              }
-            },
-            child: Column(
-              children: [
-                RadioListTile<ThemeMode>(
-                  value: ThemeMode.system,
-                  title: Text(l10n.themeSystem),
-                ),
-                RadioListTile<ThemeMode>(
-                  value: ThemeMode.light,
-                  title: Text(l10n.themeLight),
-                ),
-                RadioListTile<ThemeMode>(
-                  value: ThemeMode.dark,
-                  title: Text(l10n.themeDark),
-                ),
-              ],
-            ),
-          ),
-          const Divider(),
-          ValueListenableBuilder(
-            valueListenable: ref
-                .watch(adServiceProvider)
-                .privacyOptionsRequired,
-            builder: (context, required, _) => required
-                ? ListTile(
-                    leading: const Icon(Icons.privacy_tip_outlined),
-                    title: Text(l10n.settingsPrivacy),
-                    subtitle: Text(l10n.settingsPrivacyHint),
-                    onTap: () =>
-                        ref.read(adServiceProvider).showPrivacyOptions(),
-                  )
-                : const SizedBox.shrink(),
-          ),
-          ListTile(
-            leading: const Icon(Icons.restart_alt),
-            title: Text(l10n.settingsResetStats),
-            subtitle: Text(l10n.settingsResetStatsHint),
-            onTap: () => _confirmReset(context, ref),
-          ),
-          const Divider(),
-          ListTile(title: Text(l10n.settingsAbout)),
-          ListTile(
-            leading: const Icon(Icons.policy_outlined),
-            title: Text(l10n.privacyPolicy),
-            onTap: () => context.push(Routes.privacy),
-          ),
-          AboutListTile(
-            icon: const Icon(Icons.info_outline),
-            applicationName: l10n.appTitle,
-            applicationVersion: appVersion,
-            applicationIcon: const AppLogo(),
-            applicationLegalese: appLegalese,
-            aboutBoxChildren: [
-              const SizedBox(height: 16),
-              Text(l10n.aboutDescription),
-              const SizedBox(height: 12),
-              Text(l10n.aboutDataSources),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
