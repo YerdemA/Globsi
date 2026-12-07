@@ -5,13 +5,17 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-07_
 
 ## Önceki adım
-**Yayın hazırlığı** (2026-12-07): v1.1-dev → main birleştirildi, GitHub Pages kaynağı "GitHub Actions" yapıldı; web sürümü https://yerdema.github.io/Globsi/app/ adresinde yayında, gizlilik politikası adresi çalışıyor. Emülatörden TR/EN telefon (8'er) ve tablet (4'er) ekran görüntüleri alındı. İmzalı 1.1.0+2 AAB (gerçek reklam kimlikleriyle) ve semboller, mağaza metinleri, görseller, sürüm notları, uygulama içeriği form cevapları ve testçi davet metni yerel `play-store/` klasöründe (git dışı).
+**Play Console'a gönderim** (2026-12-07): AdMob AB onay mesajının yayında olduğu doğrulandı; gerçek telefonda gerçek reklam birimi ve AB onay formu denendi (`docs/ADS_TEST_CHECKLIST.md`). `app-ads.txt` için `YerdemA/yerdema.github.io` reposu açıldı (https://yerdema.github.io/app-ads.txt). `/Globsi/` kök sayfası eklendi (önceden 404). 1.1.0+2 kapalı test sürümü incelemeye gönderildi.
 
 ## Şu an
-Kodlanabilir işler bitti. Sıra Play Console'da: `play-store/README.md` adımları.
+Google incelemesi ve ardından kapalı test (en az 12 testçi, 14 gün).
 
 ## Sonraki adım
-Kapalı test sürecinden gelecek geri bildirimler.
+Kullanıcının istediği iki büyük iş (aşağıda "Gelecek işler"); kapalı test geri bildirimleriyle birlikte planlanacak. Önce mobil arayüz iyileştirmesi.
+
+## Gelecek işler (kullanıcı notu, 2026-12-07)
+1. **Mobil arayüz daha kullanışlı ve estetik olmalı.** Ekran ekran gözden geçirme, sorunları listeleme, tasarım önerisi; kullanıcıyla netleştirilecek.
+2. **Bire bir çevrimiçi yarışma.** CLAUDE.md'deki çevrimdışı/hesapsız/veri cihazdan çıkmaz ilkeleriyle ve gizlilik politikası/veri güvenliği formuyla çelişir; başlamadan önce kararlar gerekli: sunucu/altyapı (ör. Firebase), eşleştirme biçimi (arkadaş kodu mu, rastgele mi), hesap gerekip gerekmediği, maliyet, gizlilik politikası ve Play veri güvenliği formunun güncellenmesi.
 
 ## Notlar
 - material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
@@ -19,7 +23,7 @@ Kapalı test sürecinden gelecek geri bildirimler.
 - Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 
 ## Açık kararlar
-- Yok.
+- Bire bir çevrimiçi yarışmanın altyapısı ve kapsamı (Gelecek işler 2).
 
 ## Verilen kararlar
 - 2026-12-06 — Ekip Modu'nda oylama sözlü yapılır, uygulamaya yalnızca elenen kişi girilir.
