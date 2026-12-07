@@ -2,7 +2,7 @@
 
 Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her iş adımının sonunda güncellenir. "Şu an" bölümü "Önceki"ye kayar, "Sonraki" bölümü "Şu an" olur. Ayrıntılı plan `docs/ROADMAP.md` içindedir.
 
-_Son güncelleme: 2026-12-06_
+_Son güncelleme: 2026-12-07_
 
 ## Önceki adım
 **Yayın hazırlığı** (2026-12-07): v1.1-dev → main birleştirildi, GitHub Pages kaynağı "GitHub Actions" yapıldı; web sürümü https://yerdema.github.io/Globsi/app/ adresinde yayında, gizlilik politikası adresi çalışıyor. Emülatörden TR/EN telefon (8'er) ve tablet (4'er) ekran görüntüleri alındı. İmzalı 1.1.0+2 AAB (gerçek reklam kimlikleriyle) ve semboller, mağaza metinleri, görseller, sürüm notları, uygulama içeriği form cevapları ve testçi davet metni yerel `play-store/` klasöründe (git dışı).
@@ -36,7 +36,7 @@ Kapalı test sürecinden gelecek geri bildirimler.
 - Zorluk etiketlerini gözden geçirme (Aşama 11): kapalı testten gelen istatistiklerle; hangi ülkelerin çok karıştırıldığına bakılıp `difficulty` değerleri ayarlanmalı
 - Futbolcu listesine göz atma (Aşama 12): `assets/data/footballers.json` otomatik seçildi. Yanlış/uygunsuz isim görürsen Wikidata kimliğini (`id`) `tool/footballers_overrides.json` içindeki `exclude` listesine ekleyip `dart run tool/fetch_footballers.dart` çalıştır (ör. Arda Güler'in Wikidata etiketi bozuk olduğu için elendi; `add` ile eklenebilir)
 - Gerçek cihazda TalkBack ile bir tur oynama ve en büyük yazı boyutunda menüye göz atma; tablet veya yatay telefonda pratik ekranlarına bakma (Aşama 13)
-- **Aşama 15 — kapalı test (elle):** gerçek reklam ID'leri ve AB onay formuyla gerçek telefonda son deneme (`docs/ADS_TEST_CHECKLIST.md`); dahili test → kapalı test (en az 12 testçi, Google Grubu); 14 gün; üretim erişimi başvurusu. Yüklenecek dosyalar ve form cevapları hazır: `play-store/` (ekran görüntüleri emülatörden alındı, AAB 1.1.0+2 imzalı)
+- **Aşama 15 — kapalı test (elle):** (gerçek telefonda reklam ve AB onay denemesi 2026-12-07 yapıldı) dahili test → kapalı test (en az 12 testçi, Google Grubu); 14 gün; üretim erişimi başvurusu. Yüklenecek dosyalar ve form cevapları hazır: `play-store/` (ekran görüntüleri emülatörden alındı, AAB 1.1.0+2 imzalı)
 - Play Console: `play-store/README.md` sırasıyla (uygulama içeriği, mağaza girişi, kapalı test, AAB yükle, testçileri davet et). `symbols-1.1.0+2.zip` dosyasını güvenli bir yere yedekle
 - Web sürümünü dene (Aşama 16): https://yerdema.github.io/Globsi/app/ masaüstü Chrome'da (küre akıcı mı, tekerlek/klavye çalışıyor mu) ve iPhone Safari'de (Paylaş > Ana Ekrana Ekle, uçak modunda açılıyor mu); gizlilik politikası adresi hâlâ açılıyor mu
 - Profil modunda ölçüm (Aşama 14): `flutter run --profile` ile orta segment telefonda açılış süresi ve küre sürüklemede 60 fps korunuyor mu? DevTools > Performance
