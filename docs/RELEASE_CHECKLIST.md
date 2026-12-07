@@ -3,8 +3,9 @@
 Kod tarafı hazır. Aşağıdakiler hesap, anahtar ya da karar gerektirdiği için
 elle yapılır. Sıra önemli: 1–6 Play Console'dan önce.
 
-Durum (2026-10-30): 1–4 tamam (4'te reklam birimleri oluşturuldu). 6'da AAB
-gerçek kimliklerle derlendi, gerçek telefonda deneme açık. 5 ve B bölümü açık.
+Durum (2026-12-07): 1–5 tamam (5: AB onay mesajı 2026-10-30 yayınlandı, gizlilik
+politikası adresi doğru). 6'da AAB
+gerçek kimliklerle derlendi, gerçek telefonda deneme açık. B bölümü sürüyor.
 
 ## A. Play Console'dan önce
 

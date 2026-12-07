@@ -25,7 +25,7 @@ sayacını sıfırlamak için: `adb shell pm clear com.yerdema.globsi`.
 | 3d | En az 5 tur ve 10 dakika arayla | Birim testleri (sınır değerleri dahil). Elle: bayraksız çalıştırmada 3. oturum / 3. turda `allowed=false` | ✅ |
 | 4 | Reklam yüklenemezse akış bekletilmez/bozulmaz | Wi-Fi ve mobil veri kapalıyken uygulama açıldı, banner alanı boş kaldı (yer kaplamadı), tur ve özet sorunsuz. Otomatik: her çağrıda hata fırlatan sahte servisle tam tur + "Tekrar oyna" | ✅ |
 | 5 | Debug'da test ID'leri, gerçek ID'ler koda yazılmaz | `AdConfig`: debug/profile her zaman test birimi; release `--dart-define`'dan okur, yoksa reklam kapalı. App ID `-PADMOB_APP_ID` ile | ✅ |
-| 6 | AB/İngiltere için UMP formu, Ayarlar'da "Gizlilik seçenekleri" | Kod hazır (`GoogleAdService.initialize`, Ayarlar'da yalnızca gerekliyse görünen satır). **Form, AdMob'da gerçek uygulama ve "Privacy & messaging" mesajı yayınlanınca test edilmeli:** `flutter run --dart-define=UMP_DEBUG_EEA=true` | ⏳ AdMob kaydı bekliyor |
+| 6 | AB/İngiltere için UMP formu, Ayarlar'da "Gizlilik seçenekleri" | Kod hazır (`GoogleAdService.initialize`, Ayarlar'da yalnızca gerekliyse görünen satır). **Form, AdMob'da gerçek uygulama ve "Privacy & messaging" mesajı yayınlanınca test edilmeli:** `flutter run --dart-define=UMP_DEBUG_EEA=true` | ⏳ Mesaj AdMob'da yayında (2026-10-30); cihazda deneme bekliyor |
 | 7 | Çocuklara yönelik değil; içerik PG | `RequestConfiguration(maxAdContentRating: PG)`; `tagForChildDirectedTreatment` kullanılmıyor | ✅ |
 
 ## Yayından önce gerçek ID'lerle tekrar
