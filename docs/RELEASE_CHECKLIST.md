@@ -5,7 +5,7 @@ elle yapılır. Sıra önemli: 1–6 Play Console'dan önce.
 
 Durum (2026-12-07): 1–5 tamam (5: AB onay mesajı 2026-10-30 yayınlandı, gizlilik
 politikası adresi doğru). 6'da AAB
-gerçek kimliklerle derlendi, gerçek telefonda deneme açık. B bölümü sürüyor.
+gerçek kimliklerle derlendi, gerçek telefonda denendi (2026-12-07). B bölümü sürüyor.
 
 ## A. Play Console'dan önce
 
