@@ -18,6 +18,7 @@ class GlobeColors {
     required this.highlightBorder,
     required this.related,
     required this.relatedBorder,
+    required this.hintOutline,
     required this.labelText,
     required this.labelHalo,
   });
@@ -42,6 +43,7 @@ class GlobeColors {
     highlightBorder: Color(0xFFB45309),
     related: Color(0xFF4DB6AC),
     relatedBorder: Color(0xFF00695C),
+    hintOutline: Color(0xFFB45309),
     labelText: Color(0xFF141B33),
     labelHalo: Color(0xD9FFFFFF),
   );
@@ -63,6 +65,7 @@ class GlobeColors {
     highlightBorder: Color(0xFFFFE0B2),
     related: Color(0xFF26A69A),
     relatedBorder: Color(0xFFB2DFDB),
+    hintOutline: Color(0xFFFFC857),
     labelText: Color(0xFFFFFFFF),
     labelHalo: Color(0xB3000000),
   );
@@ -81,6 +84,9 @@ class GlobeColors {
   /// Countries shown together with the highlighted one (e.g. neighbours).
   final Color related;
   final Color relatedBorder;
+
+  /// Outline of a group of countries (e.g. the continent hint).
+  final Color hintOutline;
   final Color labelText;
   final Color labelHalo;
 }
@@ -96,6 +102,7 @@ class GlobePainter extends CustomPainter {
     this.selectedId,
     this.selectedMarker,
     this.relatedIds = const {},
+    this.outlineIds = const {},
     this.labels,
   }) : super(repaint: controller);
 
@@ -110,6 +117,9 @@ class GlobePainter extends CustomPainter {
 
   /// Countries drawn in the [GlobeColors.related] color.
   final Set<String> relatedIds;
+
+  /// Countries whose shared outer edge is drawn as one outline.
+  final Set<String> outlineIds;
   final GlobeLabels? labels;
 
   static const double _markerRadius = 16;
@@ -123,6 +133,7 @@ class GlobePainter extends CustomPainter {
       size,
       selectedId,
       relatedIds: relatedIds,
+      outlineIds: outlineIds,
     );
     final layout = frame.layout;
     final rim = Rect.fromCircle(center: layout.center, radius: layout.radius);
@@ -175,6 +186,15 @@ class GlobePainter extends CustomPainter {
         );
     }
 
+    if (frame.outline case final outline?) {
+      canvas.drawPath(
+        outline,
+        stroke
+          ..color = colors.hintOutline
+          ..strokeWidth = 2.5,
+      );
+    }
+
     if (frame.selected case final selected?) {
       canvas
         ..drawPath(selected, fill..color = colors.highlight)
@@ -223,6 +243,7 @@ class GlobePainter extends CustomPainter {
       old.selectedId != selectedId ||
       old.selectedMarker != selectedMarker ||
       !setEquals(old.relatedIds, relatedIds) ||
+      !setEquals(old.outlineIds, outlineIds) ||
       old.labels != labels ||
       old.controller != controller;
 }

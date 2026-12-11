@@ -312,6 +312,40 @@ Hedef: GitHub Pages üzerinden ücretsiz, iOS Safari'de ana ekrana eklenebilen (
 
 ---
 
+## Aşama 17 — Haritada bul: ipucu ve gizli seçim (istek: 2026-12-11)
+- [x] Cevaplamadan önce dokunulan ülkenin adı yazılmaz ("Ülke seçildi" yazar); ad cevaptan sonra, yanlışsa gösterilir.
+- [x] Her soruda **Kıtayı göster** ipucu: doğru ülkenin kıtası kürede tek bir dış çizgiyle çerçevelenir (kıyılar + kıta dışına bakan kara sınırları; `GlobeView.outlineIds`), küre kıtanın ortasına döner (`core/geo/mean_direction.dart`). İpucu puanı etkilemez, sonraki soruda sıfırlanır.
+
+> Durum (2026-12-12): Tamam. Gerçek telefonda çizginin kalınlığı ve rengi (açık temada koyu turuncu, koyuda kehribar) gözden geçirilmeli.
+
+---
+
+## Aşama 18 — Ses efektleri (istek: 2026-12-11)
+Karar (2026-12-11): sesler kendi aracımızla sentezlenir (lisans derdi yok), varsayılan **açık**, Ayarlar'dan kapatılabilir.
+- [ ] `tool/build_sounds.dart`: kısa sesleri (açılış jingle'ı, dokunma tıkı, doğru, yanlış, tur sonu, rozet) saf Dart ile sentezleyip `assets/sounds/*.wav` (veya daha küçükse ogg) olarak yazar. Toplam hedef ≤ 60 KB.
+- [ ] Küçük bir ses paketi (adayı: `audioplayers`; APK'ya etkisi ölçülür, gerekirse daha hafif bir seçenek) ve `core/sound/sound_service.dart` (Riverpod; ayar kapalıysa hiçbir şey çalmaz, ses yüklenemezse akış bozulmaz).
+- [ ] Çalma noktaları: açılış animasyonu, şık/düğme dokunuşları, doğru/yanlış, tur özeti, yeni rozet, küre dokunuşu (ülke seçimi).
+- [ ] Ayarlar: "Ses efektleri" anahtarı (`shared_preferences`), sistem sesi kapalıysa da sessiz.
+- [ ] Web: aynı servis; tarayıcı ilk dokunuştan önce ses çalmaz, açılış sesi web'de atlanır.
+- [ ] Testler: ayar kapalıyken çalma çağrısı yapılmaz; sentez aracının çıktısı belirli (aynı girdi → aynı bayt).
+
+**Kabul:** Sesler kısa ve rahatsız etmiyor, kapatılabiliyor, APK en fazla ~0,5 MB büyüyor.
+
+---
+
+## Aşama 19 — YKS/KPSS Türkiye coğrafyası (istek: 2026-12-11)
+Karar (2026-12-11): önce **Türkiye**; üç soru biçimi de: haritada işaretli yer + 4 şık, metin soru + 4 şık, haritada bul.
+- [ ] Veri: Türkiye il sınırları (Natural Earth admin-1 1:10m, kamu malı) → `assets/geo/turkey.geo.bin`; 7 coğrafi bölge illerden türetilir. Sadeleştirme mevcut topolojik hatla, hedef ≤ 300 KB.
+- [ ] Türkiye haritası çizimi: küre yerine düz harita (aynı `CustomPainter` yaklaşımı, eşdikdörtgen/Lambert izdüşüm), yakınlaştırma ve dokunarak il seçme.
+- [ ] Konu veri setleri (`assets/data/tr_geo/*.json`, kaynaklı ve elle gözden geçirilmiş): iklim tipleri ve bölgeleri, yıllık yağış (en çok/en az yağış alan yerler), tarım ürünleri (fındık, çay, pamuk, zeytin, tütün, şeker pancarı, kayısı…) ve yetiştiği iller/bölgeler, boğazlar ve kanallar, göller (oluşum tipleriyle), dağlar, ovalar, akarsular, madenler ve enerji santralleri. Noktasal ögeler (boğaz, göl, baraj) koordinatla, alansal ögeler il listesiyle tutulur.
+- [ ] Mod motoru: mevcut `QuestionGenerator`/`RoundState` yapısına "konu" havuzu; şık üretimi aynı kategoriden (ör. başka bir ürün, başka bir göl).
+- [ ] Ana menüde yeni bölüm "Sınava hazırlık" ve konu seçici; istatistik ve akıllı tekrar konu başına.
+- [ ] Dünya konuları (dünya iklim tipleri, önemli boğaz ve kanallar) ikinci adımda, mevcut küre üzerinde.
+
+**Kabul:** Her konu için en az 20 soru üretilebiliyor, veriler kaynaklı ve `ATTRIBUTIONS.md`'de, Türkiye haritası orta segment cihazda akıcı.
+
+---
+
 ## Uzun vadeli fikir havuzu
 - iOS mağaza sürümü (web sürümünün ilgisine göre)
 - Reklamsız sürüm için tek seferlik satın alma

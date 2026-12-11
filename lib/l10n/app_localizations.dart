@@ -1151,8 +1151,20 @@ abstract class AppLocalizations {
   /// No description provided for @findPicked.
   ///
   /// In tr, this message translates to:
-  /// **'Seçimin: {name}'**
-  String findPicked(String name);
+  /// **'Ülke seçildi. Onayla ya da başka bir ülkeye dokun'**
+  String get findPicked;
+
+  /// No description provided for @findHintContinent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıtayı göster'**
+  String get findHintContinent;
+
+  /// No description provided for @findHintShown.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu: {continent} (çerçeveli)'**
+  String findHintShown(String continent);
 
   /// No description provided for @findWrong.
   ///

@@ -2,16 +2,16 @@
 
 Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her iş adımının sonunda güncellenir. "Şu an" bölümü "Önceki"ye kayar, "Sonraki" bölümü "Şu an" olur. Ayrıntılı plan `docs/ROADMAP.md` içindedir.
 
-_Son güncelleme: 2026-12-07_
+_Son güncelleme: 2026-12-12_
 
 ## Önceki adım
-**Play Console'a gönderim** (2026-12-07): AdMob AB onay mesajının yayında olduğu doğrulandı; gerçek telefonda gerçek reklam birimi ve AB onay formu denendi (`docs/ADS_TEST_CHECKLIST.md`). `app-ads.txt` için `YerdemA/yerdema.github.io` reposu açıldı (https://yerdema.github.io/app-ads.txt). `/Globsi/` kök sayfası eklendi (önceden 404). 1.1.0+2 kapalı test sürümü incelemeye gönderildi.
+**Play Console'a gönderim** (2026-12-07): 1.1.0+2 kapalı test sürümü incelemeye gönderildi; gerçek reklam ve AB onay formu denendi.
 
 ## Şu an
-Google incelemesi ve ardından kapalı test (en az 12 testçi, 14 gün).
+**Aşama 17 tamam** (2026-12-12): Haritada bul modunda seçilen ülkenin adı cevaptan önce yazılmıyor; her soruda "Kıtayı göster" ipucu kıtayı kürede çerçeveliyor. Paralelde Google incelemesi ve kapalı test sürüyor.
 
 ## Sonraki adım
-Kullanıcının istediği iki büyük iş (aşağıda "Gelecek işler"); kapalı test geri bildirimleriyle birlikte planlanacak. Önce mobil arayüz iyileştirmesi.
+**Aşama 18 — Ses efektleri** (sentezlenmiş sesler, varsayılan açık), ardından **Aşama 19 — YKS/KPSS Türkiye coğrafyası** (ROADMAP'te ayrıntılı).
 
 ## Gelecek işler (kullanıcı notu, 2026-12-07)
 1. **Mobil arayüz daha kullanışlı ve estetik olmalı.** Ekran ekran gözden geçirme, sorunları listeleme, tasarım önerisi; kullanıcıyla netleştirilecek.
@@ -26,6 +26,8 @@ Kullanıcının istediği iki büyük iş (aşağıda "Gelecek işler"); kapalı
 - Bire bir çevrimiçi yarışmanın altyapısı ve kapsamı (Gelecek işler 2).
 
 ## Verilen kararlar
+- 2026-12-11 — Ses efektleri kendi aracımızla sentezlenir, varsayılan açık, Ayarlar'dan kapatılır.
+- 2026-12-11 — YKS/KPSS modları önce Türkiye haritasıyla; soru biçimleri: haritada işaretli yer + şık, metin soru + şık, haritada bul.
 - 2026-12-06 — Ekip Modu'nda oylama sözlü yapılır, uygulamaya yalnızca elenen kişi girilir.
 - 2026-12-06 — Elenen Ajan ülkeyi arama listesinden tahmin eder; bilirse Ajan kazanır.
 - 2026-12-06 — Ekip Modu'nda eleme turunda pas hakkı var; oy eşitliği de pas sayılır.

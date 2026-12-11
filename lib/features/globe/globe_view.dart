@@ -22,6 +22,7 @@ class GlobeView extends StatefulWidget {
     this.selectedId,
     this.selectedMarker,
     this.relatedIds = const {},
+    this.outlineIds = const {},
     this.labels,
     this.onCountryTap,
     this.interactive = true,
@@ -38,6 +39,9 @@ class GlobeView extends StatefulWidget {
 
   /// Countries shown with the selected one in a second color.
   final Set<String> relatedIds;
+
+  /// Countries outlined together as one group (e.g. a continent hint).
+  final Set<String> outlineIds;
 
   /// Country names; left out in map practice, where they would give away the
   /// answer.
@@ -128,6 +132,7 @@ class _GlobeViewState extends State<GlobeView> {
         selectedId: widget.selectedId,
         selectedMarker: widget.selectedMarker,
         relatedIds: widget.relatedIds,
+        outlineIds: widget.outlineIds,
         labels: widget.labels,
       ),
     );

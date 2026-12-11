@@ -646,8 +646,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findHint => 'Tap the country, then confirm';
 
   @override
-  String findPicked(String name) {
-    return 'Your pick: $name';
+  String get findPicked => 'Country picked. Confirm, or tap another one';
+
+  @override
+  String get findHintContinent => 'Show the continent';
+
+  @override
+  String findHintShown(String continent) {
+    return 'Hint: $continent (outlined)';
   }
 
   @override

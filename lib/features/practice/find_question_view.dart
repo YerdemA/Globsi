@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_camera.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/geo/mean_direction.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/core/ui/split_layout.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
@@ -15,7 +17,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Find on the map: a country is named and the user taps it on the globe,
 /// then confirms. Afterwards the globe turns to the right country; a wrong
-/// pick stays shown in the second color. No ads here (§8).
+/// pick stays shown in the second color. The picked country is not named
+/// before answering (that would give it away). A hint button outlines the
+/// answer's continent. No ads here (§8).
 class FindQuestionView extends StatefulWidget {
   const new({
     required this.state,
@@ -47,6 +51,9 @@ class _FindQuestionViewState extends State<FindQuestionView>
   late Map<String, Country> _byId = _index(widget.countries);
   Country? _picked;
 
+  /// Countries of the answer's continent once the hint is used.
+  Set<String> _hintIds = const {};
+
   static Map<String, Country> _index(List<Country> countries) => {
     for (final c in countries) c.id: c,
   };
@@ -59,8 +66,9 @@ class _FindQuestionViewState extends State<FindQuestionView>
     }
     final state = widget.state;
     if (old.state.index != state.index) {
-      // A new question: clear the pick and zoom back out.
+      // A new question: clear the pick and hint and zoom back out.
       _picked = null;
+      _hintIds = const {};
       unawaited(
         _controller.animateTo(
           GlobeCamera(
@@ -92,6 +100,25 @@ class _FindQuestionViewState extends State<FindQuestionView>
     if (widget.state.isAnswered) return;
     final country = id == null ? null : _byId[id];
     if (country != null) setState(() => _picked = country);
+  }
+
+  void _showContinent() {
+    final continent = widget.state.current.answer.continent;
+    final members = [
+      for (final c in widget.countries)
+        if (c.continent == continent) c,
+    ];
+    setState(() => _hintIds = {for (final c in members) c.id});
+    final center = meanDirection([
+      for (final c in members) (lat: c.centroidLat, lon: c.centroidLon),
+    ]);
+    if (center != null) {
+      unawaited(
+        _controller.animateTo(
+          GlobeCamera(centerLat: center.lat, centerLon: center.lon),
+        ),
+      );
+    }
   }
 
   void _zoom(double factor) => unawaited(
@@ -183,6 +210,7 @@ class _FindQuestionViewState extends State<FindQuestionView>
                   ? (lat: highlighted.centroidLat, lon: highlighted.centroidLon)
                   : null,
               relatedIds: {?wrong?.id},
+              outlineIds: _hintIds,
               onCountryTap: _onTap,
             ),
           ),
@@ -218,12 +246,27 @@ class _FindQuestionViewState extends State<FindQuestionView>
           children: [
             if (choice == null) ...[
               Text(
-                _picked == null
-                    ? l10n.findHint
-                    : l10n.findPicked(_picked!.name.resolve(language)),
+                _picked == null ? l10n.findHint : l10n.findPicked,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleMedium,
               ),
+              if (_hintIds.isEmpty)
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  onPressed: _showContinent,
+                  icon: const Icon(Icons.lightbulb_outline),
+                  label: Text(l10n.findHintContinent),
+                )
+              else
+                Text(
+                  l10n.findHintShown(answer.continent.label(l10n)),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               FilledButton(
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(56),

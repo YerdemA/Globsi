@@ -199,9 +199,26 @@ void main() {
     await tester.pump();
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
 
+    // The continent hint outlines every country of the answer's continent.
+    expect(globe.outlineIds, isEmpty);
+    await tester.tap(find.text('Show the continent'));
+    await tester.pumpAndSettle();
+    final hinted = tester.widget<GlobeView>(find.byType(GlobeView)).outlineIds;
+    expect(hinted, contains(answer.id));
+    expect(hinted, {
+      for (final c in catalog.countries)
+        if (c.continent == answer.continent) c.id,
+    });
+    expect(find.text('Show the continent'), findsNothing);
+
     globe.onCountryTap!(wrong.id);
     await tester.pump();
-    expect(find.text('Your pick: ${wrong.name.en}'), findsOneWidget);
+    // The pick is not named before answering: that would give it away.
+    expect(find.textContaining(wrong.name.en), findsNothing);
+    expect(
+      find.text('Country picked. Confirm, or tap another one'),
+      findsOneWidget,
+    );
     await tester.tap(confirm);
     await tester.pumpAndSettle();
     expect(find.text('Wrong. You picked ${wrong.name.en}.'), findsOneWidget);
@@ -220,6 +237,12 @@ void main() {
         .state
         .current
         .answer;
+    // The hint is reset for the next question.
+    expect(
+      tester.widget<GlobeView>(find.byType(GlobeView)).outlineIds,
+      isEmpty,
+    );
+    expect(find.text('Show the continent'), findsOneWidget);
     tester.widget<GlobeView>(find.byType(GlobeView)).onCountryTap!(next.id);
     await tester.pump();
     await tester.tap(confirm);

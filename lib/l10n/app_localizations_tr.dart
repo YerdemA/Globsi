@@ -620,8 +620,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get findHint => 'Ülkeye dokun, sonra onayla';
 
   @override
-  String findPicked(String name) {
-    return 'Seçimin: $name';
+  String get findPicked => 'Ülke seçildi. Onayla ya da başka bir ülkeye dokun';
+
+  @override
+  String get findHintContinent => 'Kıtayı göster';
+
+  @override
+  String findHintShown(String continent) {
+    return 'İpucu: $continent (çerçeveli)';
   }
 
   @override

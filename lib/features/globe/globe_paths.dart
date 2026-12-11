@@ -42,6 +42,7 @@ class GlobeFrame {
     required this.coasts,
     required this.selected,
     this.related,
+    this.outline,
   });
 
   final GlobeLayout layout;
@@ -55,6 +56,9 @@ class GlobeFrame {
 
   /// Countries shown with the selected one; `null` when there are none.
   final Path? related;
+
+  /// Outer edge of the outlined group; `null` when there is none.
+  final Path? outline;
 }
 
 /// Builds [GlobeFrame]s and reuses the last one while the camera, size and
@@ -69,6 +73,7 @@ class GlobePathCache {
     Size size,
     String? selectedId, {
     Set<String> relatedIds = const {},
+    Set<String> outlineIds = const {},
   }) {
     final key = (
       geometry,
@@ -78,11 +83,19 @@ class GlobePathCache {
       size,
       selectedId,
       (relatedIds.toList()..sort()).join(','),
+      (outlineIds.toList()..sort()).join(','),
     );
     final cached = _frame;
     if (cached != null && key == _key) return cached;
     _key = key;
-    return _frame = _build(geometry, camera, size, selectedId, relatedIds);
+    return _frame = _build(
+      geometry,
+      camera,
+      size,
+      selectedId,
+      relatedIds,
+      outlineIds,
+    );
   }
 
   static GlobeFrame _build(
@@ -91,6 +104,7 @@ class GlobePathCache {
     Size size,
     String? selectedId,
     Set<String> relatedIds,
+    Set<String> outlineIds,
   ) {
     final layout = GlobeLayout(size, camera.zoom);
     final projection = camera.projection;
@@ -137,12 +151,27 @@ class GlobePathCache {
     final coasts = Path();
     final landSink = _ScreenSink(landBorders, layout);
     final coastSink = _ScreenSink(coasts, layout);
+    final outlined = outlineIds.isEmpty
+        ? const <int>{}
+        : {for (final id in outlineIds) ?geometry.data.indexOf(id)};
+    Path? outline;
     for (final border in geometry.borders) {
       if (!border.cap.isVisible(projection, viewAngle)) continue;
+      final source = border.source;
       clipper.polyline(
         border.levels[lod],
-        border.source.kind == BorderKind.land ? landSink : coastSink,
+        source.kind == BorderKind.land ? landSink : coastSink,
       );
+      // The group's edge: coasts of its members and land borders with
+      // exactly one side inside.
+      if (outlined.isNotEmpty &&
+          outlined.contains(source.featureA) !=
+              (source.featureB != null && outlined.contains(source.featureB))) {
+        clipper.polyline(
+          border.levels[lod],
+          _ScreenSink(outline ??= Path(), layout),
+        );
+      }
     }
 
     return GlobeFrame(
@@ -153,6 +182,7 @@ class GlobePathCache {
       coasts: coasts,
       selected: selected,
       related: related,
+      outline: outline,
     );
   }
 }
