@@ -23,6 +23,7 @@ class GlobeView extends StatefulWidget {
     this.selectedMarker,
     this.relatedIds = const {},
     this.outlineIds = const {},
+    this.backdrop,
     this.labels,
     this.onCountryTap,
     this.interactive = true,
@@ -42,6 +43,10 @@ class GlobeView extends StatefulWidget {
 
   /// Countries outlined together as one group (e.g. a continent hint).
   final Set<String> outlineIds;
+
+  /// Map drawn under [geometry], not tappable (e.g. the world around
+  /// Turkey). Keep one instance per screen: it holds a path cache.
+  final GlobeBackdrop? backdrop;
 
   /// Country names; left out in map practice, where they would give away the
   /// answer.
@@ -133,6 +138,7 @@ class _GlobeViewState extends State<GlobeView> {
         selectedMarker: widget.selectedMarker,
         relatedIds: widget.relatedIds,
         outlineIds: widget.outlineIds,
+        backdrop: widget.backdrop,
         labels: widget.labels,
       ),
     );

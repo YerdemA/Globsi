@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-12_
 
 ## Önceki adım
-**Aşama 17** (2026-12-12): Haritada bul'da seçilen ülke cevaptan önce adlandırılmıyor; "Kıtayı göster" ipucu kıtayı kürede çerçeveliyor.
+**Aşama 18** (2026-12-12): Sentezlenmiş ses efektleri, Ayarlar'da anahtar.
 
 ## Şu an
-**Aşama 18 tamam** (2026-12-12): Sentezlenmiş ses efektleri (açılış, dokunma, doğru/yanlış, tur sonu, rozet), paket eklenmeden (Android `SoundPool`, web Web Audio). Ayarlar'da "Ses efektleri" anahtarı, varsayılan açık. arm64 APK 22,0 MB (önce 21,9), web derlemesi çalışıyor.
+**Aşama 19, ilk parça** (2026-12-12): Türkiye haritası (81 il, plaka, bölge) ve YKS/KPSS Coğrafya modu: iller, tarım ürünleri, iklim tipleri, göller, dağlar, boğaz/körfezler ve genel bilgi soruları; haritada bil, haritada bul ve şıklı sorular.
 
 ## Sonraki adım
-**Aşama 19 — YKS/KPSS Türkiye coğrafyası**: önce veri (Türkiye il sınırları, Natural Earth admin-1 1:10m; ham veri indirilmeli) ve düz Türkiye haritası çizimi.
+Göllerin haritada su olarak çizilmesi (Natural Earth 1:10m lakes), ardından YKS istatistiği ve yeni konular (ROADMAP Aşama 19 açık maddeleri).
 
 ## Gelecek işler (kullanıcı notu, 2026-12-07)
 1. **Mobil arayüz daha kullanışlı ve estetik olmalı.** Ekran ekran gözden geçirme, sorunları listeleme, tasarım önerisi; kullanıcıyla netleştirilecek.
@@ -37,6 +37,7 @@ _Son güncelleme: 2026-12-12_
 - İzin gerektiren işler ve elle yapılması gerekenler aşağıdaki listeye yazılır ve sonraya bırakılır.
 
 ## Kullanıcıdan beklenenler (izin / elle)
+- **YKS/KPSS içeriğini gözden geçirme** (Aşama 19): `assets/data/tr/exam.json` ders kitabı bilgilerinden elle yazıldı. Özellikle göl oluşum türleri (Eğirdir/Beyşehir tektonik, Abant heyelan set olarak yazıldı; bazı kitaplarda farklı), tarım ürünlerinin bölgeleri (tütün Ege) ve genel bilgi sorularına bir öğretmen veya güncel kaynakla bakılmalı. Yanlış görünen bir şey olursa bana söylemen yeterli.
 - Ses efektlerini gerçek telefonda dinleme (Aşama 18): sesler hoş mu, yüksek mi, açılış sesi animasyonla uyumlu mu? Sessiz modda çalmadığını kontrol et. Değiştirmek için `tool/build_sounds.dart`.
 - Haritada bul'daki kıta çerçevesinin rengi/kalınlığı telefonda yeterince belirgin mi? (Aşama 17)
 - Gerçek telefonda kontrol: iki parmakla yakınlaştırma parmakların arasındaki noktaya göre doğal hissettiriyor mu? (Aşama 8)

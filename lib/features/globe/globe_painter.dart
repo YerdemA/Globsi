@@ -91,6 +91,17 @@ class GlobeColors {
   final Color labelHalo;
 }
 
+/// A second map drawn under the main one (see [GlobePainter.backdrop]).
+class GlobeBackdrop {
+  new(this.geometry, {this.skipIds = const {}});
+
+  final GlobeGeometry geometry;
+  final Set<String> skipIds;
+
+  /// Paths of the last frame, reused while the camera is still.
+  final cache = GlobePathCache();
+}
+
 /// Draws the globe for [controller]'s camera. Repaints whenever the camera
 /// moves; paths are reused from [cache] when nothing changed.
 class GlobePainter extends CustomPainter {
@@ -103,6 +114,7 @@ class GlobePainter extends CustomPainter {
     this.selectedMarker,
     this.relatedIds = const {},
     this.outlineIds = const {},
+    this.backdrop,
     this.labels,
   }) : super(repaint: controller);
 
@@ -120,6 +132,10 @@ class GlobePainter extends CustomPainter {
 
   /// Countries whose shared outer edge is drawn as one outline.
   final Set<String> outlineIds;
+
+  /// Map drawn under [geometry] in a single land color, e.g. the world
+  /// around Turkey's provinces; its [GlobeBackdrop.skipIds] are left out.
+  final GlobeBackdrop? backdrop;
   final GlobeLabels? labels;
 
   static const double _markerRadius = 16;
@@ -152,16 +168,42 @@ class GlobePainter extends CustomPainter {
       );
 
     final fill = Paint()..style = PaintingStyle.fill;
-    for (final (i, path) in frame.fills.indexed) {
-      canvas.drawPath(path, fill..color = colors.land[i % colors.land.length]);
-    }
-    canvas.drawPath(frame.otherLand, fill..color = colors.otherLand);
-
     final stroke = Paint()
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
+    if (backdrop case final backdrop?) {
+      final under = backdrop.cache.frameFor(
+        backdrop.geometry,
+        camera,
+        size,
+        null,
+        skipIds: backdrop.skipIds,
+      );
+      fill.color = colors.otherLand;
+      for (final path in under.fills) {
+        canvas.drawPath(path, fill);
+      }
+      canvas
+        ..drawPath(under.otherLand, fill)
+        ..drawPath(
+          under.coasts,
+          stroke
+            ..color = colors.coast
+            ..strokeWidth = 0.7,
+        )
+        ..drawPath(
+          under.landBorders,
+          stroke
+            ..color = colors.landBorder
+            ..strokeWidth = 0.8,
+        );
+    }
+    for (final (i, path) in frame.fills.indexed) {
+      canvas.drawPath(path, fill..color = colors.land[i % colors.land.length]);
+    }
     canvas
+      ..drawPath(frame.otherLand, fill..color = colors.otherLand)
       ..drawPath(
         frame.coasts,
         stroke
@@ -244,6 +286,7 @@ class GlobePainter extends CustomPainter {
       old.selectedMarker != selectedMarker ||
       !setEquals(old.relatedIds, relatedIds) ||
       !setEquals(old.outlineIds, outlineIds) ||
+      old.backdrop != backdrop ||
       old.labels != labels ||
       old.controller != controller;
 }

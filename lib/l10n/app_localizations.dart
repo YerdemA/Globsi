@@ -1489,6 +1489,150 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ülke bulmak için arama düğmesini kullanın'**
   String get globeSemanticsHint;
+
+  /// No description provided for @menuSectionExam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınava Hazırlık'**
+  String get menuSectionExam;
+
+  /// No description provided for @menuTurkeyMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye Haritası'**
+  String get menuTurkeyMap;
+
+  /// No description provided for @menuTurkeyMapSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İller, plakalar ve bölgeler'**
+  String get menuTurkeyMapSubtitle;
+
+  /// No description provided for @turkeyRecenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye\'yi ortala'**
+  String get turkeyRecenter;
+
+  /// No description provided for @turkeyExploreHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ile dokun: adı, plakası ve bölgesi görünür'**
+  String get turkeyExploreHint;
+
+  /// No description provided for @provinceDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plaka {plate} · {region} Bölgesi'**
+  String provinceDetails(int plate, String region);
+
+  /// No description provided for @regionMarmara.
+  ///
+  /// In tr, this message translates to:
+  /// **'Marmara'**
+  String get regionMarmara;
+
+  /// No description provided for @regionAegean.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ege'**
+  String get regionAegean;
+
+  /// No description provided for @regionMediterranean.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akdeniz'**
+  String get regionMediterranean;
+
+  /// No description provided for @regionCentralAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'İç Anadolu'**
+  String get regionCentralAnatolia;
+
+  /// No description provided for @regionBlackSea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karadeniz'**
+  String get regionBlackSea;
+
+  /// No description provided for @regionEasternAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğu Anadolu'**
+  String get regionEasternAnatolia;
+
+  /// No description provided for @regionSoutheasternAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güneydoğu Anadolu'**
+  String get regionSoutheasternAnatolia;
+
+  /// No description provided for @menuExam.
+  ///
+  /// In tr, this message translates to:
+  /// **'YKS/KPSS Coğrafya'**
+  String get menuExam;
+
+  /// No description provided for @menuExamSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İller, iklim, tarım, göller, dağlar'**
+  String get menuExamSubtitle;
+
+  /// No description provided for @examIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye coğrafyasından 10 soru: haritada gösterilen yeri bil, haritada bul ya da şıklardan seç.'**
+  String get examIntro;
+
+  /// No description provided for @examTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konular'**
+  String get examTopics;
+
+  /// No description provided for @examSelectAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü seç'**
+  String get examSelectAll;
+
+  /// No description provided for @examSelectNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get examSelectNone;
+
+  /// No description provided for @examPickTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir konu seç'**
+  String get examPickTopic;
+
+  /// No description provided for @examFindHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada bir ile dokun, sonra onayla'**
+  String get examFindHint;
+
+  /// No description provided for @examPicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'İl seçildi. Onayla ya da başka bir ile dokun'**
+  String get examPicked;
+
+  /// No description provided for @examAnswerWas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru cevap: {answer}'**
+  String examAnswerWas(String answer);
+
+  /// No description provided for @examChangeTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuları değiştir'**
+  String get examChangeTopics;
 }
 
 class _AppLocalizationsDelegate

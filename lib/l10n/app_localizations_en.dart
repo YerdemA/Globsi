@@ -874,4 +874,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get globeSemanticsHint => 'Use the search button to find a country';
+
+  @override
+  String get menuSectionExam => 'Exam Prep (Türkiye)';
+
+  @override
+  String get menuTurkeyMap => 'Map of Türkiye';
+
+  @override
+  String get menuTurkeyMapSubtitle => 'Provinces, plate numbers and regions';
+
+  @override
+  String get turkeyRecenter => 'Center on Türkiye';
+
+  @override
+  String get turkeyExploreHint =>
+      'Tap a province to see its name, plate number and region';
+
+  @override
+  String provinceDetails(int plate, String region) {
+    return 'Plate $plate · $region Region';
+  }
+
+  @override
+  String get regionMarmara => 'Marmara';
+
+  @override
+  String get regionAegean => 'Aegean';
+
+  @override
+  String get regionMediterranean => 'Mediterranean';
+
+  @override
+  String get regionCentralAnatolia => 'Central Anatolia';
+
+  @override
+  String get regionBlackSea => 'Black Sea';
+
+  @override
+  String get regionEasternAnatolia => 'Eastern Anatolia';
+
+  @override
+  String get regionSoutheasternAnatolia => 'Southeastern Anatolia';
+
+  @override
+  String get menuExam => 'Türkiye Geography Quiz';
+
+  @override
+  String get menuExamSubtitle => 'Provinces, climate, crops, lakes, mountains';
+
+  @override
+  String get examIntro =>
+      '10 questions on Türkiye\'s geography: name the place on the map, find it, or pick from the options.';
+
+  @override
+  String get examTopics => 'Topics';
+
+  @override
+  String get examSelectAll => 'Select all';
+
+  @override
+  String get examSelectNone => 'Clear';
+
+  @override
+  String get examPickTopic => 'Pick at least one topic';
+
+  @override
+  String get examFindHint => 'Tap a province on the map, then confirm';
+
+  @override
+  String get examPicked => 'Province picked. Confirm, or tap another one';
+
+  @override
+  String examAnswerWas(String answer) {
+    return 'Answer: $answer';
+  }
+
+  @override
+  String get examChangeTopics => 'Change topics';
 }

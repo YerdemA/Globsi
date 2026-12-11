@@ -111,6 +111,18 @@ Araç sınır kararlarını (`CLAUDE.md` §4.2) uygular, paylaşılan sınırlar
 topolojiye duyarlı Douglas–Peucker ile sadeleştirir, `countries.geo.bin`
 dosyasını yazar ve `countries.json` içindeki üretilen alanları günceller.
 
+### 2b. Türkiye il sınırları (YKS/KPSS modu)
+
+```bash
+curl -L -o tool/raw/ne_10m_admin_1_states_provinces.geojson \
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
+dart run tool/build_turkey_geo.dart          # varsayılan tolerans 0.004°
+```
+
+Yaklaşık 40 MB'lık dosyadan yalnızca 81 il alınır; araç `assets/geo/turkey.geo.bin`
+dosyasını yazar ve `assets/data/tr/provinces.json` içindeki etiket noktalarını
+günceller.
+
 ### 3. Bayrakları kopyala
 
 ```bash

@@ -44,7 +44,7 @@ class HomeScreen extends ConsumerWidget {
             // Tablets and desktop: Practice on the right, the other two
             // sections on the left; cards keep their height.
             if (constraints.maxWidth >= 840) {
-              final [learn, practice, friends] = sections;
+              final [learn, practice, exam, friends] = sections;
               final menu = Padding(
                 padding: const EdgeInsets.all(16),
                 child: _MenuLayout(
@@ -57,7 +57,7 @@ class HomeScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: 20,
-                          children: [learn, friends],
+                          children: [learn, exam, friends],
                         ),
                       ),
                       Expanded(child: practice),
@@ -102,8 +102,8 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  static const _sectionCount = 3;
-  static const _cardCount = 10;
+  static const _sectionCount = 4;
+  static const _cardCount = 12;
 
   /// "Today's 10 questions", or today's score once played.
   static String _dailySubtitle(WidgetRef ref, AppLocalizations l10n) {
@@ -190,6 +190,26 @@ class HomeScreen extends ConsumerWidget {
           title: l10n.menuFootball,
           subtitle: l10n.menuFootballSubtitle,
           route: Routes.footballPractice,
+        ),
+      ],
+    ),
+    _MenuSection(
+      label: l10n.menuSectionExam,
+      color: colors.error,
+      cards: [
+        _MenuCard(
+          icon: Icons.map_outlined,
+          iconColor: colors.error,
+          title: l10n.menuTurkeyMap,
+          subtitle: l10n.menuTurkeyMapSubtitle,
+          route: Routes.turkeyMap,
+        ),
+        _MenuCard(
+          icon: Icons.school_outlined,
+          iconColor: colors.error,
+          title: l10n.menuExam,
+          subtitle: l10n.menuExamSubtitle,
+          route: Routes.exam,
         ),
       ],
     ),

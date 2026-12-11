@@ -74,6 +74,7 @@ class GlobePathCache {
     String? selectedId, {
     Set<String> relatedIds = const {},
     Set<String> outlineIds = const {},
+    Set<String> skipIds = const {},
   }) {
     final key = (
       geometry,
@@ -84,6 +85,7 @@ class GlobePathCache {
       selectedId,
       (relatedIds.toList()..sort()).join(','),
       (outlineIds.toList()..sort()).join(','),
+      (skipIds.toList()..sort()).join(','),
     );
     final cached = _frame;
     if (cached != null && key == _key) return cached;
@@ -95,6 +97,7 @@ class GlobePathCache {
       selectedId,
       relatedIds,
       outlineIds,
+      skipIds,
     );
   }
 
@@ -105,6 +108,7 @@ class GlobePathCache {
     String? selectedId,
     Set<String> relatedIds,
     Set<String> outlineIds,
+    Set<String> skipIds,
   ) {
     final layout = GlobeLayout(size, camera.zoom);
     final projection = camera.projection;
@@ -136,7 +140,12 @@ class GlobePathCache {
     final otherLand = newPath();
     Path? selected;
     Path? related;
-    for (final feature in geometry.features) {
+    final skipped = <int>{};
+    for (final (i, feature) in geometry.features.indexed) {
+      if (skipIds.contains(feature.id)) {
+        skipped.add(i);
+        continue;
+      }
       addFeature(
         feature,
         feature.isCountry ? fills[feature.colorIndex] : otherLand,
@@ -158,6 +167,10 @@ class GlobePathCache {
     for (final border in geometry.borders) {
       if (!border.cap.isVisible(projection, viewAngle)) continue;
       final source = border.source;
+      if (skipped.contains(source.featureA) ||
+          skipped.contains(source.featureB)) {
+        continue;
+      }
       clipper.polyline(
         border.levels[lod],
         source.kind == BorderKind.land ? landSink : coastSink,

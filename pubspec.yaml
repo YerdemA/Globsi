@@ -69,6 +69,7 @@ flutter:
   generate: true
   assets:
     - assets/data/
+    - assets/data/tr/
     - assets/geo/
     - assets/legal/
     - assets/sounds/

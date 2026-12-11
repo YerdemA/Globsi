@@ -335,12 +335,16 @@ Karar (2026-12-11): sesler kendi aracımızla sentezlenir (lisans derdi yok), va
 
 ## Aşama 19 — YKS/KPSS Türkiye coğrafyası (istek: 2026-12-11)
 Karar (2026-12-11): önce **Türkiye**; üç soru biçimi de: haritada işaretli yer + 4 şık, metin soru + 4 şık, haritada bul.
-- [ ] Veri: Türkiye il sınırları (Natural Earth admin-1 1:10m, kamu malı) → `assets/geo/turkey.geo.bin`; 7 coğrafi bölge illerden türetilir. Sadeleştirme mevcut topolojik hatla, hedef ≤ 300 KB.
-- [ ] Türkiye haritası çizimi: küre yerine düz harita (aynı `CustomPainter` yaklaşımı, eşdikdörtgen/Lambert izdüşüm), yakınlaştırma ve dokunarak il seçme.
-- [ ] Konu veri setleri (`assets/data/tr_geo/*.json`, kaynaklı ve elle gözden geçirilmiş): iklim tipleri ve bölgeleri, yıllık yağış (en çok/en az yağış alan yerler), tarım ürünleri (fındık, çay, pamuk, zeytin, tütün, şeker pancarı, kayısı…) ve yetiştiği iller/bölgeler, boğazlar ve kanallar, göller (oluşum tipleriyle), dağlar, ovalar, akarsular, madenler ve enerji santralleri. Noktasal ögeler (boğaz, göl, baraj) koordinatla, alansal ögeler il listesiyle tutulur.
-- [ ] Mod motoru: mevcut `QuestionGenerator`/`RoundState` yapısına "konu" havuzu; şık üretimi aynı kategoriden (ör. başka bir ürün, başka bir göl).
-- [ ] Ana menüde yeni bölüm "Sınava hazırlık" ve konu seçici; istatistik ve akıllı tekrar konu başına.
-- [ ] Dünya konuları (dünya iklim tipleri, önemli boğaz ve kanallar) ikinci adımda, mevcut küre üzerinde.
+- [x] Veri: Türkiye il sınırları (Natural Earth admin-1 1:10m, kamu malı) → `assets/geo/turkey.geo.bin` (92 KB, `tool/build_turkey_geo.dart`); iller, plakalar ve 7 bölge `assets/data/tr/provinces.json`.
+- [x] Türkiye haritası: ayrı bir düz harita yerine küre Türkiye'ye dönük ve yakın çizilir (bu ölçekte düz görünür); dokunma, yakınlaştırma, il adları ve hit-test hazır kodla gelir. Çevredeki dünya `GlobeView.backdrop` ile tek renk. Keşif ekranı: ile dokununca ad, plaka, bölge; bölgenin diğer illeri gölgelenir.
+- [x] Konu verisi `assets/data/tr/exam.json`: iller (bölge, plaka, haritada göster/bul), tarım ürünleri (18), iklim tipleri (4, bitki örtüsü ve yağış mevsimi), göller (24, oluşum türü), dağlar (12), boğaz ve körfezler (11), elle yazılmış 33 genel bilgi sorusu (yağış, rüzgârlar, madenler, enerji, uç noktalar).
+- [x] Motor (`engine/exam_round.dart`): konular sırayla soru verir; haritada bil, haritada bul, özellik, ters (plaka) ve elle yazılmış soru türleri. Birim testli (verinin tutarlılığı dahil).
+- [x] Ana menüde "Sınava Hazırlık" bölümü: Türkiye Haritası ve YKS/KPSS Coğrafya (konu seçici, 10 soru, özet; seçim hatırlanır).
+- [ ] Göller haritada su olarak çizilmeli (şu an Van ve Tuz Gölü kara görünüyor; yalnızca daire ile işaretleniyor).
+- [ ] İstatistik ve akıllı tekrar (konu başına); rozet.
+- [ ] Daha fazla konu: akarsular, ovalar, platolar, baraj ve santraller, nüfus ve şehirler, turizm.
+- [ ] Dünya konuları (dünya iklim tipleri, önemli boğaz ve kanallar), mevcut küre üzerinde.
+- [ ] İçeriğin bir coğrafya öğretmeni veya güncel YKS kaynağıyla gözden geçirilmesi.
 
 **Kabul:** Her konu için en az 20 soru üretilebiliyor, veriler kaynaklı ve `ATTRIBUTIONS.md`'de, Türkiye haritası orta segment cihazda akıcı.
 

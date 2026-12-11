@@ -1,0 +1,2290 @@
+{
+ "regions": {
+  "marmara": {
+   "tr": "Marmara",
+   "en": "Marmara"
+  },
+  "ege": {
+   "tr": "Ege",
+   "en": "Aegean"
+  },
+  "akdeniz": {
+   "tr": "Akdeniz",
+   "en": "Mediterranean"
+  },
+  "ic_anadolu": {
+   "tr": "İç Anadolu",
+   "en": "Central Anatolia"
+  },
+  "karadeniz": {
+   "tr": "Karadeniz",
+   "en": "Black Sea"
+  },
+  "dogu": {
+   "tr": "Doğu Anadolu",
+   "en": "Eastern Anatolia"
+  },
+  "guneydogu": {
+   "tr": "Güneydoğu Anadolu",
+   "en": "Southeastern Anatolia"
+  }
+ },
+ "provinces": {
+  "id": "provinces",
+  "title": {
+   "tr": "İller",
+   "en": "Provinces"
+  },
+  "mapPrompt": {
+   "tr": "Haritada gösterilen il hangisidir?",
+   "en": "Which province is shown on the map?"
+  },
+  "findPrompt": {
+   "tr": "{name} ilini haritada bul",
+   "en": "Find {name} on the map"
+  },
+  "props": [
+   {
+    "id": "region",
+    "values": "regions",
+    "prompt": {
+     "tr": "{name} hangi coğrafi bölgededir?",
+     "en": "Which region is {name} in?"
+    }
+   },
+   {
+    "id": "plate",
+    "values": "raw",
+    "prompt": {
+     "tr": "{name} ilinin plaka kodu kaçtır?",
+     "en": "What is the plate number of {name}?"
+    },
+    "reversePrompt": {
+     "tr": "Plaka kodu {value} olan il hangisidir?",
+     "en": "Which province has plate number {value}?"
+    }
+   }
+  ]
+ },
+ "topics": [
+  {
+   "id": "crops",
+   "title": {
+    "tr": "Tarım ürünleri",
+    "en": "Crops"
+   },
+   "mapPrompt": {
+    "tr": "Haritada en çok üretildiği iller gösterilen ürün hangisidir?",
+    "en": "Which crop is grown most in the provinces shown?"
+   },
+   "findPrompt": {
+    "tr": "{name} üretiminde öne çıkan illerden birini haritada bul",
+    "en": "Find one of the leading provinces for {name}"
+   },
+   "props": [
+    {
+     "id": "region",
+     "values": "regions",
+     "prompt": {
+      "tr": "{name} en çok hangi bölgede yetiştirilir?",
+      "en": "Which region grows the most {name}?"
+     }
+    }
+   ],
+   "items": [
+    {
+     "id": "findik",
+     "name": {
+      "tr": "Fındık",
+      "en": "hazelnuts"
+     },
+     "provinces": [
+      "52",
+      "28",
+      "61",
+      "55",
+      "54",
+      "81"
+     ],
+     "props": {
+      "region": "karadeniz"
+     }
+    },
+    {
+     "id": "cay",
+     "name": {
+      "tr": "Çay",
+      "en": "tea"
+     },
+     "provinces": [
+      "53",
+      "61",
+      "08",
+      "28"
+     ],
+     "props": {
+      "region": "karadeniz"
+     }
+    },
+    {
+     "id": "pamuk",
+     "name": {
+      "tr": "Pamuk",
+      "en": "cotton"
+     },
+     "provinces": [
+      "63",
+      "09",
+      "31",
+      "21",
+      "01",
+      "35"
+     ],
+     "props": {
+      "region": "guneydogu"
+     }
+    },
+    {
+     "id": "zeytin",
+     "name": {
+      "tr": "Zeytin",
+      "en": "olives"
+     },
+     "provinces": [
+      "09",
+      "35",
+      "45",
+      "48",
+      "10"
+     ],
+     "props": {
+      "region": "ege"
+     }
+    },
+    {
+     "id": "tutun",
+     "name": {
+      "tr": "Tütün",
+      "en": "tobacco"
+     },
+     "provinces": [
+      "45",
+      "35",
+      "20",
+      "02"
+     ],
+     "props": {
+      "region": "ege"
+     }
+    },
+    {
+     "id": "seker_pancari",
+     "name": {
+      "tr": "Şeker pancarı",
+      "en": "sugar beet"
+     },
+     "provinces": [
+      "42",
+      "26",
+      "03",
+      "66",
+      "38"
+     ],
+     "props": {
+      "region": "ic_anadolu"
+     }
+    },
+    {
+     "id": "kayisi",
+     "name": {
+      "tr": "Kayısı",
+      "en": "apricots"
+     },
+     "provinces": [
+      "44",
+      "23"
+     ],
+     "props": {
+      "region": "dogu"
+     }
+    },
+    {
+     "id": "antep_fistigi",
+     "name": {
+      "tr": "Antep fıstığı",
+      "en": "pistachios"
+     },
+     "provinces": [
+      "27",
+      "63",
+      "56",
+      "02"
+     ],
+     "props": {
+      "region": "guneydogu"
+     }
+    },
+    {
+     "id": "bugday",
+     "name": {
+      "tr": "Buğday",
+      "en": "wheat"
+     },
+     "provinces": [
+      "42",
+      "06",
+      "63",
+      "21"
+     ],
+     "props": {
+      "region": "ic_anadolu"
+     }
+    },
+    {
+     "id": "hashas",
+     "name": {
+      "tr": "Haşhaş",
+      "en": "opium poppy"
+     },
+     "provinces": [
+      "03",
+      "20",
+      "64",
+      "15",
+      "32"
+     ],
+     "props": {
+      "region": "ege"
+     }
+    },
+    {
+     "id": "turuncgil",
+     "name": {
+      "tr": "Turunçgiller",
+      "en": "citrus fruit"
+     },
+     "provinces": [
+      "33",
+      "01",
+      "07",
+      "31"
+     ],
+     "props": {
+      "region": "akdeniz"
+     }
+    },
+    {
+     "id": "muz",
+     "name": {
+      "tr": "Muz",
+      "en": "bananas"
+     },
+     "provinces": [
+      "07",
+      "33"
+     ],
+     "props": {
+      "region": "akdeniz"
+     }
+    },
+    {
+     "id": "incir",
+     "name": {
+      "tr": "İncir",
+      "en": "figs"
+     },
+     "provinces": [
+      "09",
+      "35"
+     ],
+     "props": {
+      "region": "ege"
+     }
+    },
+    {
+     "id": "aycicegi",
+     "name": {
+      "tr": "Ayçiçeği",
+      "en": "sunflowers"
+     },
+     "provinces": [
+      "59",
+      "22",
+      "39"
+     ],
+     "props": {
+      "region": "marmara"
+     }
+    },
+    {
+     "id": "celtik",
+     "name": {
+      "tr": "Çeltik (pirinç)",
+      "en": "rice"
+     },
+     "provinces": [
+      "22",
+      "55",
+      "19",
+      "10"
+     ],
+     "props": {
+      "region": "marmara"
+     }
+    },
+    {
+     "id": "yag_gulu",
+     "name": {
+      "tr": "Yağ gülü",
+      "en": "oil rose"
+     },
+     "provinces": [
+      "32",
+      "15"
+     ],
+     "props": {
+      "region": "akdeniz"
+     }
+    },
+    {
+     "id": "kirmizi_mercimek",
+     "name": {
+      "tr": "Kırmızı mercimek",
+      "en": "red lentils"
+     },
+     "provinces": [
+      "63",
+      "21",
+      "47"
+     ],
+     "props": {
+      "region": "guneydogu"
+     }
+    },
+    {
+     "id": "patates",
+     "name": {
+      "tr": "Patates",
+      "en": "potatoes"
+     },
+     "provinces": [
+      "51",
+      "42",
+      "03"
+     ],
+     "props": {
+      "region": "ic_anadolu"
+     }
+    }
+   ]
+  },
+  {
+   "id": "climate",
+   "title": {
+    "tr": "İklim tipleri",
+    "en": "Climate types"
+   },
+   "mapPrompt": {
+    "tr": "Haritada gösterilen illerde hangi iklim tipi görülür?",
+    "en": "Which climate type do the provinces shown have?"
+   },
+   "findPrompt": {
+    "tr": "{name}: görüldüğü illerden birini haritada bul",
+    "en": "{name}: find a province where it is found"
+   },
+   "props": [
+    {
+     "id": "vegetation",
+     "values": {
+      "maki": {
+       "tr": "Maki",
+       "en": "Maquis"
+      },
+      "orman": {
+       "tr": "Orman",
+       "en": "Forest"
+      },
+      "bozkir": {
+       "tr": "Bozkır",
+       "en": "Steppe"
+      },
+      "karisik": {
+       "tr": "Maki, orman ve bozkır bir arada",
+       "en": "Maquis, forest and steppe mixed"
+      }
+     },
+     "prompt": {
+      "tr": "{name} görülen yerlerin doğal bitki örtüsü nedir?",
+      "en": "What is the natural vegetation where the {name} is found?"
+     }
+    },
+    {
+     "id": "rain",
+     "values": {
+      "kis": {
+       "tr": "Kış",
+       "en": "Winter"
+      },
+      "sonbahar": {
+       "tr": "Sonbahar (her mevsim yağışlı)",
+       "en": "Autumn (rain in every season)"
+      },
+      "ilkbahar": {
+       "tr": "İlkbahar",
+       "en": "Spring"
+      },
+      "yaz": {
+       "tr": "Yaz",
+       "en": "Summer"
+      }
+     },
+     "prompt": {
+      "tr": "{name} görülen yerlerde en çok yağış hangi mevsimde düşer?",
+      "en": "In which season does the {name} bring the most rain?"
+     }
+    }
+   ],
+   "items": [
+    {
+     "id": "akdeniz_iklimi",
+     "name": {
+      "tr": "Akdeniz iklimi",
+      "en": "Mediterranean climate"
+     },
+     "provinces": [
+      "07",
+      "33",
+      "48",
+      "01",
+      "31",
+      "35",
+      "09"
+     ],
+     "props": {
+      "vegetation": "maki",
+      "rain": "kis"
+     }
+    },
+    {
+     "id": "karadeniz_iklimi",
+     "name": {
+      "tr": "Karadeniz iklimi",
+      "en": "Black Sea climate"
+     },
+     "provinces": [
+      "53",
+      "61",
+      "08",
+      "28",
+      "52",
+      "55",
+      "67",
+      "57",
+      "74"
+     ],
+     "props": {
+      "vegetation": "orman",
+      "rain": "sonbahar"
+     }
+    },
+    {
+     "id": "karasal_iklim",
+     "name": {
+      "tr": "Karasal iklim",
+      "en": "Continental climate"
+     },
+     "provinces": [
+      "42",
+      "06",
+      "25",
+      "36",
+      "65",
+      "04",
+      "58",
+      "38"
+     ],
+     "props": {
+      "vegetation": "bozkir",
+      "rain": "ilkbahar"
+     }
+    },
+    {
+     "id": "marmara_iklimi",
+     "name": {
+      "tr": "Marmara (geçiş) iklimi",
+      "en": "Marmara (transitional) climate"
+     },
+     "provinces": [
+      "34",
+      "59",
+      "22",
+      "39",
+      "41",
+      "16",
+      "10"
+     ],
+     "props": {
+      "vegetation": "karisik",
+      "rain": "kis"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lakes",
+   "title": {
+    "tr": "Göller",
+    "en": "Lakes"
+   },
+   "mapPrompt": {
+    "tr": "Haritada işaretlenen göl hangisidir?",
+    "en": "Which lake is marked on the map?"
+   },
+   "findPrompt": {
+    "tr": "{name} hangi ildedir? Haritada bul.",
+    "en": "Which province is {name} in? Find it."
+   },
+   "props": [
+    {
+     "id": "type",
+     "values": {
+      "tektonik": {
+       "tr": "Tektonik",
+       "en": "Tectonic"
+      },
+      "volkanik": {
+       "tr": "Volkanik (krater)",
+       "en": "Volcanic (crater)"
+      },
+      "volkanik_set": {
+       "tr": "Volkanik set",
+       "en": "Lava-dammed"
+      },
+      "karstik": {
+       "tr": "Karstik",
+       "en": "Karst"
+      },
+      "heyelan_set": {
+       "tr": "Heyelan set",
+       "en": "Landslide-dammed"
+      },
+      "aluvyal_set": {
+       "tr": "Alüvyal set",
+       "en": "Alluvial-dammed"
+      },
+      "kiyi_set": {
+       "tr": "Kıyı set (lagün)",
+       "en": "Coastal lagoon"
+      }
+     },
+     "prompt": {
+      "tr": "{name} oluşumuna göre hangi göl türüne girer?",
+      "en": "What kind of lake is {name}, by origin?"
+     }
+    }
+   ],
+   "items": [
+    {
+     "id": "van",
+     "name": {
+      "tr": "Van Gölü",
+      "en": "Lake Van"
+     },
+     "provinces": [
+      "65",
+      "13"
+     ],
+     "point": [
+      38.65,
+      42.9
+     ],
+     "props": {
+      "type": "volkanik_set"
+     }
+    },
+    {
+     "id": "ercek",
+     "name": {
+      "tr": "Erçek Gölü",
+      "en": "Lake Erçek"
+     },
+     "provinces": [
+      "65"
+     ],
+     "point": [
+      38.66,
+      43.58
+     ],
+     "props": {
+      "type": "volkanik_set"
+     }
+    },
+    {
+     "id": "cildir",
+     "name": {
+      "tr": "Çıldır Gölü",
+      "en": "Lake Çıldır"
+     },
+     "provinces": [
+      "75",
+      "36"
+     ],
+     "point": [
+      41.05,
+      43.25
+     ],
+     "props": {
+      "type": "volkanik_set"
+     }
+    },
+    {
+     "id": "nemrut",
+     "name": {
+      "tr": "Nemrut Krater Gölü",
+      "en": "Nemrut Crater Lake"
+     },
+     "provinces": [
+      "13"
+     ],
+     "point": [
+      38.62,
+      42.23
+     ],
+     "props": {
+      "type": "volkanik"
+     }
+    },
+    {
+     "id": "meke",
+     "name": {
+      "tr": "Meke Gölü",
+      "en": "Lake Meke"
+     },
+     "provinces": [
+      "42"
+     ],
+     "point": [
+      37.69,
+      33.64
+     ],
+     "props": {
+      "type": "volkanik"
+     }
+    },
+    {
+     "id": "tuz",
+     "name": {
+      "tr": "Tuz Gölü",
+      "en": "Lake Tuz"
+     },
+     "provinces": [
+      "06",
+      "42",
+      "68"
+     ],
+     "point": [
+      38.75,
+      33.35
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "burdur",
+     "name": {
+      "tr": "Burdur Gölü",
+      "en": "Lake Burdur"
+     },
+     "provinces": [
+      "15",
+      "32"
+     ],
+     "point": [
+      37.73,
+      30.2
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "egirdir",
+     "name": {
+      "tr": "Eğirdir Gölü",
+      "en": "Lake Eğirdir"
+     },
+     "provinces": [
+      "32"
+     ],
+     "point": [
+      38.05,
+      30.87
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "beysehir",
+     "name": {
+      "tr": "Beyşehir Gölü",
+      "en": "Lake Beyşehir"
+     },
+     "provinces": [
+      "42",
+      "32"
+     ],
+     "point": [
+      37.75,
+      31.5
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "sapanca",
+     "name": {
+      "tr": "Sapanca Gölü",
+      "en": "Lake Sapanca"
+     },
+     "provinces": [
+      "54"
+     ],
+     "point": [
+      40.72,
+      30.25
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "iznik",
+     "name": {
+      "tr": "İznik Gölü",
+      "en": "Lake İznik"
+     },
+     "provinces": [
+      "16"
+     ],
+     "point": [
+      40.43,
+      29.53
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "uluabat",
+     "name": {
+      "tr": "Uluabat Gölü",
+      "en": "Lake Uluabat"
+     },
+     "provinces": [
+      "16"
+     ],
+     "point": [
+      40.17,
+      28.6
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "manyas",
+     "name": {
+      "tr": "Manyas (Kuş) Gölü",
+      "en": "Lake Manyas"
+     },
+     "provinces": [
+      "10"
+     ],
+     "point": [
+      40.2,
+      27.97
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "hazar",
+     "name": {
+      "tr": "Hazar Gölü",
+      "en": "Lake Hazar"
+     },
+     "provinces": [
+      "23"
+     ],
+     "point": [
+      38.48,
+      39.4
+     ],
+     "props": {
+      "type": "tektonik"
+     }
+    },
+    {
+     "id": "salda",
+     "name": {
+      "tr": "Salda Gölü",
+      "en": "Lake Salda"
+     },
+     "provinces": [
+      "15"
+     ],
+     "point": [
+      37.55,
+      29.68
+     ],
+     "props": {
+      "type": "karstik"
+     }
+    },
+    {
+     "id": "tortum",
+     "name": {
+      "tr": "Tortum Gölü",
+      "en": "Lake Tortum"
+     },
+     "provinces": [
+      "25"
+     ],
+     "point": [
+      40.65,
+      41.65
+     ],
+     "props": {
+      "type": "heyelan_set"
+     }
+    },
+    {
+     "id": "sera",
+     "name": {
+      "tr": "Sera Gölü",
+      "en": "Lake Sera"
+     },
+     "provinces": [
+      "61"
+     ],
+     "point": [
+      40.99,
+      39.64
+     ],
+     "props": {
+      "type": "heyelan_set"
+     }
+    },
+    {
+     "id": "abant",
+     "name": {
+      "tr": "Abant Gölü",
+      "en": "Lake Abant"
+     },
+     "provinces": [
+      "14"
+     ],
+     "point": [
+      40.6,
+      31.28
+     ],
+     "props": {
+      "type": "heyelan_set"
+     }
+    },
+    {
+     "id": "bafa",
+     "name": {
+      "tr": "Bafa Gölü",
+      "en": "Lake Bafa"
+     },
+     "provinces": [
+      "09",
+      "48"
+     ],
+     "point": [
+      37.5,
+      27.48
+     ],
+     "props": {
+      "type": "aluvyal_set"
+     }
+    },
+    {
+     "id": "koycegiz",
+     "name": {
+      "tr": "Köyceğiz Gölü",
+      "en": "Lake Köyceğiz"
+     },
+     "provinces": [
+      "48"
+     ],
+     "point": [
+      36.92,
+      28.68
+     ],
+     "props": {
+      "type": "aluvyal_set"
+     }
+    },
+    {
+     "id": "mogan",
+     "name": {
+      "tr": "Mogan Gölü",
+      "en": "Lake Mogan"
+     },
+     "provinces": [
+      "06"
+     ],
+     "point": [
+      39.77,
+      32.8
+     ],
+     "props": {
+      "type": "aluvyal_set"
+     }
+    },
+    {
+     "id": "kucukcekmece",
+     "name": {
+      "tr": "Küçükçekmece Gölü",
+      "en": "Lake Küçükçekmece"
+     },
+     "provinces": [
+      "34"
+     ],
+     "point": [
+      41.0,
+      28.75
+     ],
+     "props": {
+      "type": "kiyi_set"
+     }
+    },
+    {
+     "id": "terkos",
+     "name": {
+      "tr": "Terkos Gölü",
+      "en": "Lake Terkos"
+     },
+     "provinces": [
+      "34"
+     ],
+     "point": [
+      41.32,
+      28.58
+     ],
+     "props": {
+      "type": "kiyi_set"
+     }
+    },
+    {
+     "id": "akyatan",
+     "name": {
+      "tr": "Akyatan Gölü",
+      "en": "Lake Akyatan"
+     },
+     "provinces": [
+      "01"
+     ],
+     "point": [
+      36.62,
+      35.25
+     ],
+     "props": {
+      "type": "kiyi_set"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mountains",
+   "title": {
+    "tr": "Dağlar",
+    "en": "Mountains"
+   },
+   "mapPrompt": {
+    "tr": "Haritada işaretlenen dağ hangisidir?",
+    "en": "Which mountain is marked on the map?"
+   },
+   "findPrompt": {
+    "tr": "{name} hangi ildedir? Haritada bul.",
+    "en": "Which province is {name} in? Find it."
+   },
+   "items": [
+    {
+     "id": "agri",
+     "name": {
+      "tr": "Ağrı Dağı",
+      "en": "Mount Ararat"
+     },
+     "provinces": [
+      "04",
+      "76"
+     ],
+     "point": [
+      39.7,
+      44.3
+     ]
+    },
+    {
+     "id": "suphan",
+     "name": {
+      "tr": "Süphan Dağı",
+      "en": "Mount Süphan"
+     },
+     "provinces": [
+      "13"
+     ],
+     "point": [
+      38.93,
+      42.83
+     ]
+    },
+    {
+     "id": "tendurek",
+     "name": {
+      "tr": "Tendürek Dağı",
+      "en": "Mount Tendürek"
+     },
+     "provinces": [
+      "04",
+      "65"
+     ],
+     "point": [
+      39.37,
+      43.87
+     ]
+    },
+    {
+     "id": "erciyes",
+     "name": {
+      "tr": "Erciyes Dağı",
+      "en": "Mount Erciyes"
+     },
+     "provinces": [
+      "38"
+     ],
+     "point": [
+      38.53,
+      35.45
+     ]
+    },
+    {
+     "id": "hasan",
+     "name": {
+      "tr": "Hasan Dağı",
+      "en": "Mount Hasan"
+     },
+     "provinces": [
+      "68",
+      "51"
+     ],
+     "point": [
+      38.13,
+      34.17
+     ]
+    },
+    {
+     "id": "karacadag",
+     "name": {
+      "tr": "Karacadağ",
+      "en": "Karacadağ"
+     },
+     "provinces": [
+      "63",
+      "21"
+     ],
+     "point": [
+      37.7,
+      39.83
+     ]
+    },
+    {
+     "id": "uludag",
+     "name": {
+      "tr": "Uludağ",
+      "en": "Uludağ"
+     },
+     "provinces": [
+      "16"
+     ],
+     "point": [
+      40.07,
+      29.22
+     ]
+    },
+    {
+     "id": "kazdagi",
+     "name": {
+      "tr": "Kaz Dağı",
+      "en": "Mount Ida (Kaz Dağı)"
+     },
+     "provinces": [
+      "10",
+      "17"
+     ],
+     "point": [
+      39.7,
+      26.85
+     ]
+    },
+    {
+     "id": "bozdaglar",
+     "name": {
+      "tr": "Bozdağlar",
+      "en": "Bozdağlar"
+     },
+     "provinces": [
+      "35",
+      "45"
+     ],
+     "point": [
+      38.33,
+      28.1
+     ]
+    },
+    {
+     "id": "kackar",
+     "name": {
+      "tr": "Kaçkar Dağı",
+      "en": "Mount Kaçkar"
+     },
+     "provinces": [
+      "53",
+      "08"
+     ],
+     "point": [
+      40.83,
+      41.15
+     ]
+    },
+    {
+     "id": "ilgaz",
+     "name": {
+      "tr": "Ilgaz Dağları",
+      "en": "Ilgaz Mountains"
+     },
+     "provinces": [
+      "37",
+      "18"
+     ],
+     "point": [
+      41.05,
+      33.75
+     ]
+    },
+    {
+     "id": "munzur",
+     "name": {
+      "tr": "Munzur Dağları",
+      "en": "Munzur Mountains"
+     },
+     "provinces": [
+      "62",
+      "24"
+     ],
+     "point": [
+      39.45,
+      39.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waters",
+   "title": {
+    "tr": "Boğazlar ve körfezler",
+    "en": "Straits and gulfs"
+   },
+   "mapPrompt": {
+    "tr": "Haritada işaretlenen yer hangisidir?",
+    "en": "Which place is marked on the map?"
+   },
+   "findPrompt": {
+    "tr": "{name} hangi ilin kıyısındadır? Haritada bul.",
+    "en": "Which province's coast is {name} on? Find it."
+   },
+   "items": [
+    {
+     "id": "istanbul_bogazi",
+     "name": {
+      "tr": "İstanbul Boğazı",
+      "en": "Bosphorus"
+     },
+     "provinces": [
+      "34"
+     ],
+     "point": [
+      41.12,
+      29.06
+     ]
+    },
+    {
+     "id": "canakkale_bogazi",
+     "name": {
+      "tr": "Çanakkale Boğazı",
+      "en": "Dardanelles"
+     },
+     "provinces": [
+      "17"
+     ],
+     "point": [
+      40.2,
+      26.4
+     ]
+    },
+    {
+     "id": "izmit",
+     "name": {
+      "tr": "İzmit Körfezi",
+      "en": "Gulf of İzmit"
+     },
+     "provinces": [
+      "41",
+      "77"
+     ],
+     "point": [
+      40.72,
+      29.6
+     ]
+    },
+    {
+     "id": "gemlik",
+     "name": {
+      "tr": "Gemlik Körfezi",
+      "en": "Gulf of Gemlik"
+     },
+     "provinces": [
+      "16",
+      "77"
+     ],
+     "point": [
+      40.42,
+      28.95
+     ]
+    },
+    {
+     "id": "saros",
+     "name": {
+      "tr": "Saros Körfezi",
+      "en": "Gulf of Saros"
+     },
+     "provinces": [
+      "17",
+      "22"
+     ],
+     "point": [
+      40.55,
+      26.5
+     ]
+    },
+    {
+     "id": "edremit",
+     "name": {
+      "tr": "Edremit Körfezi",
+      "en": "Gulf of Edremit"
+     },
+     "provinces": [
+      "10",
+      "17"
+     ],
+     "point": [
+      39.52,
+      26.75
+     ]
+    },
+    {
+     "id": "izmir_korfezi",
+     "name": {
+      "tr": "İzmir Körfezi",
+      "en": "Gulf of İzmir"
+     },
+     "provinces": [
+      "35"
+     ],
+     "point": [
+      38.5,
+      26.9
+     ]
+    },
+    {
+     "id": "kusadasi",
+     "name": {
+      "tr": "Kuşadası Körfezi",
+      "en": "Gulf of Kuşadası"
+     },
+     "provinces": [
+      "09",
+      "35"
+     ],
+     "point": [
+      37.88,
+      27.15
+     ]
+    },
+    {
+     "id": "gokova",
+     "name": {
+      "tr": "Gökova Körfezi",
+      "en": "Gulf of Gökova"
+     },
+     "provinces": [
+      "48"
+     ],
+     "point": [
+      36.98,
+      27.95
+     ]
+    },
+    {
+     "id": "antalya_korfezi",
+     "name": {
+      "tr": "Antalya Körfezi",
+      "en": "Gulf of Antalya"
+     },
+     "provinces": [
+      "07"
+     ],
+     "point": [
+      36.6,
+      30.9
+     ]
+    },
+    {
+     "id": "iskenderun",
+     "name": {
+      "tr": "İskenderun Körfezi",
+      "en": "Gulf of İskenderun"
+     },
+     "provinces": [
+      "31",
+      "01"
+     ],
+     "point": [
+      36.7,
+      35.9
+     ]
+    }
+   ]
+  }
+ ],
+ "factsTitle": {
+  "tr": "Genel bilgiler",
+  "en": "General facts"
+ },
+ "facts": [
+  {
+   "id": "en_yagisli",
+   "q": {
+    "tr": "Türkiye'de en fazla yağış alan il hangisidir?",
+    "en": "Which province gets the most rain in Türkiye?"
+   },
+   "a": {
+    "tr": "Rize",
+    "en": "Rize"
+   },
+   "wrong": [
+    {
+     "tr": "Konya",
+     "en": "Konya"
+    },
+    {
+     "tr": "Ankara",
+     "en": "Ankara"
+    },
+    {
+     "tr": "Şanlıurfa",
+     "en": "Şanlıurfa"
+    }
+   ],
+   "provinces": [
+    "53"
+   ]
+  },
+  {
+   "id": "en_kurak",
+   "q": {
+    "tr": "Türkiye'nin en az yağış alan yerlerinden biri hangisidir?",
+    "en": "Which is one of the driest places in Türkiye?"
+   },
+   "a": {
+    "tr": "Iğdır Ovası",
+    "en": "Iğdır Plain"
+   },
+   "wrong": [
+    {
+     "tr": "Rize",
+     "en": "Rize"
+    },
+    {
+     "tr": "Zonguldak",
+     "en": "Zonguldak"
+    },
+    {
+     "tr": "Muğla",
+     "en": "Muğla"
+    }
+   ],
+   "provinces": [
+    "76"
+   ]
+  },
+  {
+   "id": "yaz_sicak",
+   "q": {
+    "tr": "Yaz sıcaklıklarının en yüksek olduğu bölge hangisidir?",
+    "en": "Which region has the hottest summers?"
+   },
+   "a": {
+    "tr": "Güneydoğu Anadolu",
+    "en": "Southeastern Anatolia"
+   },
+   "wrong": [
+    {
+     "tr": "Karadeniz",
+     "en": "Black Sea"
+    },
+    {
+     "tr": "Marmara",
+     "en": "Marmara"
+    },
+    {
+     "tr": "Doğu Anadolu",
+     "en": "Eastern Anatolia"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "kis_soguk",
+   "q": {
+    "tr": "Kış soğuklarının en şiddetli olduğu bölge hangisidir?",
+    "en": "Which region has the harshest winters?"
+   },
+   "a": {
+    "tr": "Doğu Anadolu",
+    "en": "Eastern Anatolia"
+   },
+   "wrong": [
+    {
+     "tr": "Akdeniz",
+     "en": "Mediterranean"
+    },
+    {
+     "tr": "Ege",
+     "en": "Aegean"
+    },
+    {
+     "tr": "Marmara",
+     "en": "Marmara"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "nem",
+   "q": {
+    "tr": "Bağıl nemin en yüksek olduğu bölge hangisidir?",
+    "en": "Which region has the highest humidity?"
+   },
+   "a": {
+    "tr": "Karadeniz",
+    "en": "Black Sea"
+   },
+   "wrong": [
+    {
+     "tr": "İç Anadolu",
+     "en": "Central Anatolia"
+    },
+    {
+     "tr": "Güneydoğu Anadolu",
+     "en": "Southeastern Anatolia"
+    },
+    {
+     "tr": "Doğu Anadolu",
+     "en": "Eastern Anatolia"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "karadeniz_yagis",
+   "q": {
+    "tr": "Doğu Karadeniz kıyılarının çok yağış almasının başlıca nedeni nedir?",
+    "en": "Why does the eastern Black Sea coast get so much rain?"
+   },
+   "a": {
+    "tr": "Dağların kıyıya paralel uzanması",
+    "en": "Mountains running parallel to the coast"
+   },
+   "wrong": [
+    {
+     "tr": "Yükseltinin az olması",
+     "en": "Low elevation"
+    },
+    {
+     "tr": "Güneyden esen sıcak rüzgârlar",
+     "en": "Warm winds from the south"
+    },
+    {
+     "tr": "Karasallığın artması",
+     "en": "Stronger continental influence"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "lodos",
+   "q": {
+    "tr": "Lodos hangi yönden eser?",
+    "en": "From which direction does the lodos blow?"
+   },
+   "a": {
+    "tr": "Güneybatı",
+    "en": "Southwest"
+   },
+   "wrong": [
+    {
+     "tr": "Kuzeydoğu",
+     "en": "Northeast"
+    },
+    {
+     "tr": "Kuzeybatı",
+     "en": "Northwest"
+    },
+    {
+     "tr": "Güneydoğu",
+     "en": "Southeast"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "poyraz",
+   "q": {
+    "tr": "Poyraz hangi yönden eser?",
+    "en": "From which direction does the poyraz blow?"
+   },
+   "a": {
+    "tr": "Kuzeydoğu",
+    "en": "Northeast"
+   },
+   "wrong": [
+    {
+     "tr": "Güneybatı",
+     "en": "Southwest"
+    },
+    {
+     "tr": "Kuzeybatı",
+     "en": "Northwest"
+    },
+    {
+     "tr": "Güneydoğu",
+     "en": "Southeast"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "karayel",
+   "q": {
+    "tr": "Karayel hangi yönden eser?",
+    "en": "From which direction does the karayel blow?"
+   },
+   "a": {
+    "tr": "Kuzeybatı",
+    "en": "Northwest"
+   },
+   "wrong": [
+    {
+     "tr": "Kuzeydoğu",
+     "en": "Northeast"
+    },
+    {
+     "tr": "Güneybatı",
+     "en": "Southwest"
+    },
+    {
+     "tr": "Güneydoğu",
+     "en": "Southeast"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "keşişleme",
+   "q": {
+    "tr": "Keşişleme hangi yönden eser?",
+    "en": "From which direction does the keşişleme blow?"
+   },
+   "a": {
+    "tr": "Güneydoğu",
+    "en": "Southeast"
+   },
+   "wrong": [
+    {
+     "tr": "Kuzeydoğu",
+     "en": "Northeast"
+    },
+    {
+     "tr": "Güneybatı",
+     "en": "Southwest"
+    },
+    {
+     "tr": "Kuzeybatı",
+     "en": "Northwest"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "kizilirmak",
+   "q": {
+    "tr": "Türkiye'de doğup yine Türkiye'den denize dökülen en uzun akarsu hangisidir?",
+    "en": "Which is the longest river that both rises and reaches the sea in Türkiye?"
+   },
+   "a": {
+    "tr": "Kızılırmak",
+    "en": "Kızılırmak"
+   },
+   "wrong": [
+    {
+     "tr": "Sakarya",
+     "en": "Sakarya"
+    },
+    {
+     "tr": "Yeşilırmak",
+     "en": "Yeşilırmak"
+    },
+    {
+     "tr": "Büyük Menderes",
+     "en": "Büyük Menderes"
+    }
+   ],
+   "provinces": []
+  },
+  {
+   "id": "en_buyuk_gol",
+   "q": {
+    "tr": "Türkiye'nin en büyük gölü hangisidir?",
+    "en": "Which is Türkiye's largest lake?"
+   },
+   "a": {
+    "tr": "Van Gölü",
+    "en": "Lake Van"
+   },
+   "wrong": [
+    {
+     "tr": "Tuz Gölü",
+     "en": "Lake Tuz"
+    },
+    {
+     "tr": "Beyşehir Gölü",
+     "en": "Lake Beyşehir"
+    },
+    {
+     "tr": "Eğirdir Gölü",
+     "en": "Lake Eğirdir"
+    }
+   ],
+   "provinces": [
+    "65"
+   ]
+  },
+  {
+   "id": "en_yuksek_dag",
+   "q": {
+    "tr": "Türkiye'nin en yüksek dağı hangisidir?",
+    "en": "Which is Türkiye's highest mountain?"
+   },
+   "a": {
+    "tr": "Ağrı Dağı",
+    "en": "Mount Ararat"
+   },
+   "wrong": [
+    {
+     "tr": "Erciyes Dağı",
+     "en": "Mount Erciyes"
+    },
+    {
+     "tr": "Süphan Dağı",
+     "en": "Mount Süphan"
+    },
+    {
+     "tr": "Kaçkar Dağı",
+     "en": "Mount Kaçkar"
+    }
+   ],
+   "provinces": [
+    "04"
+   ]
+  },
+  {
+   "id": "en_buyuk_ova",
+   "q": {
+    "tr": "Türkiye'nin en geniş ovası hangisidir?",
+    "en": "Which is Türkiye's largest plain?"
+   },
+   "a": {
+    "tr": "Konya Ovası",
+    "en": "Konya Plain"
+   },
+   "wrong": [
+    {
+     "tr": "Çukurova",
+     "en": "Çukurova"
+    },
+    {
+     "tr": "Harran Ovası",
+     "en": "Harran Plain"
+    },
+    {
+     "tr": "Bafra Ovası",
+     "en": "Bafra Plain"
+    }
+   ],
+   "provinces": [
+    "42"
+   ]
+  },
+  {
+   "id": "ataturk_baraji",
+   "q": {
+    "tr": "Türkiye'nin en büyük baraj gölü ve hidroelektrik santrali hangisidir?",
+    "en": "Which is Türkiye's largest reservoir and hydroelectric plant?"
+   },
+   "a": {
+    "tr": "Atatürk Barajı",
+    "en": "Atatürk Dam"
+   },
+   "wrong": [
+    {
+     "tr": "Keban Barajı",
+     "en": "Keban Dam"
+    },
+    {
+     "tr": "Hirfanlı Barajı",
+     "en": "Hirfanlı Dam"
+    },
+    {
+     "tr": "Sarıyar Barajı",
+     "en": "Sarıyar Dam"
+    }
+   ],
+   "provinces": [
+    "63",
+    "02"
+   ]
+  },
+  {
+   "id": "tas_komuru",
+   "q": {
+    "tr": "Türkiye'de taş kömürü hangi ilde çıkarılır?",
+    "en": "In which province is hard coal mined in Türkiye?"
+   },
+   "a": {
+    "tr": "Zonguldak",
+    "en": "Zonguldak"
+   },
+   "wrong": [
+    {
+     "tr": "Kahramanmaraş",
+     "en": "Kahramanmaraş"
+    },
+    {
+     "tr": "Batman",
+     "en": "Batman"
+    },
+    {
+     "tr": "Sivas",
+     "en": "Sivas"
+    }
+   ],
+   "provinces": [
+    "67"
+   ]
+  },
+  {
+   "id": "linyit",
+   "q": {
+    "tr": "Türkiye'nin en büyük linyit yatakları hangi ildedir? (Afşin-Elbistan)",
+    "en": "Which province has Türkiye's largest lignite deposits (Afşin-Elbistan)?"
+   },
+   "a": {
+    "tr": "Kahramanmaraş",
+    "en": "Kahramanmaraş"
+   },
+   "wrong": [
+    {
+     "tr": "Zonguldak",
+     "en": "Zonguldak"
+    },
+    {
+     "tr": "Rize",
+     "en": "Rize"
+    },
+    {
+     "tr": "Edirne",
+     "en": "Edirne"
+    }
+   ],
+   "provinces": [
+    "46"
+   ]
+  },
+  {
+   "id": "bor",
+   "q": {
+    "tr": "Kırka bor yatakları hangi ildedir?",
+    "en": "Which province are the Kırka boron deposits in?"
+   },
+   "a": {
+    "tr": "Eskişehir",
+    "en": "Eskişehir"
+   },
+   "wrong": [
+    {
+     "tr": "Zonguldak",
+     "en": "Zonguldak"
+    },
+    {
+     "tr": "Hatay",
+     "en": "Hatay"
+    },
+    {
+     "tr": "Rize",
+     "en": "Rize"
+    }
+   ],
+   "provinces": [
+    "26"
+   ]
+  },
+  {
+   "id": "krom",
+   "q": {
+    "tr": "Guleman krom yatakları hangi ildedir?",
+    "en": "Which province are the Guleman chromium deposits in?"
+   },
+   "a": {
+    "tr": "Elazığ",
+    "en": "Elazığ"
+   },
+   "wrong": [
+    {
+     "tr": "Zonguldak",
+     "en": "Zonguldak"
+    },
+    {
+     "tr": "Edirne",
+     "en": "Edirne"
+    },
+    {
+     "tr": "Aydın",
+     "en": "Aydın"
+    }
+   ],
+   "provinces": [
+    "23"
+   ]
+  },
+  {
+   "id": "demir",
+   "q": {
+    "tr": "Divriği demir yatakları hangi ildedir?",
+    "en": "Which province are the Divriği iron deposits in?"
+   },
+   "a": {
+    "tr": "Sivas",
+    "en": "Sivas"
+   },
+   "wrong": [
+    {
+     "tr": "Artvin",
+     "en": "Artvin"
+    },
+    {
+     "tr": "Muğla",
+     "en": "Muğla"
+    },
+    {
+     "tr": "Tekirdağ",
+     "en": "Tekirdağ"
+    }
+   ],
+   "provinces": [
+    "58"
+   ]
+  },
+  {
+   "id": "bakir",
+   "q": {
+    "tr": "Murgul bakır yatakları hangi ildedir?",
+    "en": "Which province are the Murgul copper deposits in?"
+   },
+   "a": {
+    "tr": "Artvin",
+    "en": "Artvin"
+   },
+   "wrong": [
+    {
+     "tr": "Sivas",
+     "en": "Sivas"
+    },
+    {
+     "tr": "Konya",
+     "en": "Konya"
+    },
+    {
+     "tr": "Edirne",
+     "en": "Edirne"
+    }
+   ],
+   "provinces": [
+    "08"
+   ]
+  },
+  {
+   "id": "rafineri",
+   "q": {
+    "tr": "Türkiye'nin ilk petrol rafinerisi hangi ilde kurulmuştur?",
+    "en": "In which province was Türkiye's first oil refinery built?"
+   },
+   "a": {
+    "tr": "Batman",
+    "en": "Batman"
+   },
+   "wrong": [
+    {
+     "tr": "İzmit",
+     "en": "İzmit"
+    },
+    {
+     "tr": "İzmir",
+     "en": "İzmir"
+    },
+    {
+     "tr": "Mersin",
+     "en": "Mersin"
+    }
+   ],
+   "provinces": [
+    "72"
+   ]
+  },
+  {
+   "id": "jeotermal",
+   "q": {
+    "tr": "Türkiye'nin ilk jeotermal elektrik santrali hangi ildedir? (Sarayköy-Kızıldere)",
+    "en": "Where is Türkiye's first geothermal power plant (Sarayköy-Kızıldere)?"
+   },
+   "a": {
+    "tr": "Denizli",
+    "en": "Denizli"
+   },
+   "wrong": [
+    {
+     "tr": "Rize",
+     "en": "Rize"
+    },
+    {
+     "tr": "Erzurum",
+     "en": "Erzurum"
+    },
+    {
+     "tr": "Edirne",
+     "en": "Edirne"
+    }
+   ],
+   "provinces": [
+    "20"
+   ]
+  },
+  {
+   "id": "nukleer",
+   "q": {
+    "tr": "Akkuyu Nükleer Santrali hangi ildedir?",
+    "en": "Which province is the Akkuyu nuclear power plant in?"
+   },
+   "a": {
+    "tr": "Mersin",
+    "en": "Mersin"
+   },
+   "wrong": [
+    {
+     "tr": "Sinop",
+     "en": "Sinop"
+    },
+    {
+     "tr": "Antalya",
+     "en": "Antalya"
+    },
+    {
+     "tr": "Muğla",
+     "en": "Muğla"
+    }
+   ],
+   "provinces": [
+    "33"
+   ]
+  },
+  {
+   "id": "kiyi",
+   "q": {
+    "tr": "Kıyı uzunluğu en fazla olan il hangisidir?",
+    "en": "Which province has the longest coastline?"
+   },
+   "a": {
+    "tr": "Muğla",
+    "en": "Muğla"
+   },
+   "wrong": [
+    {
+     "tr": "İzmir",
+     "en": "İzmir"
+    },
+    {
+     "tr": "Antalya",
+     "en": "Antalya"
+    },
+    {
+     "tr": "Sinop",
+     "en": "Sinop"
+    }
+   ],
+   "provinces": [
+    "48"
+   ]
+  },
+  {
+   "id": "en_buyuk_il",
+   "q": {
+    "tr": "Yüzölçümü en büyük il hangisidir?",
+    "en": "Which is the largest province by area?"
+   },
+   "a": {
+    "tr": "Konya",
+    "en": "Konya"
+   },
+   "wrong": [
+    {
+     "tr": "Sivas",
+     "en": "Sivas"
+    },
+    {
+     "tr": "Erzurum",
+     "en": "Erzurum"
+    },
+    {
+     "tr": "Ankara",
+     "en": "Ankara"
+    }
+   ],
+   "provinces": [
+    "42"
+   ]
+  },
+  {
+   "id": "en_kucuk_il",
+   "q": {
+    "tr": "Yüzölçümü en küçük il hangisidir?",
+    "en": "Which is the smallest province by area?"
+   },
+   "a": {
+    "tr": "Yalova",
+    "en": "Yalova"
+   },
+   "wrong": [
+    {
+     "tr": "Kilis",
+     "en": "Kilis"
+    },
+    {
+     "tr": "Bartın",
+     "en": "Bartın"
+    },
+    {
+     "tr": "Düzce",
+     "en": "Düzce"
+    }
+   ],
+   "provinces": [
+    "77"
+   ]
+  },
+  {
+   "id": "en_dogu",
+   "q": {
+    "tr": "Türkiye'nin en doğu ucu hangi ildedir?",
+    "en": "Which province has Türkiye's easternmost point?"
+   },
+   "a": {
+    "tr": "Iğdır",
+    "en": "Iğdır"
+   },
+   "wrong": [
+    {
+     "tr": "Hakkari",
+     "en": "Hakkari"
+    },
+    {
+     "tr": "Kars",
+     "en": "Kars"
+    },
+    {
+     "tr": "Van",
+     "en": "Van"
+    }
+   ],
+   "provinces": [
+    "76"
+   ]
+  },
+  {
+   "id": "en_bati",
+   "q": {
+    "tr": "Türkiye'nin en batı ucu hangi ildedir?",
+    "en": "Which province has Türkiye's westernmost point?"
+   },
+   "a": {
+    "tr": "Çanakkale",
+    "en": "Çanakkale"
+   },
+   "wrong": [
+    {
+     "tr": "İzmir",
+     "en": "İzmir"
+    },
+    {
+     "tr": "Edirne",
+     "en": "Edirne"
+    },
+    {
+     "tr": "Muğla",
+     "en": "Muğla"
+    }
+   ],
+   "provinces": [
+    "17"
+   ]
+  },
+  {
+   "id": "en_kuzey",
+   "q": {
+    "tr": "Türkiye'nin en kuzey ucu hangi ildedir?",
+    "en": "Which province has Türkiye's northernmost point?"
+   },
+   "a": {
+    "tr": "Sinop",
+    "en": "Sinop"
+   },
+   "wrong": [
+    {
+     "tr": "Kırklareli",
+     "en": "Kırklareli"
+    },
+    {
+     "tr": "Kastamonu",
+     "en": "Kastamonu"
+    },
+    {
+     "tr": "Artvin",
+     "en": "Artvin"
+    }
+   ],
+   "provinces": [
+    "57"
+   ]
+  },
+  {
+   "id": "en_guney",
+   "q": {
+    "tr": "Türkiye'nin en güney ucu hangi ildedir?",
+    "en": "Which province has Türkiye's southernmost point?"
+   },
+   "a": {
+    "tr": "Hatay",
+    "en": "Hatay"
+   },
+   "wrong": [
+    {
+     "tr": "Mersin",
+     "en": "Mersin"
+    },
+    {
+     "tr": "Antalya",
+     "en": "Antalya"
+    },
+    {
+     "tr": "Kilis",
+     "en": "Kilis"
+    }
+   ],
+   "provinces": [
+    "31"
+   ]
+  },
+  {
+   "id": "volkanik_dag",
+   "q": {
+    "tr": "Aşağıdakilerden hangisi volkanik bir dağdır?",
+    "en": "Which of these is a volcanic mountain?"
+   },
+   "a": {
+    "tr": "Erciyes Dağı",
+    "en": "Mount Erciyes"
+   },
+   "wrong": [
+    {
+     "tr": "Uludağ",
+     "en": "Uludağ"
+    },
+    {
+     "tr": "Kaz Dağı",
+     "en": "Mount Ida"
+    },
+    {
+     "tr": "Bozdağlar",
+     "en": "Bozdağlar"
+    }
+   ],
+   "provinces": [
+    "38"
+   ]
+  },
+  {
+   "id": "horst",
+   "q": {
+    "tr": "Aşağıdakilerden hangisi kırılma (horst) ile oluşmuş bir dağdır?",
+    "en": "Which of these is a fault-block (horst) mountain?"
+   },
+   "a": {
+    "tr": "Bozdağlar",
+    "en": "Bozdağlar"
+   },
+   "wrong": [
+    {
+     "tr": "Ağrı Dağı",
+     "en": "Mount Ararat"
+    },
+    {
+     "tr": "Erciyes Dağı",
+     "en": "Mount Erciyes"
+    },
+    {
+     "tr": "Hasan Dağı",
+     "en": "Mount Hasan"
+    }
+   ],
+   "provinces": [
+    "35",
+    "45"
+   ]
+  }
+ ]
+}

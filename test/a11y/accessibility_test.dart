@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -12,6 +13,8 @@ import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
+import 'package:globsi/core/data/province.dart';
+import 'package:globsi/core/geo/geo_codec.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/features/flags_learn/flags_learn_screen.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
@@ -29,6 +32,10 @@ import 'package:globsi/features/practice/practice_screen.dart';
 import 'package:globsi/features/practice/practice_variants_screen.dart';
 import 'package:globsi/features/settings/settings_screen.dart';
 import 'package:globsi/features/stats/stats_screen.dart';
+import 'package:globsi/features/turkey/engine/exam_data.dart';
+import 'package:globsi/features/turkey/exam_screen.dart';
+import 'package:globsi/features/turkey/turkey_explore_screen.dart';
+import 'package:globsi/features/turkey/turkey_providers.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -38,11 +45,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   late CountryCatalog catalog;
   late GlobeGeometry geometry;
+  late GlobeGeometry turkey;
+  late List<Province> provinces;
+  late ExamData exam;
 
   setUpAll(() async {
     final repository = CountryRepository(rootBundle);
     catalog = await repository.loadCatalog();
     geometry = GlobeGeometry(await repository.loadGeo());
+    turkey = GlobeGeometry(
+      GeoCodec.decode(await rootBundle.load(turkeyGeoAsset)),
+    );
+    provinces = [
+      for (final p in (jsonDecode(
+        File('assets/data/tr/provinces.json').readAsStringSync(),
+      ) as List).cast<Map<String, Object?>>())
+        Province.fromJson(p),
+    ];
+    exam = ExamData.fromJson(
+      jsonDecode(File('assets/data/tr/exam.json').readAsStringSync())
+          as Map<String, Object?>,
+      provinces,
+    );
   });
 
   Future<void> pump(
@@ -67,6 +91,9 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           countryCatalogProvider.overrideWith((ref) => catalog),
           globeGeometryProvider.overrideWith((ref) => geometry),
+          turkeyGeometryProvider.overrideWith((ref) => turkey),
+          provincesProvider.overrideWith((ref) => provinces),
+          examDataProvider.overrideWith((ref) => exam),
           todayProvider.overrideWithValue(() => DateTime(2026, 12, 6)),
           footballersProvider.overrideWith(
             (ref) => parseFootballers(
@@ -221,6 +248,29 @@ void main() {
         await tester.pump();
         // Past the double-tap lock of the Next button and its color change.
         await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+      },
+    ),
+    'turkey map': (
+      const TurkeyExploreScreen(),
+      (tester) async {
+        tester.widget<GlobeView>(find.byType(GlobeView)).onCountryTap!('34');
+        await tester.pumpAndSettle();
+      },
+    ),
+    'exam setup': (ExamScreen(random: Random(1)), (_) async {}),
+    'answered exam': (
+      ExamScreen(random: Random(1)),
+      (tester) async {
+        await tapVisible(tester, find.text('Başla'));
+        await tester.pumpAndSettle();
+        if (find.byType(OptionButton).evaluate().isEmpty) {
+          tester.widget<GlobeView>(find.byType(GlobeView)).onCountryTap!('06');
+          await tester.pumpAndSettle();
+          await tapVisible(tester, find.text('Onayla'));
+        } else {
+          await tapVisible(tester, find.byType(OptionButton).first);
+        }
         await tester.pumpAndSettle();
       },
     ),

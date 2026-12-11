@@ -845,4 +845,82 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get globeSemanticsHint => 'Ülke bulmak için arama düğmesini kullanın';
+
+  @override
+  String get menuSectionExam => 'Sınava Hazırlık';
+
+  @override
+  String get menuTurkeyMap => 'Türkiye Haritası';
+
+  @override
+  String get menuTurkeyMapSubtitle => 'İller, plakalar ve bölgeler';
+
+  @override
+  String get turkeyRecenter => 'Türkiye\'yi ortala';
+
+  @override
+  String get turkeyExploreHint =>
+      'Bir ile dokun: adı, plakası ve bölgesi görünür';
+
+  @override
+  String provinceDetails(int plate, String region) {
+    return 'Plaka $plate · $region Bölgesi';
+  }
+
+  @override
+  String get regionMarmara => 'Marmara';
+
+  @override
+  String get regionAegean => 'Ege';
+
+  @override
+  String get regionMediterranean => 'Akdeniz';
+
+  @override
+  String get regionCentralAnatolia => 'İç Anadolu';
+
+  @override
+  String get regionBlackSea => 'Karadeniz';
+
+  @override
+  String get regionEasternAnatolia => 'Doğu Anadolu';
+
+  @override
+  String get regionSoutheasternAnatolia => 'Güneydoğu Anadolu';
+
+  @override
+  String get menuExam => 'YKS/KPSS Coğrafya';
+
+  @override
+  String get menuExamSubtitle => 'İller, iklim, tarım, göller, dağlar';
+
+  @override
+  String get examIntro =>
+      'Türkiye coğrafyasından 10 soru: haritada gösterilen yeri bil, haritada bul ya da şıklardan seç.';
+
+  @override
+  String get examTopics => 'Konular';
+
+  @override
+  String get examSelectAll => 'Tümünü seç';
+
+  @override
+  String get examSelectNone => 'Temizle';
+
+  @override
+  String get examPickTopic => 'En az bir konu seç';
+
+  @override
+  String get examFindHint => 'Haritada bir ile dokun, sonra onayla';
+
+  @override
+  String get examPicked => 'İl seçildi. Onayla ya da başka bir ile dokun';
+
+  @override
+  String examAnswerWas(String answer) {
+    return 'Doğru cevap: $answer';
+  }
+
+  @override
+  String get examChangeTopics => 'Konuları değiştir';
 }

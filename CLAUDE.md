@@ -185,6 +185,15 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - Ajan elenirse ülkeyi arama listesinden tahmin eder: bilirse Ajan, bilemezse Subaylar kazanır. Tek Subay kalırsa Ajan kazanır.
 - Ülke havuzu varsayılan zorluk 1–2, isteğe bağlı zorlar da. İstatistik tutulmaz, reklam gösterilmez.
 
+## 6.2 YKS/KPSS Türkiye coğrafyası
+
+- Ana menüde "Sınava Hazırlık" bölümü: **Türkiye Haritası** (`features/turkey/turkey_explore_screen.dart`, ile dokununca ad, plaka, bölge) ve **YKS/KPSS Coğrafya** (`exam_screen.dart`).
+- Harita: ayrı bir düz harita yok; küre Türkiye'ye dönük ve yakın (`turkeyCamera`, zoom 8) çizilir. İller `assets/geo/turkey.geo.bin` (Natural Earth 1:10m admin-1, `tool/build_turkey_geo.dart`), çevredeki dünya `GlobeView.backdrop` ile tek renk çizilir (dünya verisindeki `TR` atlanır). İl kimliği iki haneli plaka (`"06"`).
+- İller ve bölgeler: `assets/data/tr/provinces.json` (`Province`, `Region`).
+- Sorular: `assets/data/tr/exam.json` (konular: iller (veriden üretilir), tarım ürünleri, iklim tipleri, göller, dağlar, boğaz/körfezler + elle yazılmış genel bilgiler). Motor saf Dart: `engine/exam_data.dart`, `engine/exam_round.dart` (`ExamQuestionGenerator`, `Random` enjekte). Soru türleri: haritada gösterileni bil (4 şık), haritada bul (ile dokun, ad cevaptan önce yazılmaz), özellik sorusu ("hangi bölgede", "oluşum türü"), ters soru ("plakası 34 olan il"), elle yazılmış soru. Konular sırayla soru verir; az ögeli konu (iklim) aynı ögeyi başka soru türüyle tekrar sorabilir.
+- Seçilen konular `examTopics` ile hatırlanır. Henüz istatistik/akıllı tekrar yok. Banner yalnızca özet ekranında.
+- Yeni bilgi eklerken yalnızca ders kitaplarında yerleşik, tartışmasız bilgiler kullanılır; emin olunmayan sınıflandırma (ör. dağların oluşum türü dörtten az seçenekli) elle yazılmış soru olarak eklenir.
+
 ## 7. İstatistik (yalnızca cihazda)
 
 - Ülke ve mod bazında doğru/yanlış sayıları
