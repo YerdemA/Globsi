@@ -375,6 +375,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterRandomShort => 'random choices';
 
   @override
+  String get settingsSound => 'Sound effects';
+
+  @override
+  String get settingsSoundHint =>
+      'Taps, right/wrong answers and the opening. Silent when the phone is.';
+
+  @override
   String get settingsResetStats => 'Reset statistics';
 
   @override

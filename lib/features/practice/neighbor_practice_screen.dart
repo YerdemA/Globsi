@@ -7,6 +7,7 @@ import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/practice_stats.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
@@ -88,8 +89,13 @@ class _NeighborPracticeScreenState
       _newBest = false;
       _newBadges = const [];
     });
-    if (next.isFinished) unawaited(_record(next));
+    if (next.isFinished) {
+      _sfx(Sfx.roundEnd);
+      unawaited(_record(next));
+    }
   }
+
+  void _sfx(Sfx sfx) => ref.read(soundEffectsProvider).play(sfx);
 
   Future<void> _record(NeighborRoundState round) async {
     final badgesBefore = ref.read(badgesProvider);
@@ -106,7 +112,10 @@ class _NeighborPracticeScreenState
         );
     if (!mounted) return;
     final earned = newlyEarned(badgesBefore, ref.read(badgesProvider));
-    if (earned.isNotEmpty) setState(() => _newBadges = earned);
+    if (earned.isNotEmpty) {
+      setState(() => _newBadges = earned);
+      _sfx(Sfx.badge);
+    }
     _ads(
       (ads) => ads.prepareInterstitial(ref.read(statsProvider).roundsCompleted),
     );
@@ -238,7 +247,11 @@ class _NeighborPracticeScreenState
       // The map after answering is a bonus; questions never wait for it.
       geometry: ref.watch(globeGeometryProvider).value,
       countryById: (id) => catalog[id],
-      onConfirm: (picked) => setState(() => _round = round.answer(picked)),
+      onConfirm: (picked) {
+        final next = round.answer(picked);
+        setState(() => _round = next);
+        _sfx(next.currentResult!.isPerfect ? Sfx.correct : Sfx.wrong);
+      },
       onContinue: () => _continue(round),
     );
   }

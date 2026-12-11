@@ -704,6 +704,18 @@ abstract class AppLocalizations {
   /// **'rastgele şıklar'**
   String get filterRandomShort;
 
+  /// No description provided for @settingsSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses efektleri'**
+  String get settingsSound;
+
+  /// No description provided for @settingsSoundHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokunma, doğru/yanlış ve açılış sesleri. Telefon sessizdeyse çalmaz.'**
+  String get settingsSoundHint;
+
   /// No description provided for @settingsResetStats.
   ///
   /// In tr, this message translates to:

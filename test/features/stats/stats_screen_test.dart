@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/settings/settings_screen.dart';
 import 'package:globsi/features/stats/stats_screen.dart';
@@ -101,6 +102,11 @@ void main() {
     tester,
   ) async {
     final container = await pump(tester, const SettingsScreen());
+    await tester.scrollUntilVisible(
+      find.text('İstatistikleri sıfırla'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('İstatistikleri sıfırla'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Vazgeç'));
@@ -113,5 +119,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(statsProvider).isEmpty, isTrue);
     expect(find.text('İstatistikler sıfırlandı.'), findsOneWidget);
+  });
+
+  testWidgets('settings turn sound effects off', (tester) async {
+    final container = await pump(tester, const SettingsScreen());
+    expect(container.read(soundEnabledProvider), isTrue);
+    await tester.tap(find.text('Ses efektleri'));
+    await tester.pumpAndSettle();
+    expect(container.read(soundEnabledProvider), isFalse);
   });
 }

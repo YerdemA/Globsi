@@ -9,6 +9,9 @@ import 'package:globsi/core/ads/ad_platform.dart'
     if (dart.library.js_interop) 'package:globsi/core/ads/ad_platform_web.dart';
 import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/data/preferences.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
+import 'package:globsi/core/sound/sound_platform.dart'
+    if (dart.library.js_interop) 'package:globsi/core/sound/sound_platform_web.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,11 +22,14 @@ Future<void> main() async {
   final adHistory = AdHistory(prefs);
   await adHistory.startSession();
   final ads = createAdService(adHistory);
+  final sounds = createSoundPlayer()
+    ..load([for (final s in Sfx.values) s.asset]);
   runApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         adServiceProvider.overrideWithValue(ads),
+        soundPlayerProvider.overrideWithValue(sounds),
       ],
       child: const GlobsiApp(),
     ),

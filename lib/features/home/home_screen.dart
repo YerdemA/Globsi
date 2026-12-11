@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/globsi_wordmark.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/daily_service.dart';
@@ -278,7 +281,10 @@ class _MenuCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
       child: InkWell(
-        onTap: () => context.push(route),
+        onTap: () {
+          playSfx(context, Sfx.tap);
+          unawaited(context.push(route));
+        },
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(

@@ -355,6 +355,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get filterRandomShort => 'rastgele şıklar';
 
   @override
+  String get settingsSound => 'Ses efektleri';
+
+  @override
+  String get settingsSoundHint =>
+      'Dokunma, doğru/yanlış ve açılış sesleri. Telefon sessizdeyse çalmaz.';
+
+  @override
   String get settingsResetStats => 'İstatistikleri sıfırla';
 
   @override

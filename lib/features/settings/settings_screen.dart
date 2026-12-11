@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/app/app_info.dart';
 import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_service.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/core/ui/app_logo.dart';
@@ -78,6 +79,15 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const Divider(),
+            SwitchListTile(
+              secondary: const Icon(Icons.volume_up_outlined),
+              title: Text(l10n.settingsSound),
+              subtitle: Text(l10n.settingsSoundHint),
+              value: ref.watch(soundEnabledProvider),
+              onChanged: (on) => unawaited(
+                ref.read(soundEnabledProvider.notifier).setEnabled(enabled: on),
+              ),
+            ),
             ValueListenableBuilder(
               valueListenable: ref
                   .watch(adServiceProvider)

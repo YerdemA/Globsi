@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
@@ -25,10 +26,13 @@ import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/sound/recording_sound_player.dart';
+
 void main() {
   late CountryCatalog catalog;
   late GlobeGeometry geometry;
   late ProviderContainer container;
+  late RecordingSoundPlayer sounds;
 
   setUpAll(() async {
     final repository = CountryRepository(rootBundle);
@@ -46,9 +50,11 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
+    sounds = RecordingSoundPlayer();
     container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        soundPlayerProvider.overrideWithValue(sounds),
         countryCatalogProvider.overrideWith((ref) => catalog),
         globeGeometryProvider.overrideWith((ref) => geometry),
         footballersProvider.overrideWith(
@@ -123,6 +129,13 @@ void main() {
         find.textContaining(RegExp(r'^(Correct!|Wrong\.)')),
         findsOneWidget,
       );
+      // The answer is heard too.
+      expect(
+        sounds.played.last,
+        find.text('Correct!').evaluate().isNotEmpty
+            ? Sfx.correct.asset
+            : Sfx.wrong.asset,
+      );
       await tester.tap(find.text(i == 9 ? 'See results' : 'Continue'));
       await tester.pumpAndSettle();
     }
@@ -140,6 +153,10 @@ void main() {
     expect(find.text('New best score!'), findsNothing);
     expect(find.text('New badge: First round'), findsOneWidget);
     expect(find.text('Main menu'), findsOneWidget);
+    expect(
+      sounds.played,
+      containsAllInOrder([Sfx.roundEnd.asset, Sfx.badge.asset]),
+    );
 
     await tester.tap(find.text('Play again'));
     await tester.pumpAndSettle();
@@ -211,8 +228,10 @@ void main() {
     });
     expect(find.text('Show the continent'), findsNothing);
 
+    sounds.played.clear();
     globe.onCountryTap!(wrong.id);
     await tester.pump();
+    expect(sounds.played, [Sfx.tap.asset]);
     // The pick is not named before answering: that would give it away.
     expect(find.textContaining(wrong.name.en), findsNothing);
     expect(

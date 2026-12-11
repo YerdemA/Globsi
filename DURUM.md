@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-12_
 
 ## Önceki adım
-**Play Console'a gönderim** (2026-12-07): 1.1.0+2 kapalı test sürümü incelemeye gönderildi; gerçek reklam ve AB onay formu denendi.
+**Aşama 17** (2026-12-12): Haritada bul'da seçilen ülke cevaptan önce adlandırılmıyor; "Kıtayı göster" ipucu kıtayı kürede çerçeveliyor.
 
 ## Şu an
-**Aşama 17 tamam** (2026-12-12): Haritada bul modunda seçilen ülkenin adı cevaptan önce yazılmıyor; her soruda "Kıtayı göster" ipucu kıtayı kürede çerçeveliyor. Paralelde Google incelemesi ve kapalı test sürüyor.
+**Aşama 18 tamam** (2026-12-12): Sentezlenmiş ses efektleri (açılış, dokunma, doğru/yanlış, tur sonu, rozet), paket eklenmeden (Android `SoundPool`, web Web Audio). Ayarlar'da "Ses efektleri" anahtarı, varsayılan açık. arm64 APK 22,0 MB (önce 21,9), web derlemesi çalışıyor.
 
 ## Sonraki adım
-**Aşama 18 — Ses efektleri** (sentezlenmiş sesler, varsayılan açık), ardından **Aşama 19 — YKS/KPSS Türkiye coğrafyası** (ROADMAP'te ayrıntılı).
+**Aşama 19 — YKS/KPSS Türkiye coğrafyası**: önce veri (Türkiye il sınırları, Natural Earth admin-1 1:10m; ham veri indirilmeli) ve düz Türkiye haritası çizimi.
 
 ## Gelecek işler (kullanıcı notu, 2026-12-07)
 1. **Mobil arayüz daha kullanışlı ve estetik olmalı.** Ekran ekran gözden geçirme, sorunları listeleme, tasarım önerisi; kullanıcıyla netleştirilecek.
@@ -37,6 +37,8 @@ _Son güncelleme: 2026-12-12_
 - İzin gerektiren işler ve elle yapılması gerekenler aşağıdaki listeye yazılır ve sonraya bırakılır.
 
 ## Kullanıcıdan beklenenler (izin / elle)
+- Ses efektlerini gerçek telefonda dinleme (Aşama 18): sesler hoş mu, yüksek mi, açılış sesi animasyonla uyumlu mu? Sessiz modda çalmadığını kontrol et. Değiştirmek için `tool/build_sounds.dart`.
+- Haritada bul'daki kıta çerçevesinin rengi/kalınlığı telefonda yeterince belirgin mi? (Aşama 17)
 - Gerçek telefonda kontrol: iki parmakla yakınlaştırma parmakların arasındaki noktaya göre doğal hissettiriyor mu? (Aşama 8)
 - Gerçek telefonda Sınır Komşusu Modu: özellikle Rusya ve Çin gibi 28 şıklı sorular rahat kullanılıyor mu? (Aşama 9)
 - Zorluk etiketlerini gözden geçirme (Aşama 11): kapalı testten gelen istatistiklerle; hangi ülkelerin çok karıştırıldığına bakılıp `difficulty` değerleri ayarlanmalı

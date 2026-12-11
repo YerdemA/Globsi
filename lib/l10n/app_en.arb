@@ -101,6 +101,8 @@
   "statsBestScores": "Best scores",
   "filterSimilarShort": "similar choices",
   "filterRandomShort": "random choices",
+  "settingsSound": "Sound effects",
+  "settingsSoundHint": "Taps, right/wrong answers and the opening. Silent when the phone is.",
   "settingsResetStats": "Reset statistics",
   "settingsResetStatsHint": "Deletes all answer counts and best scores",
   "resetStatsTitle": "Reset statistics?",

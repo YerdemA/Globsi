@@ -1,5 +1,6 @@
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/engine/neighbor_round.dart';
@@ -150,11 +151,14 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
                             feedback: _feedbackFor(option.id, result),
                             onChanged: result != null
                                 ? null
-                                : (on) => setState(
-                                    () => on
-                                        ? _picked.add(option.id)
-                                        : _picked.remove(option.id),
-                                  ),
+                                : (on) {
+                                    playSfx(context, Sfx.tap);
+                                    setState(
+                                      () => on
+                                          ? _picked.add(option.id)
+                                          : _picked.remove(option.id),
+                                    );
+                                  },
                           ),
                       ],
                     ),

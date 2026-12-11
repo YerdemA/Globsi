@@ -197,6 +197,8 @@
   "statsBestScores": "En iyi skorlar",
   "filterSimilarShort": "benzer şıklar",
   "filterRandomShort": "rastgele şıklar",
+  "settingsSound": "Ses efektleri",
+  "settingsSoundHint": "Dokunma, doğru/yanlış ve açılış sesleri. Telefon sessizdeyse çalmaz.",
   "settingsResetStats": "İstatistikleri sıfırla",
   "settingsResetStatsHint": "Tüm doğru/yanlış sayıları ve en iyi skorlar silinir",
   "resetStatsTitle": "İstatistikler sıfırlansın mı?",

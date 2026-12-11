@@ -42,6 +42,7 @@ dependencies:
   material_ui: ^1.12.0
   shared_preferences: ^2.5.6
   vector_graphics: ^1.2.4
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -70,6 +71,7 @@ flutter:
     - assets/data/
     - assets/geo/
     - assets/legal/
+    - assets/sounds/
     # Flags are compiled to vector_graphics binaries at build time; load them
     # with AssetBytesLoader (see lib/core/ui/flag_image.dart).
     - path: assets/flags/

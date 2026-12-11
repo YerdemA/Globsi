@@ -5,6 +5,7 @@ import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_camera.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/geo/mean_direction.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/core/ui/split_layout.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
@@ -99,7 +100,10 @@ class _FindQuestionViewState extends State<FindQuestionView>
   void _onTap(String? id) {
     if (widget.state.isAnswered) return;
     final country = id == null ? null : _byId[id];
-    if (country != null) setState(() => _picked = country);
+    if (country != null) {
+      playSfx(context, Sfx.tap);
+      setState(() => _picked = country);
+    }
   }
 
   void _showContinent() {

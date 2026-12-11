@@ -322,12 +322,12 @@ Hedef: GitHub Pages üzerinden ücretsiz, iOS Safari'de ana ekrana eklenebilen (
 
 ## Aşama 18 — Ses efektleri (istek: 2026-12-11)
 Karar (2026-12-11): sesler kendi aracımızla sentezlenir (lisans derdi yok), varsayılan **açık**, Ayarlar'dan kapatılabilir.
-- [ ] `tool/build_sounds.dart`: kısa sesleri (açılış jingle'ı, dokunma tıkı, doğru, yanlış, tur sonu, rozet) saf Dart ile sentezleyip `assets/sounds/*.wav` (veya daha küçükse ogg) olarak yazar. Toplam hedef ≤ 60 KB.
-- [ ] Küçük bir ses paketi (adayı: `audioplayers`; APK'ya etkisi ölçülür, gerekirse daha hafif bir seçenek) ve `core/sound/sound_service.dart` (Riverpod; ayar kapalıysa hiçbir şey çalmaz, ses yüklenemezse akış bozulmaz).
-- [ ] Çalma noktaları: açılış animasyonu, şık/düğme dokunuşları, doğru/yanlış, tur özeti, yeni rozet, küre dokunuşu (ülke seçimi).
-- [ ] Ayarlar: "Ses efektleri" anahtarı (`shared_preferences`), sistem sesi kapalıysa da sessiz.
-- [ ] Web: aynı servis; tarayıcı ilk dokunuştan önce ses çalmaz, açılış sesi web'de atlanır.
-- [ ] Testler: ayar kapalıyken çalma çağrısı yapılmaz; sentez aracının çıktısı belirli (aynı girdi → aynı bayt).
+- [x] `tool/build_sounds.dart`: açılış, dokunma, doğru, yanlış, tur sonu ve rozet seslerini saf Dart ile sentezleyip `assets/sounds/*.wav` (16 kHz, 16 bit mono) yazar. Toplam 111 KB (hedef 60 KB'tı; 8 bit/µ-law tarayıcılarda güvenilir çalmadığı için 16 bit'te kalındı).
+- [x] Paket eklenmedi: Android'de `SoundPool` (`android/.../SoundEffects.kt`, `globsi/sound` kanalı), web'de Web Audio (`web` paketi, zaten dolaylı bağımlılıktı). Dart tarafı `core/sound/sound_effects.dart` (`Sfx`, `SoundPlayer`, `soundEffectsProvider`, `playSfx`); yüklenemeyen ses sessizce atlanır.
+- [x] Çalma noktaları: açılış animasyonu, ana menü kartları, Keşfet'te ülke seçimi, kart çevirme, Haritada bul ve Sınır Komşuları seçimleri (dokunma), doğru/yanlış (pratik, günlük, komşular), tur sonu, yeni rozet. Ekip Modu sessiz.
+- [x] Ayarlar: "Ses efektleri" anahtarı (`soundEffects`). Android'de telefon sessiz/titreşimdeyse çalmaz.
+- [x] Web: tarayıcı ilk dokunuştan önce ses çalmadığı için açılış sesi web'de atlanır.
+- [x] Testler: ayar kapalıyken çalınmaz, bozuk ayar açık sayılır, sesler belirli ve depodaki dosyalarla aynı, pratik turunda doğru/yanlış/tur sonu/rozet sesleri çalınıyor.
 
 **Kabul:** Sesler kısa ve rahatsız etmiyor, kapatılabiliyor, APK en fazla ~0,5 MB büyüyor.
 

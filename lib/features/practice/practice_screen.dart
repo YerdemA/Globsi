@@ -9,6 +9,7 @@ import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/practice_stats.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
@@ -100,7 +101,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
   void _answer(Country country) {
     final round = _round!;
     setState(() => _round = round.answer(country));
+    _sfx(country.id == round.current.answer.id ? Sfx.correct : Sfx.wrong);
   }
+
+  void _sfx(Sfx sfx) => ref.read(soundEffectsProvider).play(sfx);
 
   void _continue(RoundState round) {
     final next = round.next();
@@ -109,7 +113,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       _newBest = false;
       _newBadges = const [];
     });
-    if (next.isFinished) unawaited(_record(next));
+    if (next.isFinished) {
+      _sfx(Sfx.roundEnd);
+      unawaited(_record(next));
+    }
   }
 
   Future<void> _record(RoundState round) async {
@@ -131,7 +138,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
         );
     if (!mounted) return;
     final earned = newlyEarned(badgesBefore, ref.read(badgesProvider));
-    if (earned.isNotEmpty) setState(() => _newBadges = earned);
+    if (earned.isNotEmpty) {
+      setState(() => _newBadges = earned);
+      _sfx(Sfx.badge);
+    }
     // Preload a full-screen ad now, in case leaving the summary may show one.
     _ads(
       (ads) => ads.prepareInterstitial(ref.read(statsProvider).roundsCompleted),

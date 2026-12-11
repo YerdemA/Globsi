@@ -225,6 +225,7 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 - Material 3, açık ve koyu tema. Renkler ikondan gelir (`lib/app/theme.dart`): gece indigosu yüzeyler, ana renk turkuaz, ikinci renk kehribar.
 - Tema: Ayarlar'dan sistem/açık/koyu (`features/settings/theme_mode_provider.dart`).
 - Açılış: Android splash'ten devam eden kısa animasyon, dokununca geçilir, uygulama her başladığında oynar (`features/intro/intro_overlay.dart`). Sistem animasyonları kapalıysa atlanır.
+- Ses efektleri: `core/sound/sound_effects.dart` (`playSfx(context, Sfx.tap)` veya `soundEffectsProvider`). Sesler `tool/build_sounds.dart` ile sentezlenir (`assets/sounds/`, paket yok: Android `SoundPool` kanalı, web Web Audio). Varsayılan açık, Ayarlar'dan kapanır; telefon sessizdeyse çalmaz. Soru ekranlarında yalnızca kısa dokunma ve doğru/yanlış sesleri.
 - Ad yazısı: `core/ui/globsi_wordmark.dart` (o harfi gezegen gibi yuvarlak, üstünde yıldız; ek yazı tipi yok).
 - Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Günlük Meydan Okuma, Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları, Futbol) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
 - Tüm metinler ARB dosyalarından gelir. Koda sabit Türkçe/İngilizce metin yazılmaz.
@@ -259,6 +260,7 @@ flutter test
 dart run tool/build_geo_data.dart
 dart run tool/fetch_country_facts.dart   # ağ gerekir; Wikidata
 dart run tool/fetch_footballers.dart     # ağ gerekir; Wikidata
+dart run tool/build_sounds.dart          # ses efektlerini yeniden üretir
 flutter gen-l10n
 flutter run --release
 flutter build appbundle --release

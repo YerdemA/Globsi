@@ -76,3 +76,8 @@ kamu malıdır. Yalnızca ölçeklenebilmeleri için `viewBox` eklendi.
 | `sml.svg` | [Flag of Somaliland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Somaliland.svg) |
 | `abh.svg` | [Flag of the Republic of Abkhazia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Abkhazia.svg) |
 | `ost.svg` | [Flag of South Ossetia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Ossetia.svg) |
+
+## Ses efektleri
+
+`assets/sounds/*.wav` dışarıdan alınmadı: `tool/build_sounds.dart` ile sinüs
+dalgalarından sentezlendi ve projenin parçasıdır. Lisans gerektirmez.

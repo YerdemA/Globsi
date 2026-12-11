@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/app_logo.dart';
 import 'package:globsi/core/ui/globsi_wordmark.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,6 +49,7 @@ class _IntroOverlayState extends State<IntroOverlay>
       _done = true;
     } else if (!_done && !_ticker.isActive) {
       _ticker.start();
+      playSfx(context, Sfx.intro);
     }
   }
 

@@ -18,4 +18,9 @@ extension SafePreferences on SharedPreferences {
     final int value => value,
     _ => null,
   };
+
+  bool? boolOrNull(String key) => switch (get(key)) {
+    final bool value => value,
+    _ => null,
+  };
 }

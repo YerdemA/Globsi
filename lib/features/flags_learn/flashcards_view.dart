@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:globsi/app/localized_names.dart';
 import 'package:globsi/core/data/country.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/features/flags_learn/flashcard_deck.dart';
 import 'package:globsi/l10n/app_localizations.dart';
@@ -191,6 +192,7 @@ class _FlipCardState extends State<FlipCard>
   void _toggle() {
     // Rebuilds the screen reader label for the side now shown.
     final turned = _turned;
+    playSfx(context, Sfx.tap);
     setState(() {});
     unawaited(turned ? _flip.reverse() : _flip.forward());
   }

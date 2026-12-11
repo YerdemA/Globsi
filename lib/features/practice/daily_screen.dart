@@ -5,6 +5,7 @@ import 'package:globsi/app/router.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/practice/daily_calendar.dart';
@@ -53,12 +54,18 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
         round.current.options.firstWhere((o) => o.id == id),
       ),
     );
+    _sfx(id == round.current.answer.id ? Sfx.correct : Sfx.wrong);
   }
+
+  void _sfx(Sfx sfx) => ref.read(soundEffectsProvider).play(sfx);
 
   void _continue() {
     final next = _round!.next();
     setState(() => _round = next);
-    if (next.isFinished) unawaited(_record(next));
+    if (next.isFinished) {
+      _sfx(Sfx.roundEnd);
+      unawaited(_record(next));
+    }
   }
 
   Future<void> _record(RoundState round) async {
@@ -66,7 +73,10 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
     await ref.read(dailyProvider.notifier).record(_today, round.score);
     if (!mounted) return;
     final earned = newlyEarned(before, ref.read(badgesProvider));
-    if (earned.isNotEmpty) setState(() => _newBadges = earned);
+    if (earned.isNotEmpty) {
+      setState(() => _newBadges = earned);
+      _sfx(Sfx.badge);
+    }
   }
 
   Future<void> _confirmQuit() async {
