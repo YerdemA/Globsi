@@ -11,7 +11,7 @@ _Son güncelleme: 2026-12-12_
 **Aşama 19, ilk parça** (2026-12-12): Türkiye haritası (81 il, plaka, bölge) ve YKS/KPSS Coğrafya modu: iller, tarım ürünleri, iklim tipleri, göller, dağlar, boğaz/körfezler ve genel bilgi soruları; haritada bil, haritada bul ve şıklı sorular.
 
 ## Sonraki adım
-Göllerin haritada su olarak çizilmesi (Natural Earth 1:10m lakes), ardından YKS istatistiği ve yeni konular (ROADMAP Aşama 19 açık maddeleri).
+YKS istatistiği ve akıllı tekrar, ardından yeni konular (akarsular, ovalar, barajlar, nüfus) ve dünya konuları (ROADMAP Aşama 19 açık maddeleri). Göller artık haritada su olarak çiziliyor.
 
 ## Gelecek işler (kullanıcı notu, 2026-12-07)
 1. **Mobil arayüz daha kullanışlı ve estetik olmalı.** Ekran ekran gözden geçirme, sorunları listeleme, tasarım önerisi; kullanıcıyla netleştirilecek.

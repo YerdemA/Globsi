@@ -114,12 +114,14 @@ dosyasını yazar ve `countries.json` içindeki üretilen alanları günceller.
 ### 2b. Türkiye il sınırları (YKS/KPSS modu)
 
 ```bash
-curl -L -o tool/raw/ne_10m_admin_1_states_provinces.geojson \
-  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson
+base=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+for f in ne_10m_admin_1_states_provinces ne_10m_lakes; do
+  curl -L -o tool/raw/$f.geojson $base/$f.geojson
+done
 dart run tool/build_turkey_geo.dart          # varsayılan tolerans 0.004°
 ```
 
-Yaklaşık 40 MB'lık dosyadan yalnızca 81 il alınır; araç `assets/geo/turkey.geo.bin`
+Yaklaşık 40 MB'lık il dosyasından yalnızca 81 il, göl katmanından Türkiye'deki göller alınır; araç `assets/geo/turkey.geo.bin`
 dosyasını yazar ve `assets/data/tr/provinces.json` içindeki etiket noktalarını
 günceller.
 

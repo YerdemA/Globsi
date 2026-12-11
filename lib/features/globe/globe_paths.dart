@@ -8,6 +8,10 @@ import 'package:globsi/core/geo/horizon_clipper.dart';
 import 'package:globsi/core/geo/level_of_detail.dart';
 import 'package:globsi/core/geo/point_in_polygon.dart';
 
+/// Lakes in a map's data are non-selectable features with ids starting
+/// with `~` (see `tool/build_turkey_geo.dart`).
+bool isWater(String id) => id.startsWith('~');
+
 /// Screen-space layout of the globe for a view size and zoom.
 class GlobeLayout {
   new(Size size, double zoom)
@@ -43,6 +47,7 @@ class GlobeFrame {
     required this.selected,
     this.related,
     this.outline,
+    this.water,
   });
 
   final GlobeLayout layout;
@@ -59,6 +64,9 @@ class GlobeFrame {
 
   /// Outer edge of the outlined group; `null` when there is none.
   final Path? outline;
+
+  /// Lakes ([isWater] features); `null` when none is seen.
+  final Path? water;
 }
 
 /// Builds [GlobeFrame]s and reuses the last one while the camera, size and
@@ -138,12 +146,17 @@ class GlobePathCache {
 
     final fills = List.generate(geometry.colorCount, (_) => newPath());
     final otherLand = newPath();
+    Path? water;
     Path? selected;
     Path? related;
     final skipped = <int>{};
     for (final (i, feature) in geometry.features.indexed) {
       if (skipIds.contains(feature.id)) {
         skipped.add(i);
+        continue;
+      }
+      if (isWater(feature.id)) {
+        addFeature(feature, water ??= newPath());
         continue;
       }
       addFeature(
@@ -196,6 +209,7 @@ class GlobePathCache {
       selected: selected,
       related: related,
       outline: outline,
+      water: water,
     );
   }
 }

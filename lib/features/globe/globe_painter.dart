@@ -248,6 +248,19 @@ class GlobePainter extends CustomPainter {
         );
     }
 
+    // Lakes over everything filled, so a highlighted province keeps its
+    // lake.
+    if (frame.water case final water?) {
+      canvas
+        ..drawPath(water, fill..color = colors.ocean)
+        ..drawPath(
+          water,
+          stroke
+            ..color = colors.coast
+            ..strokeWidth = 0.7,
+        );
+    }
+
     if (selectedMarker case final m?) {
       final (x, y, z) = camera.projection.project(m.lat, m.lon);
       if (z >= 0) {

@@ -1,6 +1,8 @@
-// Converts Turkey's provinces from Natural Earth 1:10m admin-1 GeoJSON into
-// assets/geo/turkey.geo.bin and refreshes the province label points in
-// assets/data/tr/provinces.json.
+// Converts Turkey's provinces from Natural Earth 1:10m admin-1 GeoJSON, and
+// the lakes and reservoirs inside Turkey from the 1:10m lakes layer, into
+// assets/geo/turkey.geo.bin, and refreshes the province label points in
+// assets/data/tr/provinces.json. Lakes are non-selectable features with ids
+// starting with `~` (drawn as water).
 //
 // Usage: dart run tool/build_turkey_geo.dart [--raw=tool/raw]
 //        [--tolerance=0.004]
@@ -58,7 +60,21 @@ Future<void> main(List<String> args) async {
     return;
   }
 
-  final snapped = snapVertices([for (final id in ids) byPlate[id]!.polygons]);
+  // Lakes whose inside lies in a province (some cross a border).
+  final lakes = <RawFeature>[
+    for (final f in readGeoJson('$rawDir/ne_10m_lakes.geojson'))
+      if (byPlate.values.any(
+        (p) => containsPoint(p.polygons, interiorPoint(f.polygons)),
+      ))
+        f,
+  ];
+  // Ids must be ASCII; the names are printed below.
+  final lakeIds = [for (var i = 0; i < lakes.length; i++) '~$i'];
+
+  final snapped = snapVertices([
+    for (final id in ids) byPlate[id]!.polygons,
+    for (final f in lakes) f.polygons,
+  ]);
   final topology = Topology.build(snapped)
     ..simplify(tolerance)
     ..densify(1);
@@ -70,6 +86,15 @@ Future<void> main(List<String> args) async {
         isCountry: true,
         polygons: [
           for (final polygon in topology.polygonsOf(i))
+            GeoPolygon([for (final ring in polygon) _toFloat32(ring)]),
+        ],
+      ),
+    for (final (j, id) in lakeIds.indexed)
+      GeoFeature(
+        id: id,
+        isCountry: false,
+        polygons: [
+          for (final polygon in topology.polygonsOf(ids.length + j))
             GeoPolygon([for (final ring in polygon) _toFloat32(ring)]),
         ],
       ),
@@ -120,7 +145,10 @@ Future<void> main(List<String> args) async {
       .expand((p) => p.rings)
       .fold(0, (n, r) => n + r.length ~/ 2);
   stdout
-    ..writeln('provinces: ${features.length}, borders: ${borders.length}')
+    ..writeln('provinces: ${ids.length}, borders: ${borders.length}')
+    ..writeln(
+      'lakes: ${lakes.map((f) => f.properties['name'] ?? '?').join(', ')}',
+    )
     ..writeln('fill points: $points, tolerance: $tolerance°')
     ..writeln(
       'wrote $_outputPath (${(bytes.length / 1024).toStringAsFixed(0)} KB)',

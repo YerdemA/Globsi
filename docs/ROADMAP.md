@@ -340,7 +340,7 @@ Karar (2026-12-11): önce **Türkiye**; üç soru biçimi de: haritada işaretli
 - [x] Konu verisi `assets/data/tr/exam.json`: iller (bölge, plaka, haritada göster/bul), tarım ürünleri (18), iklim tipleri (4, bitki örtüsü ve yağış mevsimi), göller (24, oluşum türü), dağlar (12), boğaz ve körfezler (11), elle yazılmış 33 genel bilgi sorusu (yağış, rüzgârlar, madenler, enerji, uç noktalar).
 - [x] Motor (`engine/exam_round.dart`): konular sırayla soru verir; haritada bil, haritada bul, özellik, ters (plaka) ve elle yazılmış soru türleri. Birim testli (verinin tutarlılığı dahil).
 - [x] Ana menüde "Sınava Hazırlık" bölümü: Türkiye Haritası ve YKS/KPSS Coğrafya (konu seçici, 10 soru, özet; seçim hatırlanır).
-- [ ] Göller haritada su olarak çizilmeli (şu an Van ve Tuz Gölü kara görünüyor; yalnızca daire ile işaretleniyor).
+- [x] Göller su olarak çizilir: Natural Earth 1:10m lakes katmanından Türkiye içindeki 7 göl ve baraj gölü (Van, Tuz, Eğirdir, Beyşehir, Atatürk, Keban…), `~` ile başlayan seçilemeyen ögeler. Küçük göller (Burdur, Salda…) bu ölçekte yok; yerleri daireyle işaretlenir.
 - [ ] İstatistik ve akıllı tekrar (konu başına); rozet.
 - [ ] Daha fazla konu: akarsular, ovalar, platolar, baraj ve santraller, nüfus ve şehirler, turizm.
 - [ ] Dünya konuları (dünya iklim tipleri, önemli boğaz ve kanallar), mevcut küre üzerinde.
