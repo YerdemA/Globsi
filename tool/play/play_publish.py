@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Google Play Developer API client used by .github/workflows/play-publish.yml.
 
-  check                     Lists the tracks; changes nothing.
-  release --aab --track --status --notes
+  check [--package]         Lists the tracks of one app, or of every app;
+                            changes nothing.
+  release --package --aab --track --status --notes
                             Uploads the bundle and assigns it to a track.
 
 Needs PLAY_ACCESS_TOKEN (scope: androidpublisher). Standard library only.
@@ -15,12 +16,27 @@ import sys
 import urllib.error
 import urllib.request
 
-PACKAGE = "com.yerdema.globsi"
+# The apps the service account has access to in Play Console.
+PACKAGES = (
+    "com.yerdema.globsi",
+    "com.yerdema.dijitaldunyam",
+    "com.yerdema.kabaca",
+    "com.yerdema.siyer",
+    "com.exparter.app",
+    "com.hamamcan",
+)
 HOST = "https://androidpublisher.googleapis.com"
-APP = f"/androidpublisher/v3/applications/{PACKAGE}"
 # Production is left out on purpose: that release is made in Play Console.
 TRACKS = ("internal", "alpha")
 MAX_NOTE = 500
+
+
+class PlayError(Exception):
+    """An answer from Google Play that is not a success."""
+
+
+def app_path(package):
+    return f"/androidpublisher/v3/applications/{package}"
 
 
 def call(method, path, body=None, data=None, content_type="application/json"):
@@ -34,16 +50,22 @@ def call(method, path, body=None, data=None, content_type="application/json"):
         with urllib.request.urlopen(request, timeout=600) as response:
             text = response.read()
     except urllib.error.HTTPError as error:
-        sys.exit(f"{method} {path}: HTTP {error.code}\n{error.read().decode()}")
+        raise PlayError(
+            f"{method} {path}: HTTP {error.code}\n{error.read().decode()}"
+        ) from error
     return json.loads(text) if text else {}
 
 
-def print_tracks(edit):
-    for track in call("GET", f"{APP}/edits/{edit}/tracks").get("tracks", []):
-        print(track["track"])
+def check(package):
+    app = app_path(package)
+    edit = call("POST", f"{app}/edits", body={})["id"]
+    print(package)
+    for track in call("GET", f"{app}/edits/{edit}/tracks").get("tracks", []):
+        print(f"  {track['track']}")
         for release in track.get("releases", []):
             codes = ",".join(release.get("versionCodes", [])) or "-"
-            print(f"  {release.get('name', '-')} [{codes}] {release['status']}")
+            print(f"    {release.get('name', '-')} [{codes}] {release['status']}")
+    call("DELETE", f"{app}/edits/{edit}")
 
 
 def read_notes(path):
@@ -56,18 +78,20 @@ def read_notes(path):
     return [{"language": key, "text": text} for key, text in notes.items()]
 
 
-def release(edit, args):
+def release(args):
+    app = app_path(args.package)
+    edit = call("POST", f"{app}/edits", body={})["id"]
     with open(args.aab, "rb") as file:
         data = file.read()
     digest = hashlib.sha256(data).hexdigest()
     # Play refuses the same version code twice, so publishing a draft reuses
     # the bundle that was uploaded with it.
-    uploaded = call("GET", f"{APP}/edits/{edit}/bundles").get("bundles", [])
+    uploaded = call("GET", f"{app}/edits/{edit}/bundles").get("bundles", [])
     bundle = next((b for b in uploaded if b["sha256"] == digest), None)
     if bundle is None:
         bundle = call(
             "POST",
-            f"/upload{APP}/edits/{edit}/bundles?uploadType=media",
+            f"/upload{app}/edits/{edit}/bundles?uploadType=media",
             data=data,
             content_type="application/octet-stream",
         )
@@ -75,7 +99,7 @@ def release(edit, args):
     print(f"Version code {code}, sha256 {digest}")
     call(
         "PUT",
-        f"{APP}/edits/{edit}/tracks/{args.track}",
+        f"{app}/edits/{edit}/tracks/{args.track}",
         body={
             "track": args.track,
             "releases": [
@@ -90,7 +114,7 @@ def release(edit, args):
     # Fails instead of cancelling a review that is already running.
     call(
         "POST",
-        f"{APP}/edits/{edit}:commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW",
+        f"{app}/edits/{edit}:commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW",
     )
     print(f"Committed to {args.track} as {args.status}")
 
@@ -98,21 +122,33 @@ def release(edit, args):
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check")
+    checker = commands.add_parser("check")
+    checker.add_argument("--package", choices=PACKAGES)
     upload = commands.add_parser("release")
+    upload.add_argument("--package", choices=PACKAGES, required=True)
     upload.add_argument("--aab", required=True)
     upload.add_argument("--track", choices=TRACKS, required=True)
     upload.add_argument("--status", choices=("draft", "completed"), required=True)
     upload.add_argument("--notes", required=True)
     args = parser.parse_args()
 
-    edit = call("POST", f"{APP}/edits", body={})["id"]
-    if args.command == "check":
-        print_tracks(edit)
-        call("DELETE", f"{APP}/edits/{edit}")
-        print("Connection works; nothing was changed.")
-    else:
-        release(edit, args)
+    if args.command == "release":
+        try:
+            release(args)
+        except PlayError as error:
+            sys.exit(str(error))
+        return
+
+    failed = []
+    for package in [args.package] if args.package else PACKAGES:
+        try:
+            check(package)
+        except PlayError as error:
+            print(error)
+            failed.append(package)
+    if failed:
+        sys.exit("No access: " + ", ".join(failed))
+    print("Connection works; nothing was changed.")
 
 
 if __name__ == "__main__":

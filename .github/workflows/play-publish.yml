@@ -1,4 +1,4 @@
-# Talks to Google Play for com.yerdema.globsi (docs/PLAY_PUBLISH.md).
+# Talks to Google Play for all of our apps (docs/PLAY_PUBLISH.md).
 #
 # There is no stored key: Google trusts the identity token of this workflow
 # file in this repository only, so renaming the file breaks the connection.
@@ -18,6 +18,17 @@ on:
         type: choice
         options: [check, draft, publish]
         default: check
+      package:
+        description: The app to release (check looks at all of them)
+        type: choice
+        options:
+          - com.yerdema.globsi
+          - com.yerdema.dijitaldunyam
+          - com.yerdema.kabaca
+          - com.yerdema.siyer
+          - com.exparter.app
+          - com.hamamcan
+        default: com.yerdema.globsi
       release_tag:
         description: GitHub release (may be a draft) that holds the signed .aab and notes.json
         type: string
@@ -41,6 +52,7 @@ jobs:
       id-token: write
     env:
       ACTION: ${{ inputs.action || 'check' }}
+      PACKAGE: ${{ inputs.package }}
       TRACK: ${{ inputs.track }}
       RELEASE_TAG: ${{ inputs.release_tag }}
     steps:
@@ -76,6 +88,6 @@ jobs:
           else
             status=draft
             if [ "$ACTION" = publish ]; then status=completed; fi
-            python3 tool/play/play_publish.py release --aab bundle/*.aab \
-              --track "$TRACK" --status "$status" --notes bundle/notes.json
+            python3 tool/play/play_publish.py release --package "$PACKAGE" \
+              --aab bundle/*.aab --track "$TRACK" --status "$status" --notes bundle/notes.json
           fi
