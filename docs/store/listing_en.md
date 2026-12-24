@@ -72,5 +72,6 @@ Map data: Natural Earth. Flags: flag-icons (MIT) and Wikimedia Commons. Country 
 **Category:** Education
 
 **Screenshots** (1080×2160, in order): `docs/store/screenshots/en/01…06.png`  
+**Tablet screenshots** (2560×1440): `docs/store/screenshots-tablet/en/01…05.png`  
 **App icon:** `docs/store/icon-512.png`  
 **Feature graphic:** `docs/store/feature-graphic-en.png` (1024×500)
