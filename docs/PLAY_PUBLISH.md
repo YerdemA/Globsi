@@ -41,7 +41,8 @@ yenilenir ve sürümle aynı anda incelemeye gider (`publish` + `with_listing`).
 
 Kaynak `docs/store/`: `listing_{tr,en}.md` içindeki üç kod bloğu (ad, kısa
 açıklama, tam açıklama), `screenshots/{tr,en}/` (telefon),
-`screenshots-tablet/{tr,en}/` (7 ve 10 inç), öne çıkan görseller ve simge.
+`screenshots-tablet/{tr,en}/` (7 ve 10 inç), öne çıkan görseller. Simge Play
+Console'dan elle değiştirilir.
 Tablet görüntüleri web derlemesinden 1280×720, 2x ölçekle çekilir.
 
 - `listing-diff`: Play'dekiyle farkı yazar, hiçbir şeyi değiştirmez.

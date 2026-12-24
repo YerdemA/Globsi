@@ -109,7 +109,6 @@ def read_listing(folder):
             "sevenInchScreenshots": tablet,
             "tenInchScreenshots": tablet,
             "featureGraphic": [folder / FEATURE_GRAPHICS[short]],
-            "icon": [folder / "icon-512.png"],
         }
         for kind, files in images.items():
             if not files or len(files) > 8:
