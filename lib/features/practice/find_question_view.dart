@@ -11,8 +11,8 @@ import 'package:globsi/core/ui/split_layout.dart';
 import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
-import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/question_keys.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -147,28 +147,10 @@ class _FindQuestionViewState extends State<FindQuestionView>
     final highlighted = choice == null ? _picked : answer;
 
     final header = <Widget>[
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.questionProgress(state.index + 1, state.length),
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-            Text(
-              l10n.scoreLabel(state.score),
-              style: theme.textTheme.titleSmall,
-            ),
-          ],
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: LinearProgressIndicator(
-          value: (state.index + (state.isAnswered ? 1 : 0)) / state.length,
-        ),
+      RoundHeader(
+        index: state.index,
+        length: state.length,
+        results: state.results,
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -182,7 +164,7 @@ class _FindQuestionViewState extends State<FindQuestionView>
                 children: [
                   Text(
                     answer.name.resolve(language),
-                    style: theme.textTheme.titleLarge,
+                    style: theme.textTheme.headlineSmall,
                   ),
                   Text(
                     l10n.findQuestion,
@@ -271,32 +253,24 @@ class _FindQuestionViewState extends State<FindQuestionView>
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
+              MainButton(
                 onPressed: _picked == null
                     ? null
                     : () => widget.onAnswer(_picked!),
-                child: Text(l10n.neighborConfirm),
+                label: l10n.neighborConfirm,
               ),
             ] else ...[
-              _Feedback(
+              AnswerFeedback(
                 correct: wrong == null,
                 text: wrong == null
                     ? l10n.answerCorrect
                     : l10n.findWrong(wrong.name.resolve(language)),
               ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
+              MainButton(
                 onPressed: widget.onContinue,
-                child: Text(
-                  state.index == state.length - 1
-                      ? l10n.seeResults
-                      : l10n.continueButton,
-                ),
+                label: state.index == state.length - 1
+                    ? l10n.seeResults
+                    : l10n.continueButton,
               ),
             ],
           ],
@@ -326,36 +300,6 @@ class _FindQuestionViewState extends State<FindQuestionView>
                 ],
               ),
       ),
-    );
-  }
-}
-
-/// Right / wrong with an icon as well as a color.
-class _Feedback extends StatelessWidget {
-  const new({required this.correct, required this.text});
-
-  final bool correct;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = correct
-        ? AnswerColors.correct(theme.brightness)
-        : AnswerColors.wrong(theme.colorScheme);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 8,
-      children: [
-        Icon(correct ? Icons.check_circle : Icons.cancel, color: color),
-        Flexible(
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(color: color),
-          ),
-        ),
-      ],
     );
   }
 }

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/province.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/sound/sound_effects.dart';
-import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/turkey/region_names.dart';
 import 'package:globsi/features/turkey/turkey_map.dart';
 import 'package:globsi/features/turkey/turkey_providers.dart';
@@ -19,19 +18,8 @@ class TurkeyExploreScreen extends ConsumerStatefulWidget {
       _TurkeyExploreScreenState();
 }
 
-class _TurkeyExploreScreenState extends ConsumerState<TurkeyExploreScreen>
-    with SingleTickerProviderStateMixin {
-  late final GlobeController _controller = GlobeController(
-    vsync: this,
-    initial: turkeyCamera,
-  );
+class _TurkeyExploreScreenState extends ConsumerState<TurkeyExploreScreen> {
   String? _selectedId;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
 
   void _select(String? id) {
     if (id != null) playSfx(context, Sfx.tap);
@@ -65,7 +53,6 @@ class _TurkeyExploreScreenState extends ConsumerState<TurkeyExploreScreen>
           child: TurkeyMap(
             geometry: geometry,
             provinces: provinces,
-            controller: _controller,
             selectedId: selected?.id,
             relatedIds: selected == null
                 ? const {}
@@ -105,19 +92,36 @@ class _ProvinceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Card.filled(
-      margin: const EdgeInsets.all(12),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: CircleAvatar(
-          backgroundColor: theme.colorScheme.primaryContainer,
-          foregroundColor: theme.colorScheme.onPrimaryContainer,
-          child: Text(province.id),
-        ),
-        title: Text(province.name, style: theme.textTheme.titleLarge),
-        subtitle: Text(
-          l10n.provinceDetails(province.plate, province.region.label(l10n)),
-        ),
+    // Laid out like the plates it is named after: the number first.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Row(
+        spacing: 16,
+        children: [
+          Text(
+            province.id,
+            style: theme.textTheme.displayMedium?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(province.name, style: theme.textTheme.headlineSmall),
+                Text(
+                  l10n.provinceDetails(
+                    province.plate,
+                    province.region.label(l10n),
+                  ),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

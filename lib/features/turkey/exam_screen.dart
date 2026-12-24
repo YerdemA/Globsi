@@ -9,6 +9,7 @@ import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/ui/readable_width.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/features/turkey/engine/exam_data.dart';
 import 'package:globsi/features/turkey/engine/exam_round.dart';
 import 'package:globsi/features/turkey/exam_question_view.dart';
@@ -154,6 +155,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
       return ExamSetupView(
         data: data,
         selected: topics,
+        accuracy: ref.watch(examStatsProvider),
         onChanged: _setTopics,
         onStart: () => _start(data, topics),
       );
@@ -194,9 +196,7 @@ class _ExamSummary extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
     final theme = Theme.of(context);
-    final score = round.score;
     final total = round.length;
-    final ratio = total == 0 ? 0 : score / total;
     final mistakes = [
       for (var i = 0; i < total; i++)
         if (!round.isCorrect(i)) round.questions[i],
@@ -207,27 +207,12 @@ class _ExamSummary extends StatelessWidget {
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: 24),
+              padding: const EdgeInsets.only(bottom: 24),
               children: [
-                Text(
-                  l10n.summaryTitle,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.summaryScore(score, total),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.displayMedium,
-                ),
-                Text(
-                  ratio >= 0.9
-                      ? l10n.summaryGreat
-                      : ratio >= 0.6
-                      ? l10n.summaryGood
-                      : l10n.summaryKeepGoing,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium,
+                ScoreHeader(
+                  score: round.score,
+                  total: round.length,
+                  results: round.results,
                 ),
                 const SizedBox(height: 24),
                 Padding(
@@ -236,7 +221,7 @@ class _ExamSummary extends StatelessWidget {
                     mistakes.isEmpty
                         ? l10n.summaryNoMistakes
                         : l10n.summaryMistakes,
-                    style: theme.textTheme.titleMedium,
+                    style: theme.textTheme.titleLarge,
                   ),
                 ),
                 for (final q in mistakes)
@@ -258,27 +243,28 @@ class _ExamSummary extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: 8,
                 children: [
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
+                  MainButton(
                     onPressed: onPlayAgain,
-                    icon: const Icon(Icons.replay),
-                    label: Text(l10n.playAgain),
+                    icon: Icons.replay,
+                    label: l10n.playAgain,
                   ),
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    onPressed: onChangeTopics,
-                    child: Text(l10n.examChangeTopics),
-                  ),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    onPressed: onMainMenu,
-                    child: Text(l10n.mainMenu),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      for (final (label, action) in [
+                        (l10n.examChangeTopics, onChangeTopics),
+                        (l10n.mainMenu, onMainMenu),
+                      ])
+                        Expanded(
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size.fromHeight(48),
+                            ),
+                            onPressed: action,
+                            child: Text(label, textAlign: TextAlign.center),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),

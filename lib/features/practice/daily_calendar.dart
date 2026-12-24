@@ -1,3 +1,4 @@
+import 'package:globsi/app/mode_colors.dart';
 import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -52,15 +53,15 @@ class DailyCalendar extends StatelessWidget {
         child: Container(
           margin: const EdgeInsets.all(2),
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: done ? scheme.primary : null,
+            borderRadius: BorderRadius.circular(12),
+            color: done ? ModeColors.daily.field : null,
             border: isToday
                 ? Border.all(color: scheme.tertiary, width: 2)
                 : null,
           ),
           alignment: Alignment.center,
           child: done
-              ? Icon(Icons.check, size: 18, color: scheme.onPrimary)
+              ? Icon(Icons.check, size: 18, color: ModeColors.daily.ink)
               : Text(
                   '$day',
                   style: theme.textTheme.bodyMedium?.copyWith(
@@ -73,42 +74,35 @@ class DailyCalendar extends StatelessWidget {
       );
     }
 
-    return Card.outlined(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 8,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        Text(
+          DateFormat.yMMMM(locale).format(first),
+          style: theme.textTheme.titleLarge,
+        ),
+        GridView.count(
+          crossAxisCount: 7,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           children: [
-            Text(
-              DateFormat.yMMMM(locale).format(first),
-              style: theme.textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            GridView.count(
-              crossAxisCount: 7,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                for (final w in weekdays)
-                  ExcludeSemantics(
-                    child: Center(
-                      child: Text(
-                        w,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
+            for (final w in weekdays)
+              ExcludeSemantics(
+                child: Center(
+                  child: Text(
+                    w,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
                     ),
                   ),
-                for (var i = 0; i < leading; i++) const SizedBox.shrink(),
-                for (var d = 1; d <= days; d++) cell(d),
-              ],
-            ),
+                ),
+              ),
+            for (var i = 0; i < leading; i++) const SizedBox.shrink(),
+            for (var d = 1; d <= days; d++) cell(d),
           ],
         ),
-      ),
+      ],
     );
   }
 }

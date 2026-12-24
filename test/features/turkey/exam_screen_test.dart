@@ -15,11 +15,13 @@ import 'package:globsi/core/data/province.dart';
 import 'package:globsi/core/geo/geo_codec.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/sound/sound_effects.dart';
+import 'package:globsi/features/globe/globe_paths.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/globe/globe_view.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/turkey/engine/exam_data.dart';
 import 'package:globsi/features/turkey/exam_screen.dart';
+import 'package:globsi/features/turkey/exam_stats.dart';
 import 'package:globsi/features/turkey/turkey_explore_screen.dart';
 import 'package:globsi/features/turkey/turkey_providers.dart';
 import 'package:globsi/l10n/app_localizations.dart';
@@ -114,7 +116,9 @@ void main() {
   ) async {
     await pump(tester, ExamScreen(random: Random(5)));
     expect(find.text('Konular'), findsOneWidget);
-    expect(find.widgetWithText(FilterChip, 'Göller'), findsOneWidget);
+    expect(find.widgetWithText(CheckboxListTile, 'Göller'), findsOneWidget);
+
+    expect(find.text('Henüz sorulmadı'), findsWidgets);
 
     // Clearing every topic disables the start button.
     await tester.tap(find.text('Temizle'));
@@ -147,10 +151,47 @@ void main() {
       await tester.tap(find.text(i == 9 ? 'Sonuçları gör' : 'Devam'));
       await tester.pumpAndSettle();
     }
-    expect(find.text('Tur bitti'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^\d+ / 10$')), findsOneWidget);
+    // Every answer is counted under its topic.
+    final counted = container.read(examStatsProvider).values;
+    expect(counted.fold(0, (sum, c) => sum + c.total), 10);
     expect(sounds.played.last, Sfx.roundEnd.asset);
     await tester.tap(find.text('Tekrar oyna'));
     await tester.pumpAndSettle();
     expect(find.text('Soru 1 / 10'), findsOneWidget);
+  });
+
+  test('the map frames all of Turkey at any shape', () {
+    for (final size in const [
+      Size(380, 620),
+      Size(380, 230),
+      Size(320, 320),
+      Size(700, 360),
+      Size(1200, 700),
+    ]) {
+      final camera = turkeyCameraFor(size);
+      final layout = GlobeLayout(size, camera.zoom);
+      var used = Rect.zero;
+      for (final (lat, lon) in const [
+        (40.2, 25.67), // Gökçeada
+        (36.8, 27.4),
+        (42.1, 34.9), // Sinop
+        (40.0, 44.8), // Iğdır
+        (37.0, 44.8), // Hakkari
+        (35.81, 36.1), // Hatay
+      ]) {
+        final (x, y, _) = camera.projection.project(lat, lon);
+        final p = layout.toScreen(x, y);
+        expect((Offset.zero & size).contains(p), isTrue, reason: '$size $lat');
+        used = used == Rect.zero
+            ? Rect.fromCircle(center: p, radius: 0)
+            : used.expandToInclude(Rect.fromCircle(center: p, radius: 0));
+      }
+      expect(
+        max(used.width / size.width, used.height / size.height),
+        greaterThan(0.75),
+        reason: '$size',
+      );
+    }
   });
 }

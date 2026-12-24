@@ -19,7 +19,7 @@ class TurkeyMap extends ConsumerStatefulWidget {
   const new({
     required this.geometry,
     required this.provinces,
-    required this.controller,
+    this.view = 0,
     this.selectedId,
     this.relatedIds = const {},
     this.outlineIds = const {},
@@ -31,7 +31,10 @@ class TurkeyMap extends ConsumerStatefulWidget {
 
   final GlobeGeometry geometry;
   final List<Province> provinces;
-  final GlobeController controller;
+
+  /// The map returns to the whole of Turkey when this changes (the next
+  /// question).
+  final int view;
   final String? selectedId;
 
   /// Provinces drawn in the second color (e.g. the rest of a region).
@@ -49,13 +52,26 @@ class TurkeyMap extends ConsumerStatefulWidget {
   ConsumerState<TurkeyMap> createState() => _TurkeyMapState();
 }
 
-class _TurkeyMapState extends ConsumerState<TurkeyMap> {
+class _TurkeyMapState extends ConsumerState<TurkeyMap>
+    with SingleTickerProviderStateMixin {
+  late final GlobeController _controller = GlobeController(
+    vsync: this,
+    initial: turkeyCameraFor(_size),
+  );
+  Size _size = Size.zero;
   GlobeBackdrop? _backdrop;
   GlobeLabels? _labels;
   Object? _labelsKey;
 
   @override
+  void didUpdateWidget(TurkeyMap old) {
+    super.didUpdateWidget(old);
+    if (old.view != widget.view) _reset();
+  }
+
+  @override
   void dispose() {
+    _controller.dispose();
     _labels?.dispose();
     super.dispose();
   }
@@ -100,13 +116,13 @@ class _TurkeyMapState extends ConsumerState<TurkeyMap> {
   }
 
   void _zoom(double factor) => unawaited(
-    widget.controller.animateTo(
-      widget.controller.camera.zoomedBy(factor),
+    _controller.animateTo(
+      _controller.camera.zoomedBy(factor),
       duration: const Duration(milliseconds: 300),
     ),
   );
 
-  void _reset() => unawaited(widget.controller.animateTo(turkeyCamera));
+  void _reset() => unawaited(_controller.animateTo(turkeyCameraFor(_size)));
 
   @override
   Widget build(BuildContext context) {
@@ -116,23 +132,31 @@ class _TurkeyMapState extends ConsumerState<TurkeyMap> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: GlobeView(
-              controller: widget.controller,
-              geometry: widget.geometry,
-              backdrop: _backdropFor(ref.watch(globeGeometryProvider).value),
-              selectedId: widget.selectedId,
-              selectedMarker: marker,
-              relatedIds: widget.relatedIds,
-              outlineIds: widget.outlineIds,
-              labels: widget.showLabels ? _labelsFor() : null,
-              onCountryTap: widget.onProvinceTap,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                _size = constraints.biggest;
+                return GlobeView(
+                  controller: _controller,
+                  geometry: widget.geometry,
+                  backdrop: _backdropFor(
+                    ref.watch(globeGeometryProvider).value,
+                  ),
+                  selectedId: widget.selectedId,
+                  selectedMarker: marker,
+                  relatedIds: widget.relatedIds,
+                  outlineIds: widget.outlineIds,
+                  labels: widget.showLabels ? _labelsFor() : null,
+                  onCountryTap: widget.onProvinceTap,
+                );
+              },
             ),
           ),
           Positioned(
-            right: 12,
-            top: 12,
-            child: Column(
-              spacing: 8,
+            // Below Turkey, which leaves room there at any size.
+            right: 8,
+            bottom: 8,
+            child: Row(
+              spacing: 4,
               children: [
                 IconButton.filledTonal(
                   icon: const Icon(Icons.add),

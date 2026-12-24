@@ -19,18 +19,34 @@ Future<void> pumpApp(WidgetTester tester, {String? locale}) async {
 }
 
 void main() {
-  testWidgets('home menu shows four entries in Turkish', (tester) async {
+  testWidgets('the home screen has four sections, daily first, in Turkish', (
+    tester,
+  ) async {
     await pumpApp(tester, locale: 'tr');
     for (final label in [
-      'Öğren',
-      'Pratik Yap',
       'Keşfet',
       'Bayrakları Öğren',
+      'Türkiye Haritası',
       'Harita Pratiği',
       'Bayrak Pratiği',
+      'Başkent Pratiği',
+      'Sınır Komşuları',
+      'Futbol',
+      'YKS/KPSS Coğrafya',
+      'Haritada Bul',
     ]) {
       expect(find.text(label), findsOneWidget);
     }
+    final tops = [
+      for (final section in [
+        'Günün Soruları',
+        'Öğrenme Modları',
+        'Pratik Modları',
+        'Ekip Modu',
+      ])
+        tester.getTopLeft(find.text(section)).dy,
+    ];
+    expect(tops, orderedEquals([...tops]..sort()));
   });
 
   testWidgets('each menu card opens its screen', (tester) async {
@@ -40,7 +56,13 @@ void main() {
       'Learn Flags',
       'Map Practice',
       'Flag Practice',
+      'Capital Practice',
+      'Football',
+      'Neighbours',
+      'Find on Map',
     ]) {
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(label));
       // The globe screen keeps a progress indicator spinning while its data
       // loads, so pump the route transition instead of settling.

@@ -36,6 +36,9 @@ class _MapPromptState extends State<MapPrompt>
     initial: _cameraFor(widget.country),
   );
 
+  /// Leaves the surroundings in view: they are what the answer is read from.
+  static const double _fraction = 0.24;
+
   GlobeCamera _cameraFor(Country c) {
     final feature = widget.geometry.featureById(c.id);
     var radius = feature?.mainRadius ?? pi / 2;
@@ -48,7 +51,11 @@ class _MapPromptState extends State<MapPrompt>
       centerLon: c.centroidLon,
       // Neighbours sit around the edge; leave them a little more room.
       zoom: widget.related.isEmpty
-          ? GlobeCamera.zoomToFit(radius)
+          ? min(
+              GlobeCamera.zoomToFit(radius, screenFraction: _fraction),
+              // Tiny ones are circled, so a wider view still shows where.
+              c.isTiny ? 6 : 16,
+            )
           : GlobeCamera.zoomToFit(radius, screenFraction: 0.42),
     );
   }
@@ -68,16 +75,7 @@ class _MapPromptState extends State<MapPrompt>
   void didUpdateWidget(MapPrompt old) {
     super.didUpdateWidget(old);
     if (old.country.id != widget.country.id) {
-      final c = widget.country;
-      unawaited(
-        _controller.focusOn(
-          widget.geometry,
-          c.id,
-          lat: c.centroidLat,
-          lon: c.centroidLon,
-          fit: true,
-        ),
-      );
+      unawaited(_controller.animateTo(_cameraFor(widget.country)));
     }
   }
 

@@ -35,7 +35,7 @@ class SettingsScreen extends ConsumerWidget {
       body: ReadableWidth(
         child: ListView(
           children: [
-            ListTile(title: Text(l10n.settingsLanguage)),
+            _SectionTitle(l10n.settingsLanguage),
             RadioGroup<String?>(
               groupValue: current,
               onChanged: (code) =>
@@ -51,8 +51,7 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const Divider(),
-            ListTile(title: Text(l10n.settingsTheme)),
+            _SectionTitle(l10n.settingsTheme),
             RadioGroup<ThemeMode>(
               groupValue: themeMode,
               onChanged: (mode) {
@@ -79,7 +78,7 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const Divider(),
+            _SectionTitle(l10n.settingsGeneral),
             SwitchListTile(
               secondary: const Icon(Icons.volume_up_outlined),
               title: Text(l10n.settingsSound),
@@ -109,8 +108,7 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: Text(l10n.settingsResetStatsHint),
               onTap: () => _confirmReset(context, ref),
             ),
-            const Divider(),
-            ListTile(title: Text(l10n.settingsAbout)),
+            _SectionTitle(l10n.settingsAbout),
             ListTile(
               leading: const Icon(Icons.policy_outlined),
               title: Text(l10n.privacyPolicy),
@@ -163,4 +161,16 @@ class SettingsScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.statsResetDone)));
   }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const new(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
+    child: Text(text, style: Theme.of(context).textTheme.titleLarge),
+  );
 }

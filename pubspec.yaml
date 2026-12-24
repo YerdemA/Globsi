@@ -61,6 +61,19 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Latin subset of Barlow (OFL), made with the command in README.md.
+  fonts:
+    - family: Barlow
+      fonts:
+        - asset: assets/fonts/Barlow-Regular.ttf
+        - asset: assets/fonts/Barlow-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Barlow-SemiBold.ttf
+          weight: 600
+    - family: BarlowSemiCondensed
+      fonts:
+        - asset: assets/fonts/BarlowSemiCondensed-Bold.ttf
+          weight: 700
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -73,6 +86,7 @@ flutter:
     - assets/geo/
     - assets/legal/
     - assets/sounds/
+    - assets/fonts/OFL.txt
     # Flags are compiled to vector_graphics binaries at build time; load them
     # with AssetBytesLoader (see lib/core/ui/flag_image.dart).
     - path: assets/flags/

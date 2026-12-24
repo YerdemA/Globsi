@@ -1,10 +1,13 @@
 import 'package:globsi/app/localized_names.dart';
+import 'package:globsi/app/mode_art.dart';
+import 'package:globsi/app/mode_colors.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/flags_learn/flashcard_deck.dart';
 import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/engine/question_generator.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,10 +67,18 @@ class PracticeSetupView extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (mode case final mode?) ...[
+                  ModeBanner(
+                    text: mode.question(l10n),
+                    colors: ModeColors.practice(theme.brightness),
+                    art: PracticeArt(mode),
+                  ),
+                  const SizedBox(height: 20),
+                ],
                 if ((mode, onTypeChanged)
                     case (final mode?, final onTypeChanged?)
                     when mode.variants.isNotEmpty) ...[
-                  Text(l10n.questionType, style: theme.textTheme.titleMedium),
+                  Text(l10n.questionType, style: theme.textTheme.titleLarge),
                   const SizedBox(height: 8),
                   SegmentedButton<PracticeMode>(
                     segments: [
@@ -85,7 +96,7 @@ class PracticeSetupView extends StatelessWidget {
                 ],
                 Text(
                   l10n.practiceContinents,
-                  style: theme.textTheme.titleMedium,
+                  style: theme.textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -109,7 +120,7 @@ class PracticeSetupView extends StatelessWidget {
                 const SizedBox(height: 24),
                 Text(
                   l10n.practiceDifficulty,
-                  style: theme.textTheme.titleMedium,
+                  style: theme.textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
                 SegmentedButton<DifficultyFilter>(
@@ -164,12 +175,9 @@ class PracticeSetupView extends StatelessWidget {
                           : theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
+                  MainButton(
                     onPressed: poolSize == 0 ? null : onStart,
-                    child: Text(l10n.practiceStart),
+                    label: l10n.practiceStart,
                   ),
                 ],
               ),

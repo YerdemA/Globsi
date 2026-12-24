@@ -8,6 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/ads/ad_service.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
@@ -93,6 +94,7 @@ void main() {
           adServiceProvider.overrideWithValue(ads),
         ],
         child: MaterialApp(
+          theme: AppTheme.light,
           locale: const Locale('en'),
           localizationsDelegates: const [
             AppLocalizations.delegate,

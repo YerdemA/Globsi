@@ -13,10 +13,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'Globsi';
 
   @override
-  String get menuSectionLearn => 'Öğren';
+  String get menuSectionLearn => 'Öğrenme Modları';
 
   @override
-  String get menuSectionPractice => 'Pratik Yap';
+  String get menuSectionPractice => 'Pratik Modları';
 
   @override
   String get menuExplore => 'Keşfet';
@@ -268,9 +268,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get seeResults => 'Sonuçları gör';
 
   @override
-  String get summaryTitle => 'Tur bitti';
-
-  @override
   String summaryScore(int score, int total) {
     return '$score / $total';
   }
@@ -353,6 +350,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get filterRandomShort => 'rastgele şıklar';
+
+  @override
+  String get settingsGeneral => 'Genel';
 
   @override
   String get settingsSound => 'Ses efektleri';
@@ -458,13 +458,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get menuSectionFriends => 'Arkadaşlarla';
-
-  @override
   String get menuParty => 'Ekip Modu';
-
-  @override
-  String get menuPartySubtitle => 'Aranızdaki Ajanı bulun';
 
   @override
   String get partyPlayersQuestion => 'Kaç kişi oynayacaksınız?';
@@ -643,15 +637,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get menuDaily => 'Günlük Meydan Okuma';
-
-  @override
-  String get menuDailySubtitle => 'Bugünün 10 sorusu';
-
-  @override
-  String menuDailyDone(int score, int total) {
-    return 'Bugün tamamlandı: $score/$total';
-  }
+  String get menuDaily => 'Günün Soruları';
 
   @override
   String get dailyIntro =>
@@ -672,9 +658,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String dailyDoneToday(int score, int total) {
     return 'Bugünkü skorun: $score/$total. Yarın yeni sorular!';
   }
-
-  @override
-  String get dailyCalendarTitle => 'Tamamlanan günler';
 
   @override
   String dailyDayDone(String date, int score, int total) {
@@ -784,7 +767,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String badgeStreakDesc(int count) {
-    return 'Günlük meydan okumayı $count gün üst üste tamamla';
+    return 'Günün sorularını $count gün üst üste tamamla';
   }
 
   @override
@@ -845,9 +828,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get globeSemanticsHint => 'Ülke bulmak için arama düğmesini kullanın';
-
-  @override
-  String get menuSectionExam => 'Sınava Hazırlık';
 
   @override
   String get menuTurkeyMap => 'Türkiye Haritası';
@@ -923,4 +903,32 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get examChangeTopics => 'Konuları değiştir';
+
+  @override
+  String get menuDailyCard => '10 soru, herkese aynı';
+
+  @override
+  String menuDailyCardDone(int score, int total) {
+    return 'Bugün $score/$total yaptın';
+  }
+
+  @override
+  String get menuDailyCardHint => 'Bayrak, harita ve başkent karışık';
+
+  @override
+  String get menuDailyCardTomorrow => 'Yarın yeni sorular gelecek';
+
+  @override
+  String get menuTeamCard => 'Aranızdaki Ajan kim?';
+
+  @override
+  String get menuTeamCardHint => '3–12 kişi, tek telefon';
+
+  @override
+  String examTopicAccuracy(int percent) {
+    return '%$percent doğru';
+  }
+
+  @override
+  String get examTopicNew => 'Henüz sorulmadı';
 }

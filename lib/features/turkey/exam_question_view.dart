@@ -1,16 +1,14 @@
-import 'dart:async';
-
+import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/data/province.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/fill_or_scroll.dart';
 import 'package:globsi/core/ui/split_layout.dart';
-import 'package:globsi/features/globe/globe_controller.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/question_keys.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/features/turkey/engine/exam_round.dart';
 import 'package:globsi/features/turkey/turkey_map.dart';
-import 'package:globsi/features/turkey/turkey_providers.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,12 +35,7 @@ class ExamQuestionView extends StatefulWidget {
   State<ExamQuestionView> createState() => _ExamQuestionViewState();
 }
 
-class _ExamQuestionViewState extends State<ExamQuestionView>
-    with SingleTickerProviderStateMixin {
-  late final GlobeController _controller = GlobeController(
-    vsync: this,
-    initial: turkeyCamera,
-  );
+class _ExamQuestionViewState extends State<ExamQuestionView> {
   String? _picked;
 
   @override
@@ -50,14 +43,7 @@ class _ExamQuestionViewState extends State<ExamQuestionView>
     super.didUpdateWidget(old);
     if (old.round.index != widget.round.index) {
       _picked = null;
-      unawaited(_controller.animateTo(turkeyCamera));
     }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 
   void _onTap(String? id) {
@@ -81,51 +67,39 @@ class _ExamQuestionViewState extends State<ExamQuestionView>
     final correct = answered && round.isCorrect(round.index);
 
     final header = <Widget>[
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.questionProgress(round.index + 1, round.length),
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-            Text(
-              l10n.scoreLabel(round.score),
-              style: theme.textTheme.titleSmall,
-            ),
-          ],
-        ),
+      RoundHeader(
+        index: round.index,
+        length: round.length,
+        results: round.results,
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: LinearProgressIndicator(
-          value: (round.index + (answered ? 1 : 0)) / round.length,
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
         child: Text(
           question.prompt.resolve(language),
-          style: theme.textTheme.titleMedium,
+          style: theme.textTheme.titleLarge,
         ),
       ),
     ];
 
-    final map = TurkeyMap(
-      geometry: widget.geometry,
-      provinces: widget.provinces,
-      controller: _controller,
-      selectedId: question.isFind ? (answer?.province ?? _picked) : null,
-      relatedIds: answered
-          ? {...question.highlight, ...question.reveal}
-          : question.highlight,
-      marker: question.marker != null && (answered || !question.isFind)
-          ? question.marker
-          : null,
-      showLabels: answered,
-      onProvinceTap: question.isFind ? _onTap : null,
+    final map = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+        child: TurkeyMap(
+          geometry: widget.geometry,
+          provinces: widget.provinces,
+          view: round.index,
+          selectedId: question.isFind ? (answer?.province ?? _picked) : null,
+          relatedIds: answered
+              ? {...question.highlight, ...question.reveal}
+              : question.highlight,
+          marker: question.marker != null && (answered || !question.isFind)
+              ? question.marker
+              : null,
+          showLabels: answered,
+          onProvinceTap: question.isFind ? _onTap : null,
+        ),
+      ),
     );
 
     final footer = SafeArea(
@@ -139,6 +113,7 @@ class _ExamQuestionViewState extends State<ExamQuestionView>
             if (!question.isFind)
               for (final (i, option) in question.options.indexed)
                 OptionButton(
+                  index: i,
                   label: option.resolve(language),
                   feedback: !answered
                       ? OptionFeedback.none
@@ -157,31 +132,23 @@ class _ExamQuestionViewState extends State<ExamQuestionView>
                 textAlign: TextAlign.center,
                 style: theme.textTheme.titleSmall,
               ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
+              MainButton(
                 onPressed: _picked == null ? null : _confirm,
-                child: Text(l10n.neighborConfirm),
+                label: l10n.neighborConfirm,
               ),
             ],
             if (answered) ...[
-              _Feedback(
+              AnswerFeedback(
                 correct: correct,
                 text: correct
                     ? l10n.answerCorrect
                     : l10n.examAnswerWas(question.answer.resolve(language)),
               ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
+              MainButton(
                 onPressed: widget.onContinue,
-                child: Text(
-                  round.index == round.length - 1
-                      ? l10n.seeResults
-                      : l10n.continueButton,
-                ),
+                label: round.index == round.length - 1
+                    ? l10n.seeResults
+                    : l10n.continueButton,
               ),
             ],
           ],
@@ -224,36 +191,6 @@ class _ExamQuestionViewState extends State<ExamQuestionView>
                 ),
               ),
       ),
-    );
-  }
-}
-
-/// Right / wrong with an icon as well as a color.
-class _Feedback extends StatelessWidget {
-  const new({required this.correct, required this.text});
-
-  final bool correct;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = correct
-        ? AnswerColors.correct(theme.brightness)
-        : AnswerColors.wrong(theme.colorScheme);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 8,
-      children: [
-        Icon(correct ? Icons.check_circle : Icons.cancel, color: color),
-        Flexible(
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium?.copyWith(color: color),
-          ),
-        ),
-      ],
     );
   }
 }

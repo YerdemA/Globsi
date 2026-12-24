@@ -293,10 +293,12 @@ class ExamRound {
         : a.option == q.answerIndex;
   }
 
-  int get score =>
-      [for (var i = 0; i < answers.length; i++) isCorrect(i)]
-          .where((c) => c)
-          .length;
+  /// Right or wrong for each question answered so far.
+  List<bool> get results => [
+    for (var i = 0; i < answers.length; i++) isCorrect(i),
+  ];
+
+  int get score => results.where((c) => c).length;
 
   ExamRound answer(ExamAnswer answer) {
     if (isAnswered || isFinished) return this;

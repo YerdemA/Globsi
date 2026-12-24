@@ -269,6 +269,7 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen> {
       return RoundSummaryView(
         score: round.score,
         total: round.length,
+        results: round.results,
         mistakes: [
           for (final (i, q) in round.questions.indexed)
             if (round.choices[i].id != q.answer.id)

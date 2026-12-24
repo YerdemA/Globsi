@@ -242,6 +242,12 @@ class ExamData {
   /// Province id → name.
   final Map<String, String> provinceNames;
 
+  /// Topic names per id, in display order.
+  Map<String, String> titles(String language) => {
+    for (final t in topics) t.id: t.title.resolve(language),
+    factsId: factsTitle.resolve(language),
+  };
+
   /// Topic ids in menu order, the hand-written questions last.
   List<String> get topicIds => [for (final t in topics) t.id, factsId];
 }

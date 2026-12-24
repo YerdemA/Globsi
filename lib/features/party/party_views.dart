@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:globsi/app/mode_art.dart';
+import 'package:globsi/app/mode_colors.dart';
+import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/core/ui/readable_width.dart';
@@ -22,7 +25,7 @@ class _PartyPage extends StatelessWidget {
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             children: children,
           ),
         ),
@@ -45,6 +48,34 @@ class _PartyPage extends StatelessWidget {
 
 ButtonStyle _bigButton() =>
     FilledButton.styleFrom(minimumSize: const Size(160, 56));
+
+/// A coral block with a drawing, for the pages between questions.
+class _PartyPanel extends StatelessWidget {
+  const new({required this.child, this.art = false});
+
+  final Widget child;
+
+  /// Shows the row of players under the text.
+  final bool art;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+    child: ColoredBox(
+      color: ModeColors.team.field,
+      child: Stack(
+        children: [
+          if (art)
+            const Positioned.fill(child: ExcludeSemantics(child: TeamArt())),
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 16, 16, art ? 120 : 20),
+            child: SizedBox(width: double.infinity, child: child),
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
 class PartySetupView extends StatelessWidget {
   const new({
@@ -75,14 +106,17 @@ class PartySetupView extends StatelessWidget {
         ),
       ],
       children: [
-        Text(
-          l10n.partyPlayersQuestion,
-          style: theme.textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+        _PartyPanel(
+          art: true,
+          child: Text(
+            l10n.partyPlayersQuestion,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: ModeColors.team.ink,
+            ),
+          ),
         ),
         const SizedBox(height: 16),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
           spacing: 24,
           children: [
             IconButton.filledTonal(
@@ -97,8 +131,8 @@ class PartySetupView extends StatelessWidget {
               width: 72,
               child: Text(
                 '$players',
-                style: theme.textTheme.displayMedium,
                 textAlign: TextAlign.center,
+                style: theme.textTheme.displayMedium,
               ),
             ),
             IconButton.filledTonal(
@@ -116,7 +150,6 @@ class PartySetupView extends StatelessWidget {
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
-          textAlign: TextAlign.center,
         ),
         if (players == PartyGame.minPlayers)
           Padding(
@@ -126,7 +159,6 @@ class PartySetupView extends StatelessWidget {
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.tertiary,
               ),
-              textAlign: TextAlign.center,
             ),
           ),
         const SizedBox(height: 16),
@@ -171,13 +203,14 @@ class PartyIntroView extends StatelessWidget {
         ),
       ],
       children: [
-        const SizedBox(height: 32),
-        Icon(Icons.visibility_off_outlined, size: 72, color: theme.hintColor),
-        const SizedBox(height: 24),
-        Text(
-          l10n.partyIntro,
-          style: theme.textTheme.titleLarge,
-          textAlign: TextAlign.center,
+        _PartyPanel(
+          art: true,
+          child: Text(
+            l10n.partyIntro,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: ModeColors.team.ink,
+            ),
+          ),
         ),
       ],
     );
@@ -240,39 +273,55 @@ class _PartyRoleViewState extends State<PartyRoleView> {
         ),
       ],
       children: [
-        Text(
-          l10n.partyPlayer(widget.player),
-          style: theme.textTheme.titleMedium,
-          textAlign: TextAlign.center,
+        // Both roles look alike from across the table: same colors, same
+        // layout, a block of the same size.
+        _PartyPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.partyPlayer(widget.player),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: ModeColors.team.inkSoft,
+                ),
+              ),
+              Text(
+                agent ? l10n.partyRoleAgent : l10n.partyRoleOfficer,
+                style: theme.textTheme.headlineLarge?.copyWith(
+                  color: ModeColors.team.ink,
+                ),
+              ),
+              const SizedBox(height: 16),
+              if (agent)
+                Container(
+                  width: 240,
+                  height: 180,
+                  decoration: BoxDecoration(
+                    color: ModeColors.team.ink,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    Icons.question_mark,
+                    size: 88,
+                    color: ModeColors.team.field,
+                  ),
+                )
+              else
+                FlagImage(country: widget.country, width: 240, height: 180),
+              const SizedBox(height: 12),
+              Text(
+                agent ? '?' : widget.country.name.resolve(language),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  color: ModeColors.team.ink,
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          agent ? l10n.partyRoleAgent : l10n.partyRoleOfficer,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            color: agent ? theme.colorScheme.error : theme.colorScheme.primary,
-            fontWeight: FontWeight.w700,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        if (agent)
-          Icon(Icons.help_outline, size: 120, color: theme.colorScheme.error)
-        else ...[
-          Center(
-            child: FlagImage(country: widget.country, width: 240, height: 180),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            widget.country.name.resolve(language),
-            style: theme.textTheme.headlineSmall,
-            textAlign: TextAlign.center,
-          ),
-        ],
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         Text(
           agent ? l10n.partyRoleAgentHint : l10n.partyRoleOfficerHint,
           style: theme.textTheme.bodyLarge,
-          textAlign: TextAlign.center,
         ),
       ],
     );
@@ -292,25 +341,17 @@ class PartyCountdownView extends StatelessWidget {
     final theme = Theme.of(context);
     return _PartyPage(
       children: [
-        const SizedBox(height: 32),
-        Text(
-          l10n.partyPassPhone,
-          style: theme.textTheme.titleLarge,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          l10n.partyPlayer(nextPlayer),
-          style: theme.textTheme.titleMedium,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 32),
+        Text(l10n.partyPassPhone, style: theme.textTheme.headlineSmall),
+        Text(l10n.partyPlayer(nextPlayer), style: theme.textTheme.displaySmall),
+        const SizedBox(height: 24),
         Text(
           '$seconds',
-          style: theme.textTheme.displayLarge?.copyWith(
-            color: theme.colorScheme.primary,
-          ),
           textAlign: TextAlign.center,
+          style: theme.textTheme.displayLarge?.copyWith(
+            fontSize: 160,
+            height: 1,
+            color: ModeColors.team.field,
+          ),
         ),
       ],
     );
@@ -336,14 +377,7 @@ class PartyConcealedView extends StatelessWidget {
         ),
       ],
       children: [
-        const SizedBox(height: 32),
-        Icon(Icons.visibility_off_outlined, size: 72, color: theme.hintColor),
-        const SizedBox(height: 16),
-        Text(
-          l10n.partyRoleHidden,
-          style: theme.textTheme.titleLarge,
-          textAlign: TextAlign.center,
-        ),
+        Text(l10n.partyRoleHidden, style: theme.textTheme.headlineSmall),
       ],
     );
   }
@@ -382,24 +416,35 @@ class PartyQuestionView extends StatelessWidget {
         ),
       ],
       children: [
-        Text(
-          l10n.partyQuestionTitle(number),
-          style: theme.textTheme.titleMedium,
-          textAlign: TextAlign.center,
+        _PartyPanel(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 200),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 12,
+              children: [
+                Text(
+                  l10n.partyQuestionTitle(number),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: ModeColors.team.inkSoft,
+                  ),
+                ),
+                Text(
+                  question,
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: ModeColors.team.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 32),
-        Text(
-          question,
-          style: theme.textTheme.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 16),
         Text(
           l10n.partyAnswerHint,
           style: theme.textTheme.bodyLarge?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
-          textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         Text(
@@ -407,7 +452,6 @@ class PartyQuestionView extends StatelessWidget {
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
-          textAlign: TextAlign.center,
         ),
       ],
     );
@@ -439,20 +483,11 @@ class PartyVoteView extends StatelessWidget {
         ),
       ],
       children: [
-        Text(
-          l10n.partyVoteTitle,
-          style: theme.textTheme.headlineSmall,
-          textAlign: TextAlign.center,
-        ),
+        Text(l10n.partyVoteTitle, style: theme.textTheme.headlineSmall),
         const SizedBox(height: 8),
-        Text(
-          l10n.partyVoteHint,
-          style: theme.textTheme.bodyLarge,
-          textAlign: TextAlign.center,
-        ),
+        Text(l10n.partyVoteHint, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 24),
         Wrap(
-          alignment: WrapAlignment.center,
           spacing: 12,
           runSpacing: 12,
           children: [
@@ -492,20 +527,12 @@ class PartyAgentGuessView extends StatelessWidget {
         ),
       ],
       children: [
-        const SizedBox(height: 24),
         Text(
           l10n.partyWasAgent(l10n.partyPlayer(agentPlayer)),
-          style: theme.textTheme.headlineSmall?.copyWith(
-            color: theme.colorScheme.error,
-          ),
-          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineMedium,
         ),
         const SizedBox(height: 16),
-        Text(
-          l10n.partyAgentGuessHint,
-          style: theme.textTheme.titleMedium,
-          textAlign: TextAlign.center,
-        ),
+        Text(l10n.partyAgentGuessHint, style: theme.textTheme.titleMedium),
       ],
     );
   }
@@ -551,43 +578,32 @@ class PartyResultView extends StatelessWidget {
         ),
       ],
       children: [
-        Icon(
-          agentWon ? Icons.help_outline : Icons.emoji_events,
-          size: 72,
-          color: agentWon
-              ? theme.colorScheme.error
-              : theme.colorScheme.tertiary,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          agentWon ? l10n.partyAgentWins : l10n.partyOfficersWin,
-          style: theme.textTheme.headlineMedium,
-          textAlign: TextAlign.center,
+        _PartyPanel(
+          art: true,
+          child: Text(
+            agentWon ? l10n.partyAgentWins : l10n.partyOfficersWin,
+            style: theme.textTheme.headlineLarge?.copyWith(
+              color: ModeColors.team.ink,
+            ),
+          ),
         ),
         const SizedBox(height: 8),
         if (guess == null && lastOut != null) ...[
           Text(
             l10n.partyWasOfficer(l10n.partyPlayer(lastOut + 1)),
             style: theme.textTheme.titleMedium,
-            textAlign: TextAlign.center,
           ),
-          Text(
-            l10n.partyOneOfficerLeft,
-            style: theme.textTheme.titleMedium,
-            textAlign: TextAlign.center,
-          ),
+          Text(l10n.partyOneOfficerLeft, style: theme.textTheme.titleMedium),
         ],
         if (guess case final guess?)
           Text(
             l10n.partyAgentGuessed(guess.name.resolve(language)),
             style: theme.textTheme.titleMedium,
-            textAlign: TextAlign.center,
           ),
         const SizedBox(height: 16),
         Text(
           l10n.partyAgentWas(l10n.partyPlayer(game.agent + 1)),
           style: theme.textTheme.titleLarge,
-          textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
         Text(
@@ -595,15 +611,16 @@ class PartyResultView extends StatelessWidget {
           style: theme.textTheme.titleMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
-          textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
-        Center(child: FlagImage(country: country, width: 160, height: 120)),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FlagImage(country: country, width: 160, height: 120),
+        ),
         const SizedBox(height: 8),
         Text(
           country.name.resolve(language),
           style: theme.textTheme.headlineSmall,
-          textAlign: TextAlign.center,
         ),
       ],
     );

@@ -218,6 +218,7 @@ class _NeighborPracticeScreenState
       return RoundSummaryView(
         score: round.perfectCount,
         total: round.length,
+        results: [for (final r in round.results) r.isPerfect],
         note: l10n.summaryAverageAccuracy(
           NumberFormat.percentPattern(l10n.localeName)
               .format(round.averageAccuracy),

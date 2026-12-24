@@ -49,17 +49,17 @@ class GlobeColors {
   );
 
   static const _dark = GlobeColors(
-    ocean: Color(0xFF16466B),
+    ocean: Color(0xFF14456E),
     oceanShade: Color(0xFF0A2440),
     land: [
-      Color(0xFF8C8461),
-      Color(0xFF6F8460),
-      Color(0xFF907261),
-      Color(0xFF7D6F88),
-      Color(0xFF5F8173),
+      Color(0xFF6E9C86),
+      Color(0xFF8AA58B),
+      Color(0xFF5B8C93),
+      Color(0xFF7F92B2),
+      Color(0xFFA3AE90),
     ],
-    otherLand: Color(0xFF6B6B68),
-    landBorder: Color(0x99101010),
+    otherLand: Color(0xFF4A5878),
+    landBorder: Color(0xB30B1C30),
     coast: Color(0xFF7FB3DA),
     highlight: Color(0xFFFFB74D),
     highlightBorder: Color(0xFFFFE0B2),

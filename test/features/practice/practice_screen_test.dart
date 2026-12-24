@@ -124,7 +124,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await answerFirst(tester);
       // Feedback uses an icon, not just color.
-      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget);
       expect(
         find.textContaining(RegExp(r'^(Correct!|Wrong\.)')),
         findsOneWidget,
@@ -305,6 +305,8 @@ void main() {
     await pumpPractice(tester, PracticeMode.neighbors, variants: true);
     expect(find.text('All neighbours'), findsOneWidget);
     await tester.tap(find.text('Odd one out'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(
       find.text(
