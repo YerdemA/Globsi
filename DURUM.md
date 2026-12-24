@@ -2,30 +2,25 @@
 
 Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her iş adımının sonunda güncellenir. "Şu an" bölümü "Önceki"ye kayar, "Sonraki" bölümü "Şu an" olur. Ayrıntılı plan `docs/ROADMAP.md` içindedir.
 
-_Son güncelleme: 2026-12-12_
+_Son güncelleme: 2026-12-24_
 
 ## Önceki adım
-**Aşama 18** (2026-12-12): Sentezlenmiş ses efektleri, Ayarlar'da anahtar.
+**Aşama 19, ilk parça** (2026-12-12): Türkiye haritası ve YKS/KPSS Coğrafya modu.
 
 ## Şu an
-**Aşama 19, ilk parça** (2026-12-12): Türkiye haritası (81 il, plaka, bölge) ve YKS/KPSS Coğrafya modu: iller, tarım ürünleri, iklim tipleri, göller, dağlar, boğaz/körfezler ve genel bilgi soruları; haritada bil, haritada bul ve şıklı sorular.
+**Aşama 20: yeni arayüz ve 1.2.0** (2026-12-24): Ana ekran dört bölüm (Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu), asimetrik kartlar, Barlow yazı tipi, tüm ekranlar aynı dilde. YKS/KPSS'de adil değerlendirme, konu istatistiği ve akıllı tekrar. Sürüm 1.2.0+3 yayına hazır.
 
 ## Sonraki adım
-YKS istatistiği ve akıllı tekrar, ardından yeni konular (akarsular, ovalar, barajlar, nüfus) ve dünya konuları (ROADMAP Aşama 19 açık maddeleri). Göller artık haritada su olarak çiziliyor.
-
-## Gelecek işler (kullanıcı notu, 2026-12-07)
-1. **Mobil arayüz daha kullanışlı ve estetik olmalı.** Ekran ekran gözden geçirme, sorunları listeleme, tasarım önerisi; kullanıcıyla netleştirilecek.
-2. **Bire bir çevrimiçi yarışma.** CLAUDE.md'deki çevrimdışı/hesapsız/veri cihazdan çıkmaz ilkeleriyle ve gizlilik politikası/veri güvenliği formuyla çelişir; başlamadan önce kararlar gerekli: sunucu/altyapı (ör. Firebase), eşleştirme biçimi (arkadaş kodu mu, rastgele mi), hesap gerekip gerekmediği, maliyet, gizlilik politikası ve Play veri güvenliği formunun güncellenmesi.
+İmzalı AAB'yi derleyip kapalı test kanalına yüklemek (`docs/RELEASE_CHECKLIST.md` > 1.2.0). Ardından YKS'ye yeni konular (akarsular, ovalar, barajlar, nüfus).
 
 ## Notlar
 - material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
 - Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 
-## Açık kararlar
-- Bire bir çevrimiçi yarışmanın altyapısı ve kapsamı (Gelecek işler 2).
-
 ## Verilen kararlar
+- 2026-12-24 — Bire bir çevrimiçi yarışma yapılmayacak.
+- 2026-12-24 — Ana ekran dört bölüm ve asimetrik kartlardan oluşur; hazır şablon görünümlü (ikon + başlık + gri kart) ekranlardan kaçınılır.
 - 2026-12-11 — Ses efektleri kendi aracımızla sentezlenir, varsayılan açık, Ayarlar'dan kapatılır.
 - 2026-12-11 — YKS/KPSS modları önce Türkiye haritasıyla; soru biçimleri: haritada işaretli yer + şık, metin soru + şık, haritada bul.
 - 2026-12-06 — Ekip Modu'nda oylama sözlü yapılır, uygulamaya yalnızca elenen kişi girilir.

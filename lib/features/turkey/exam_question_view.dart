@@ -89,7 +89,12 @@ class _ExamQuestionViewState extends State<ExamQuestionView> {
           geometry: widget.geometry,
           provinces: widget.provinces,
           view: round.index,
-          selectedId: question.isFind ? (answer?.province ?? _picked) : null,
+          // A single asked province gets the main highlight color.
+          selectedId: question.isFind
+              ? (answer?.province ?? _picked)
+              : question.highlight.length == 1
+              ? question.highlight.single
+              : null,
           relatedIds: answered
               ? {...question.highlight, ...question.reveal}
               : question.highlight,

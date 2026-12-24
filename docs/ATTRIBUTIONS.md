@@ -50,6 +50,15 @@ kopyalanmadı. Göl ve dağ konumları yaklaşık koordinatlardır.
 - Değişiklikler: `tool/footballers_overrides.json` (çıkarılan ülkeler ve
   oyuncular, elle eklenenler). Birleşik Krallık'ın tek bir milli takımı
   olmadığı için dışarıda bırakıldı.
+
+## Yazı tipi — Barlow
+
+- Kaynak: [Barlow](https://github.com/google/fonts/tree/main/ofl/barlow) ve
+  Barlow Semi Condensed, Jeremy Tribby.
+- Lisans: SIL Open Font License 1.1 (`assets/fonts/OFL.txt`; uygulamada
+  Hakkında > Lisanslar).
+- Değişiklik: Yalnızca Latin harfleri alındı (`README.md` > Yazı tipi).
+
 ## Bayraklar — flag-icons
 
 - Kaynak: [lipis/flag-icons](https://github.com/lipis/flag-icons) v7.6.0,

@@ -63,7 +63,7 @@ class GlobeColors {
     coast: Color(0xFF7FB3DA),
     highlight: Color(0xFFFFB74D),
     highlightBorder: Color(0xFFFFE0B2),
-    related: Color(0xFF26A69A),
+    related: Color(0xFF2FD3C4),
     relatedBorder: Color(0xFFB2DFDB),
     hintOutline: Color(0xFFFFC857),
     labelText: Color(0xFFFFFFFF),

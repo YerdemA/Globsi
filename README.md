@@ -137,7 +137,19 @@ dart run tool/copy_flags.dart
 flag-icons'ta olmayan bayraklar (KKTC, Somaliland, Abhazya, Güney Osetya)
 `tool/flags_extra/` klasöründen alınır.
 
-### 4. Doğrula
+### 4. Yazı tipi (yalnızca değişecekse)
+
+`assets/fonts/` içindeki Barlow dosyaları [google/fonts](https://github.com/google/fonts)
+deposundan (`ofl/barlow`, `ofl/barlowsemicondensed`) alınıp Latin harflerine
+indirilmiştir. Yeni bir kalınlık gerekirse:
+
+```bash
+python3 -m fontTools.subset Barlow-Medium.ttf --output-file=assets/fonts/Barlow-Medium.ttf \
+  --unicodes='U+0020-007E,U+00A0-024F,U+0259,U+02BC,U+02C6-02DD,U+0300-0328,U+1E80-1EF9,U+2010-203A,U+20AC,U+20BA,U+2122,U+2212,U+2248,U+2264-2265' \
+  --layout-features='kern,mark,mkmk,ccmp,locl,tnum,lnum' --no-hinting
+```
+
+### 5. Doğrula
 
 ```bash
 flutter test test/data/data_validation_test.dart

@@ -341,12 +341,26 @@ Karar (2026-12-11): önce **Türkiye**; üç soru biçimi de: haritada işaretli
 - [x] Motor (`engine/exam_round.dart`): konular sırayla soru verir; haritada bil, haritada bul, özellik, ters (plaka) ve elle yazılmış soru türleri. Birim testli (verinin tutarlılığı dahil).
 - [x] Ana menüde "Sınava Hazırlık" bölümü: Türkiye Haritası ve YKS/KPSS Coğrafya (konu seçici, 10 soru, özet; seçim hatırlanır).
 - [x] Göller su olarak çizilir: Natural Earth 1:10m lakes katmanından Türkiye içindeki 7 göl ve baraj gölü (Van, Tuz, Eğirdir, Beyşehir, Atatürk, Keban…), `~` ile başlayan seçilemeyen ögeler. Küçük göller (Burdur, Salda…) bu ölçekte yok; yerleri daireyle işaretlenir.
-- [ ] İstatistik ve akıllı tekrar (konu başına); rozet.
+- [x] İstatistik ve akıllı tekrar (konu başına; `exam_stats.dart`, 2026-12-24).
+- [ ] YKS/KPSS rozeti.
 - [ ] Daha fazla konu: akarsular, ovalar, platolar, baraj ve santraller, nüfus ve şehirler, turizm.
 - [ ] Dünya konuları (dünya iklim tipleri, önemli boğaz ve kanallar), mevcut küre üzerinde.
 - [ ] İçeriğin bir coğrafya öğretmeni veya güncel YKS kaynağıyla gözden geçirilmesi.
 
 **Kabul:** Her konu için en az 20 soru üretilebiliyor, veriler kaynaklı ve `ATTRIBUTIONS.md`'de, Türkiye haritası orta segment cihazda akıcı.
+
+---
+
+## Aşama 20 — Yeni arayüz ve 1.2.0 (istek: 2026-12-24)
+- [x] Son eklenen işlerin denetimi: YKS/KPSS "haritada bul" sorularında birden çok doğru il kabul edilir (`alsoIn`), tartışmalı göl türleri yanlış şık olmaz (`avoid`), Türkiye haritası her ekran oranına sığar.
+- [x] Ana ekran: Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu; her bölümün renk ailesi (`lib/app/mode_colors.dart`), uygulamanın kendi harita ve bayraklarından çizilen kartlar (`lib/app/mode_art.dart`).
+- [x] Ortak parçalar (`features/practice/round_widgets.dart`): soru başlığı, geri bildirim, skor, kurulum afişi.
+- [x] Barlow yazı tipi (Latin alt kümesi, ~200 KB), koyu temada daha temiz küre renkleri, harita pratiğinde daha geniş çerçeve.
+- [x] Ekip Modu rol ekranında Ajan ve Subay uzaktan aynı görünür.
+- [x] Erişilebilirlik testleri yeni ekranlarla.
+- [ ] İmzalı 1.2.0+3 AAB'nin derlenip kapalı test kanalına yüklenmesi (elle).
+
+**Kabul:** Tüm testler geçiyor, analiz temiz, ekranlar açık/koyu temada, %200 yazıda ve geniş ekranda taşmıyor.
 
 ---
 

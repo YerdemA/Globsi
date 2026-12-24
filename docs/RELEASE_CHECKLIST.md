@@ -82,13 +82,13 @@ yükleme sırası `play-store/README.md` dosyasındadır.
     hesaplarında üretime çıkmadan önce **en az 12 test kullanıcısı ile 14 gün**
     kapalı test zorunlu olabilir; Play Console'daki güncel şartı kontrol et.
 11. Kapalı testte gerçek cihazda baştan sona akış: Keşfet, bayrak listesi ve
-    kartlar, tüm pratik modları ve soru tipleri, günlük meydan okuma, Ekip
+    kartlar, tüm pratik modları ve soru tipleri, Günün Soruları, Ekip
     Modu, rozetler, istatistik, sıfırlama, dil değişimi, reklamlar.
 
 ### Veri güvenliği formu (Data safety)
 
 Uygulamanın kendisi veri toplamaz; v1.1'in yeni modları (başkent, haritada
-bul, günlük meydan okuma, rozetler, Ekip Modu, futbol) da yalnızca cihazda
+bul, Günün Soruları, rozetler, Ekip Modu, futbol, YKS/KPSS) da yalnızca cihazda
 saklar, form değişmez. Aşağıdakiler Google Mobile Ads SDK'sına aittir
 (Google'ın AdMob için yayımladığı rehbere göre — formu doldururken güncel
 rehberle karşılaştır).
@@ -123,6 +123,18 @@ en: First release of Globsi: explore the globe, learn the flags of 202 countries
 ```
 tr: Yeni: günlük meydan okuma, Haritada Bul, Başkent, Sınır Komşuları ve Futbol modları, arkadaşlarla Ekip Modu, rozetler ve akıllı tekrar. Tablet ve ekran okuyucu desteği iyileşti.
 en: New: daily challenge, Find on Map, Capitals, Neighbours and Football modes, Team Mode with friends, badges and smart review. Better tablet and screen reader support.
+```
+
+### 1.2.0 sürüm notu (kapalı test)
+
+Kod tarafı hazır (sürüm 1.2.0+3). Kalan: bölüm A 6'daki komutla imzalı AAB'yi
+derlemek, sembolleri `symbols-1.2.0+3.zip` olarak yedeklemek, kapalı test
+kanalına yüklemek ve mağaza ekran görüntülerini `docs/store/screenshots/`
+içindekilerle değiştirmek.
+
+```
+tr: Yepyeni tasarım: Günün Soruları, Öğrenme, Pratik ve Ekip Modu bölümleri. Yeni: Türkiye Haritası (81 il), YKS/KPSS Coğrafya soruları ve konu istatistikleri, ses efektleri, Haritada Bul'da kıta ipucu.
+en: A brand new look with four sections: Today's Questions, Learning, Practice and Team Mode. New: Map of Türkiye (81 provinces), Türkiye Geography Quiz with per-topic stats, sound effects and a continent hint in Find on Map.
 ```
 
 Testçilere gönderilecek rehber: `docs/TESTER_GUIDE.md`.
