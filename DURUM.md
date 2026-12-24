@@ -5,13 +5,13 @@ Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her 
 _Son güncelleme: 2026-12-24_
 
 ## Önceki adım
-**Aşama 19, ilk parça** (2026-12-12): Türkiye haritası ve YKS/KPSS Coğrafya modu.
+**Aşama 20: yeni arayüz ve 1.2.0** (2026-12-24): Ana ekran dört bölüm (Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu), asimetrik kartlar, Barlow yazı tipi, tüm ekranlar aynı dilde. YKS/KPSS'de adil değerlendirme, konu istatistiği ve akıllı tekrar.
 
 ## Şu an
-**Aşama 20: yeni arayüz ve 1.2.0** (2026-12-24): Ana ekran dört bölüm (Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu), asimetrik kartlar, Barlow yazı tipi, tüm ekranlar aynı dilde. YKS/KPSS'de adil değerlendirme, konu istatistiği ve akıllı tekrar. Sürüm 1.2.0+3 yayına hazır.
+**1.2.0 kapalı testte** (2026-12-24): İmzalı 1.2.0+3 paketi `Play publish` iş akışıyla kapalı test kanalına gönderildi; Google incelemesinden sonra testçilere kendiliğinden gider. Play bağlantısı ve kullanımı: `docs/PLAY_PUBLISH.md`.
 
 ## Sonraki adım
-İmzalı AAB'yi derleyip kapalı test kanalına yüklemek (`docs/RELEASE_CHECKLIST.md` > 1.2.0). Ardından YKS'ye yeni konular (akarsular, ovalar, barajlar, nüfus).
+Mağaza metinlerini ve ekran görüntülerini 1.2.0'a göre yenilemek. Ardından YKS'ye yeni konular (akarsular, ovalar, barajlar, nüfus).
 
 ## Notlar
 - material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
