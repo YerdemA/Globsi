@@ -312,6 +312,58 @@ Hedef: GitHub Pages üzerinden ücretsiz, iOS Safari'de ana ekrana eklenebilen (
 
 ---
 
+## Aşama 17 — Haritada bul: ipucu ve gizli seçim (istek: 2026-12-11)
+- [x] Cevaplamadan önce dokunulan ülkenin adı yazılmaz ("Ülke seçildi" yazar); ad cevaptan sonra, yanlışsa gösterilir.
+- [x] Her soruda **Kıtayı göster** ipucu: doğru ülkenin kıtası kürede tek bir dış çizgiyle çerçevelenir (kıyılar + kıta dışına bakan kara sınırları; `GlobeView.outlineIds`), küre kıtanın ortasına döner (`core/geo/mean_direction.dart`). İpucu puanı etkilemez, sonraki soruda sıfırlanır.
+
+> Durum (2026-12-12): Tamam. Gerçek telefonda çizginin kalınlığı ve rengi (açık temada koyu turuncu, koyuda kehribar) gözden geçirilmeli.
+
+---
+
+## Aşama 18 — Ses efektleri (istek: 2026-12-11)
+Karar (2026-12-11): sesler kendi aracımızla sentezlenir (lisans derdi yok), varsayılan **açık**, Ayarlar'dan kapatılabilir.
+- [x] `tool/build_sounds.dart`: açılış, dokunma, doğru, yanlış, tur sonu ve rozet seslerini saf Dart ile sentezleyip `assets/sounds/*.wav` (16 kHz, 16 bit mono) yazar. Toplam 111 KB (hedef 60 KB'tı; 8 bit/µ-law tarayıcılarda güvenilir çalmadığı için 16 bit'te kalındı).
+- [x] Paket eklenmedi: Android'de `SoundPool` (`android/.../SoundEffects.kt`, `globsi/sound` kanalı), web'de Web Audio (`web` paketi, zaten dolaylı bağımlılıktı). Dart tarafı `core/sound/sound_effects.dart` (`Sfx`, `SoundPlayer`, `soundEffectsProvider`, `playSfx`); yüklenemeyen ses sessizce atlanır.
+- [x] Çalma noktaları: açılış animasyonu, ana menü kartları, Keşfet'te ülke seçimi, kart çevirme, Haritada bul ve Sınır Komşuları seçimleri (dokunma), doğru/yanlış (pratik, günlük, komşular), tur sonu, yeni rozet. Ekip Modu sessiz.
+- [x] Ayarlar: "Ses efektleri" anahtarı (`soundEffects`). Android'de telefon sessiz/titreşimdeyse çalmaz.
+- [x] Web: tarayıcı ilk dokunuştan önce ses çalmadığı için açılış sesi web'de atlanır.
+- [x] Testler: ayar kapalıyken çalınmaz, bozuk ayar açık sayılır, sesler belirli ve depodaki dosyalarla aynı, pratik turunda doğru/yanlış/tur sonu/rozet sesleri çalınıyor.
+
+**Kabul:** Sesler kısa ve rahatsız etmiyor, kapatılabiliyor, APK en fazla ~0,5 MB büyüyor.
+
+---
+
+## Aşama 19 — YKS/KPSS Türkiye coğrafyası (istek: 2026-12-11)
+Karar (2026-12-11): önce **Türkiye**; üç soru biçimi de: haritada işaretli yer + 4 şık, metin soru + 4 şık, haritada bul.
+- [x] Veri: Türkiye il sınırları (Natural Earth admin-1 1:10m, kamu malı) → `assets/geo/turkey.geo.bin` (92 KB, `tool/build_turkey_geo.dart`); iller, plakalar ve 7 bölge `assets/data/tr/provinces.json`.
+- [x] Türkiye haritası: ayrı bir düz harita yerine küre Türkiye'ye dönük ve yakın çizilir (bu ölçekte düz görünür); dokunma, yakınlaştırma, il adları ve hit-test hazır kodla gelir. Çevredeki dünya `GlobeView.backdrop` ile tek renk. Keşif ekranı: ile dokununca ad, plaka, bölge; bölgenin diğer illeri gölgelenir.
+- [x] Konu verisi `assets/data/tr/exam.json`: iller (bölge, plaka, haritada göster/bul), tarım ürünleri (18), iklim tipleri (4, bitki örtüsü ve yağış mevsimi), göller (24, oluşum türü), dağlar (12), boğaz ve körfezler (11), elle yazılmış 33 genel bilgi sorusu (yağış, rüzgârlar, madenler, enerji, uç noktalar).
+- [x] Motor (`engine/exam_round.dart`): konular sırayla soru verir; haritada bil, haritada bul, özellik, ters (plaka) ve elle yazılmış soru türleri. Birim testli (verinin tutarlılığı dahil).
+- [x] Ana menüde "Sınava Hazırlık" bölümü: Türkiye Haritası ve YKS/KPSS Coğrafya (konu seçici, 10 soru, özet; seçim hatırlanır).
+- [x] Göller su olarak çizilir: Natural Earth 1:10m lakes katmanından Türkiye içindeki 7 göl ve baraj gölü (Van, Tuz, Eğirdir, Beyşehir, Atatürk, Keban…), `~` ile başlayan seçilemeyen ögeler. Küçük göller (Burdur, Salda…) bu ölçekte yok; yerleri daireyle işaretlenir.
+- [x] İstatistik ve akıllı tekrar (konu başına; `exam_stats.dart`, 2026-12-24).
+- [ ] YKS/KPSS rozeti.
+- [ ] Daha fazla konu: akarsular, ovalar, platolar, baraj ve santraller, nüfus ve şehirler, turizm.
+- [ ] Dünya konuları (dünya iklim tipleri, önemli boğaz ve kanallar), mevcut küre üzerinde.
+- [ ] İçeriğin bir coğrafya öğretmeni veya güncel YKS kaynağıyla gözden geçirilmesi.
+
+**Kabul:** Her konu için en az 20 soru üretilebiliyor, veriler kaynaklı ve `ATTRIBUTIONS.md`'de, Türkiye haritası orta segment cihazda akıcı.
+
+---
+
+## Aşama 20 — Yeni arayüz ve 1.2.0 (istek: 2026-12-24)
+- [x] Son eklenen işlerin denetimi: YKS/KPSS "haritada bul" sorularında birden çok doğru il kabul edilir (`alsoIn`), tartışmalı göl türleri yanlış şık olmaz (`avoid`), Türkiye haritası her ekran oranına sığar.
+- [x] Ana ekran: Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu; her bölümün renk ailesi (`lib/app/mode_colors.dart`), uygulamanın kendi harita ve bayraklarından çizilen kartlar (`lib/app/mode_art.dart`).
+- [x] Ortak parçalar (`features/practice/round_widgets.dart`): soru başlığı, geri bildirim, skor, kurulum afişi.
+- [x] Barlow yazı tipi (Latin alt kümesi, ~200 KB), koyu temada daha temiz küre renkleri, harita pratiğinde daha geniş çerçeve.
+- [x] Ekip Modu rol ekranında Ajan ve Subay uzaktan aynı görünür.
+- [x] Erişilebilirlik testleri yeni ekranlarla.
+- [ ] İmzalı 1.2.0+3 AAB'nin derlenip kapalı test kanalına yüklenmesi (elle).
+
+**Kabul:** Tüm testler geçiyor, analiz temiz, ekranlar açık/koyu temada, %200 yazıda ve geniş ekranda taşmıyor.
+
+---
+
 ## Uzun vadeli fikir havuzu
 - iOS mağaza sürümü (web sürümünün ilgisine göre)
 - Reklamsız sürüm için tek seferlik satın alma

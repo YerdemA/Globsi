@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/stats/stats_service.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
@@ -25,10 +26,13 @@ import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/sound/recording_sound_player.dart';
+
 void main() {
   late CountryCatalog catalog;
   late GlobeGeometry geometry;
   late ProviderContainer container;
+  late RecordingSoundPlayer sounds;
 
   setUpAll(() async {
     final repository = CountryRepository(rootBundle);
@@ -46,9 +50,11 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
+    sounds = RecordingSoundPlayer();
     container = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        soundPlayerProvider.overrideWithValue(sounds),
         countryCatalogProvider.overrideWith((ref) => catalog),
         globeGeometryProvider.overrideWith((ref) => geometry),
         footballersProvider.overrideWith(
@@ -118,10 +124,17 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await answerFirst(tester);
       // Feedback uses an icon, not just color.
-      expect(find.byIcon(Icons.check_circle), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget);
       expect(
         find.textContaining(RegExp(r'^(Correct!|Wrong\.)')),
         findsOneWidget,
+      );
+      // The answer is heard too.
+      expect(
+        sounds.played.last,
+        find.text('Correct!').evaluate().isNotEmpty
+            ? Sfx.correct.asset
+            : Sfx.wrong.asset,
       );
       await tester.tap(find.text(i == 9 ? 'See results' : 'Continue'));
       await tester.pumpAndSettle();
@@ -140,6 +153,10 @@ void main() {
     expect(find.text('New best score!'), findsNothing);
     expect(find.text('New badge: First round'), findsOneWidget);
     expect(find.text('Main menu'), findsOneWidget);
+    expect(
+      sounds.played,
+      containsAllInOrder([Sfx.roundEnd.asset, Sfx.badge.asset]),
+    );
 
     await tester.tap(find.text('Play again'));
     await tester.pumpAndSettle();
@@ -199,9 +216,28 @@ void main() {
     await tester.pump();
     expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
 
+    // The continent hint outlines every country of the answer's continent.
+    expect(globe.outlineIds, isEmpty);
+    await tester.tap(find.text('Show the continent'));
+    await tester.pumpAndSettle();
+    final hinted = tester.widget<GlobeView>(find.byType(GlobeView)).outlineIds;
+    expect(hinted, contains(answer.id));
+    expect(hinted, {
+      for (final c in catalog.countries)
+        if (c.continent == answer.continent) c.id,
+    });
+    expect(find.text('Show the continent'), findsNothing);
+
+    sounds.played.clear();
     globe.onCountryTap!(wrong.id);
     await tester.pump();
-    expect(find.text('Your pick: ${wrong.name.en}'), findsOneWidget);
+    expect(sounds.played, [Sfx.tap.asset]);
+    // The pick is not named before answering: that would give it away.
+    expect(find.textContaining(wrong.name.en), findsNothing);
+    expect(
+      find.text('Country picked. Confirm, or tap another one'),
+      findsOneWidget,
+    );
     await tester.tap(confirm);
     await tester.pumpAndSettle();
     expect(find.text('Wrong. You picked ${wrong.name.en}.'), findsOneWidget);
@@ -220,6 +256,12 @@ void main() {
         .state
         .current
         .answer;
+    // The hint is reset for the next question.
+    expect(
+      tester.widget<GlobeView>(find.byType(GlobeView)).outlineIds,
+      isEmpty,
+    );
+    expect(find.text('Show the continent'), findsOneWidget);
     tester.widget<GlobeView>(find.byType(GlobeView)).onCountryTap!(next.id);
     await tester.pump();
     await tester.tap(confirm);
@@ -263,6 +305,8 @@ void main() {
     await pumpPractice(tester, PracticeMode.neighbors, variants: true);
     expect(find.text('All neighbours'), findsOneWidget);
     await tester.tap(find.text('Odd one out'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(
       find.text(

@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 /// Shown in Settings > About. Must match `version:` in pubspec.yaml (a test
 /// checks this), so no plugin is needed to read it at runtime.
-const String appVersion = '1.1.0';
+const String appVersion = '1.2.0';
 
 const String appLegalese = '© 2026 Yusuf Erdem Aykaç';
 
@@ -13,6 +14,9 @@ const String privacyPolicyUrl =
 /// Licenses of the bundled map and flag data, added to the licenses page
 /// next to the package licenses Flutter collects automatically.
 Stream<LicenseEntry> dataLicenses() async* {
+  yield LicenseEntryWithLineBreaks([
+    'Barlow',
+  ], await rootBundle.loadString('assets/fonts/OFL.txt'));
   yield const LicenseEntryWithLineBreaks(
     ['Natural Earth'],
     '''

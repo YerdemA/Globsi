@@ -50,6 +50,12 @@ class RoundState {
 
   bool get isCurrentCorrect => currentChoice?.id == current.answer.id;
 
+  /// Right or wrong for each question answered so far.
+  List<bool> get results => [
+    for (final (i, choice) in choices.indexed)
+      choice.id == questions[i].answer.id,
+  ];
+
   int get score => [
     for (var i = 0; i < choices.length; i++)
       if (choices[i].id == questions[i].answer.id) i,

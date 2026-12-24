@@ -18,6 +18,7 @@ class GlobeColors {
     required this.highlightBorder,
     required this.related,
     required this.relatedBorder,
+    required this.hintOutline,
     required this.labelText,
     required this.labelHalo,
   });
@@ -42,27 +43,29 @@ class GlobeColors {
     highlightBorder: Color(0xFFB45309),
     related: Color(0xFF4DB6AC),
     relatedBorder: Color(0xFF00695C),
+    hintOutline: Color(0xFFB45309),
     labelText: Color(0xFF141B33),
     labelHalo: Color(0xD9FFFFFF),
   );
 
   static const _dark = GlobeColors(
-    ocean: Color(0xFF16466B),
+    ocean: Color(0xFF14456E),
     oceanShade: Color(0xFF0A2440),
     land: [
-      Color(0xFF8C8461),
-      Color(0xFF6F8460),
-      Color(0xFF907261),
-      Color(0xFF7D6F88),
-      Color(0xFF5F8173),
+      Color(0xFF6E9C86),
+      Color(0xFF8AA58B),
+      Color(0xFF5B8C93),
+      Color(0xFF7F92B2),
+      Color(0xFFA3AE90),
     ],
-    otherLand: Color(0xFF6B6B68),
-    landBorder: Color(0x99101010),
+    otherLand: Color(0xFF4A5878),
+    landBorder: Color(0xB30B1C30),
     coast: Color(0xFF7FB3DA),
     highlight: Color(0xFFFFB74D),
     highlightBorder: Color(0xFFFFE0B2),
-    related: Color(0xFF26A69A),
+    related: Color(0xFF2FD3C4),
     relatedBorder: Color(0xFFB2DFDB),
+    hintOutline: Color(0xFFFFC857),
     labelText: Color(0xFFFFFFFF),
     labelHalo: Color(0xB3000000),
   );
@@ -81,8 +84,22 @@ class GlobeColors {
   /// Countries shown together with the highlighted one (e.g. neighbours).
   final Color related;
   final Color relatedBorder;
+
+  /// Outline of a group of countries (e.g. the continent hint).
+  final Color hintOutline;
   final Color labelText;
   final Color labelHalo;
+}
+
+/// A second map drawn under the main one (see [GlobePainter.backdrop]).
+class GlobeBackdrop {
+  new(this.geometry, {this.skipIds = const {}});
+
+  final GlobeGeometry geometry;
+  final Set<String> skipIds;
+
+  /// Paths of the last frame, reused while the camera is still.
+  final cache = GlobePathCache();
 }
 
 /// Draws the globe for [controller]'s camera. Repaints whenever the camera
@@ -96,6 +113,8 @@ class GlobePainter extends CustomPainter {
     this.selectedId,
     this.selectedMarker,
     this.relatedIds = const {},
+    this.outlineIds = const {},
+    this.backdrop,
     this.labels,
   }) : super(repaint: controller);
 
@@ -110,6 +129,13 @@ class GlobePainter extends CustomPainter {
 
   /// Countries drawn in the [GlobeColors.related] color.
   final Set<String> relatedIds;
+
+  /// Countries whose shared outer edge is drawn as one outline.
+  final Set<String> outlineIds;
+
+  /// Map drawn under [geometry] in a single land color, e.g. the world
+  /// around Turkey's provinces; its [GlobeBackdrop.skipIds] are left out.
+  final GlobeBackdrop? backdrop;
   final GlobeLabels? labels;
 
   static const double _markerRadius = 16;
@@ -123,6 +149,7 @@ class GlobePainter extends CustomPainter {
       size,
       selectedId,
       relatedIds: relatedIds,
+      outlineIds: outlineIds,
     );
     final layout = frame.layout;
     final rim = Rect.fromCircle(center: layout.center, radius: layout.radius);
@@ -141,16 +168,42 @@ class GlobePainter extends CustomPainter {
       );
 
     final fill = Paint()..style = PaintingStyle.fill;
-    for (final (i, path) in frame.fills.indexed) {
-      canvas.drawPath(path, fill..color = colors.land[i % colors.land.length]);
-    }
-    canvas.drawPath(frame.otherLand, fill..color = colors.otherLand);
-
     final stroke = Paint()
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
+    if (backdrop case final backdrop?) {
+      final under = backdrop.cache.frameFor(
+        backdrop.geometry,
+        camera,
+        size,
+        null,
+        skipIds: backdrop.skipIds,
+      );
+      fill.color = colors.otherLand;
+      for (final path in under.fills) {
+        canvas.drawPath(path, fill);
+      }
+      canvas
+        ..drawPath(under.otherLand, fill)
+        ..drawPath(
+          under.coasts,
+          stroke
+            ..color = colors.coast
+            ..strokeWidth = 0.7,
+        )
+        ..drawPath(
+          under.landBorders,
+          stroke
+            ..color = colors.landBorder
+            ..strokeWidth = 0.8,
+        );
+    }
+    for (final (i, path) in frame.fills.indexed) {
+      canvas.drawPath(path, fill..color = colors.land[i % colors.land.length]);
+    }
     canvas
+      ..drawPath(frame.otherLand, fill..color = colors.otherLand)
       ..drawPath(
         frame.coasts,
         stroke
@@ -175,6 +228,15 @@ class GlobePainter extends CustomPainter {
         );
     }
 
+    if (frame.outline case final outline?) {
+      canvas.drawPath(
+        outline,
+        stroke
+          ..color = colors.hintOutline
+          ..strokeWidth = 2.5,
+      );
+    }
+
     if (frame.selected case final selected?) {
       canvas
         ..drawPath(selected, fill..color = colors.highlight)
@@ -183,6 +245,19 @@ class GlobePainter extends CustomPainter {
           stroke
             ..color = colors.highlightBorder
             ..strokeWidth = 1.5,
+        );
+    }
+
+    // Lakes over everything filled, so a highlighted province keeps its
+    // lake.
+    if (frame.water case final water?) {
+      canvas
+        ..drawPath(water, fill..color = colors.ocean)
+        ..drawPath(
+          water,
+          stroke
+            ..color = colors.coast
+            ..strokeWidth = 0.7,
         );
     }
 
@@ -223,6 +298,8 @@ class GlobePainter extends CustomPainter {
       old.selectedId != selectedId ||
       old.selectedMarker != selectedMarker ||
       !setEquals(old.relatedIds, relatedIds) ||
+      !setEquals(old.outlineIds, outlineIds) ||
+      old.backdrop != backdrop ||
       old.labels != labels ||
       old.controller != controller;
 }

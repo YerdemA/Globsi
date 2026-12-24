@@ -147,8 +147,8 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
   - Hedef: orta segment Android cihazda sürükleme sırasında 60 fps.
 - **Hit-test:** Dokunulan ekran noktasını ters projeksiyonla enlem/boylama çevir, sonra point-in-polygon ile ülkeyi bul. Küçük ülkeler için centroid'e yakınlık toleransı uygula: 24 dp; dokunuş başka bir ülkenin üstündeyse yarısı (Roma'ya dokunmak Vatikan'ı seçmesin).
 - **Ülke isimleri:** Keşfet'te yakınlaşınca (zoom 1.5'tan itibaren) ekranın ortasındaki ülkelerin adları dokunmadan görünür; çakışmada merkeze yakın olan kalır (`core/geo/country_labels.dart`, `features/globe/globe_labels.dart`). Harita pratiğinde gösterilmez, cevabı ele verir.
-- **Küçük ülkeler:** `isTiny: true` olan ülkeler vurgulandığında etrafına renkli bir daire çizilir. Harita pratiğinde kamera ülkeye döner ve uygun seviyeye yakınlaşır.
-- **Animasyonlu odaklama:** `focusOn(countryId)` fonksiyonu küreyi centroid'e döndürür ve gerekirse yakınlaşır (harita pratiği ve bilgi kartı için ortak). Varsayılan: ülke ekranın ~%10'undan küçük görünecekse yakınlaşır; `fit: true` ülkeyi ~%35 ile çerçeveler (harita pratiği için).
+- **Küçük ülkeler:** `isTiny: true` olan ülkeler vurgulandığında etrafına renkli bir daire çizilir. Harita pratiğinde kamera ülkeye döner; çevre görünsün diye yakınlaşma zoom 6 ile sınırlıdır.
+- **Animasyonlu odaklama:** `focusOn(countryId)` fonksiyonu küreyi centroid'e döndürür ve gerekirse yakınlaşır (harita pratiği ve bilgi kartı için ortak). Varsayılan: ülke ekranın ~%10'undan küçük görünecekse yakınlaşır. Harita pratiği (`MapPrompt`) ülkeyi ~%24 ile çerçeveler ve küçük ülkelerde yakınlaşmayı sınırlar ki çevresi görünsün.
 
 ---
 
@@ -168,8 +168,8 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - Turdan geri tuşuyla çıkmak onay ister. Özetten "Tekrar oyna" (aynı filtre), "Filtreleri değiştir" ve "Ana menü".
 - Filtreler mod başına `shared_preferences` içinde hatırlanır (`practiceFilter.<mod>`).
 - **Başkent pratiği** (`capital`): ülke (bayrak + ad) gösterilir, şıklar başkent adlarıdır; aynı başkent adını paylaşan ülkeler (Lefkoşa) aynı soruda şık olmaz.
-- **Haritada bul** (`find`): ülke adı verilir, kullanıcı küreye dokunup onaylar (`Question.openAnswer`, şık yok, "benzer şıklar" yok). Cevaptan sonra küre doğru ülkeye döner.
-- **Günlük meydan okuma** (`engine/daily_challenge.dart`, `daily_screen.dart`): tohum `yyyymmdd`, 4 bayrak + 3 harita + 3 başkent sorusu, şık üretimi "benzer şıklar" açık; akıllı tekrar ağırlığı kullanılmaz (herkese aynı sorular). Günde ilk sonuç saklanır (`daily` anahtarı), tekrar oynanmaz. Banner yalnızca özet ekranında olur, interstitial gösterilmez. Takvim ve günlük seri giriş ekranındadır.
+- **Haritada bul** (`find`): ülke adı verilir, kullanıcı küreye dokunup onaylar (`Question.openAnswer`, şık yok, "benzer şıklar" yok). Cevaptan sonra küre doğru ülkeye döner. Cevaptan önce seçilen ülkenin adı yazılmaz. "Kıtayı göster" ipucu cevabın kıtasını kürede tek dış çizgiyle çerçeveler (`GlobeView.outlineIds`); puanı etkilemez.
+- **Günün Soruları** (kodda daily challenge; `engine/daily_challenge.dart`, `daily_screen.dart`): tohum `yyyymmdd`, 4 bayrak + 3 harita + 3 başkent sorusu, şık üretimi "benzer şıklar" açık; akıllı tekrar ağırlığı kullanılmaz (herkese aynı sorular). Günde ilk sonuç saklanır (`daily` anahtarı), tekrar oynanmaz. Banner yalnızca özet ekranında olur, interstitial gösterilmez. Takvim ve günlük seri giriş ekranındadır.
 - **Soru tipleri:** Bayrak Pratiği'nde "Bayrağı tanı" (`flag`) / "Bayrağı seç" (`flagPick`, ad verilir, 2×2 bayrak; şıklar ekran okuyucuya numarayla okunur), Sınır Komşuları'nda "Tüm komşular" (`neighbors`) / "Komşu olmayan" (`oddNeighbor`: 3 komşu + 1 komşu olmayan; benzer şıklar açıkken komşunun komşusu). Seçici kurulum ekranında, son seçim `practiceType.<grup>` ile hatırlanır. `Question.asked` istatistikte sayılan ülkedir (komşu olmayan sorusunda `subject`).
 - **Futbol** (`football`): bayrak + ülke adı, şıklar dört ülkenin birer futbolcusu (`Question.optionLabels`); cevaptan sonra her oyuncunun ülkesi yazılır. Havuz yalnızca oyuncusu olan ülkeler. Veri `assets/data/footballers.json` (`tool/fetch_footballers.dart`, Wikidata P1532; düzeltmeler `tool/footballers_overrides.json`). Fotoğraf/logo yok.
 - **Sınır Komşusu Modu** (`engine/neighbor_round.dart`): kara komşusu olmayanlar sorulmaz; şık sayısı 2 × komşu (en az 4), yanlış şıklar önce komşuların komşuları, sonra en yakın ülkeler. Puan `doğru / (komşu + yanlış)`; tur skoru ve istatistikte "doğru" tam isabettir. "Benzer şıklar" bu modda yoktur.
@@ -184,6 +184,15 @@ Kıta ataması tutarlı olmalı. İki kıtalı ülkeler tek bir birincil kıtaya
 - 3. sorudan sonra her sorunun ardından eleme. Oylama sözlü yapılır, uygulamaya yalnızca elenen girilir ve rolü uygulama açıklar. **Pas** hakkı vardır; oy eşitliği de pas sayılır.
 - Ajan elenirse ülkeyi arama listesinden tahmin eder: bilirse Ajan, bilemezse Subaylar kazanır. Tek Subay kalırsa Ajan kazanır.
 - Ülke havuzu varsayılan zorluk 1–2, isteğe bağlı zorlar da. İstatistik tutulmaz, reklam gösterilmez.
+
+## 6.2 YKS/KPSS Türkiye coğrafyası
+
+- **Türkiye Haritası** (Öğrenme Modları; `features/turkey/turkey_explore_screen.dart`, ile dokununca ad, plaka, bölge) ve **YKS/KPSS Coğrafya** (Pratik Modları; `exam_screen.dart`).
+- Harita: ayrı bir düz harita yok; küre Türkiye'ye dönük ve yakın (`turkeyCameraFor`, ekrana sığacak yakınlıkta) çizilir. İller `assets/geo/turkey.geo.bin` (Natural Earth 1:10m admin-1, `tool/build_turkey_geo.dart`), çevredeki dünya `GlobeView.backdrop` ile tek renk çizilir (dünya verisindeki `TR` atlanır). İl kimliği iki haneli plaka (`"06"`). Göller (1:10m lakes) `~` ile başlayan seçilemeyen ögelerdir ve su rengiyle çizilir (`isWater`).
+- İller ve bölgeler: `assets/data/tr/provinces.json` (`Province`, `Region`).
+- Sorular: `assets/data/tr/exam.json` (konular: iller (veriden üretilir), tarım ürünleri, iklim tipleri, göller, dağlar, boğaz/körfezler + elle yazılmış genel bilgiler). Motor saf Dart: `engine/exam_data.dart`, `engine/exam_round.dart` (`ExamQuestionGenerator`, `Random` enjekte). Soru türleri: haritada gösterileni bil (4 şık), haritada bul (ile dokun, ad cevaptan önce yazılmaz), özellik sorusu ("hangi bölgede", "oluşum türü"), ters soru ("plakası 34 olan il"), elle yazılmış soru. Konular sırayla soru verir; az ögeli konu (iklim) aynı ögeyi başka soru türüyle tekrar sorabilir.
+- Seçilen konular `examTopics` ile hatırlanır. İstatistik konu başınadır (`exam_stats.dart`, anahtar `examStats`, İstatistik ekranında), akıllı tekrar `review` içinde `exam` modudur. `alsoIn`: haritada bul sorusunda ayrıca kabul edilen iller; `avoid`: tartışmalı olduğu için yanlış şık yapılmayan değerler. Banner yalnızca özet ekranında.
+- Yeni bilgi eklerken yalnızca ders kitaplarında yerleşik, tartışmasız bilgiler kullanılır; emin olunmayan sınıflandırma (ör. dağların oluşum türü dörtten az seçenekli) elle yazılmış soru olarak eklenir.
 
 ## 7. İstatistik (yalnızca cihazda)
 
@@ -225,11 +234,16 @@ Amaç: gelir elde ederken kullanıcıyı kaçırmamak.
 - Material 3, açık ve koyu tema. Renkler ikondan gelir (`lib/app/theme.dart`): gece indigosu yüzeyler, ana renk turkuaz, ikinci renk kehribar.
 - Tema: Ayarlar'dan sistem/açık/koyu (`features/settings/theme_mode_provider.dart`).
 - Açılış: Android splash'ten devam eden kısa animasyon, dokununca geçilir, uygulama her başladığında oynar (`features/intro/intro_overlay.dart`). Sistem animasyonları kapalıysa atlanır.
+- Ses efektleri: `core/sound/sound_effects.dart` (`playSfx(context, Sfx.tap)` veya `soundEffectsProvider`). Sesler `tool/build_sounds.dart` ile sentezlenir (`assets/sounds/`, paket yok: Android `SoundPool` kanalı, web Web Audio). Varsayılan açık, Ayarlar'dan kapanır; telefon sessizdeyse çalmaz. Soru ekranlarında yalnızca kısa dokunma ve doğru/yanlış sesleri.
 - Ad yazısı: `core/ui/globsi_wordmark.dart` (o harfi gezegen gibi yuvarlak, üstünde yıldız; ek yazı tipi yok).
-- Ana menü: üç bölüm, Öğren (Keşfet, Bayrakları Öğren), Pratik Yap (Günlük Meydan Okuma, Harita Pratiği, Haritada Bul, Bayrak Pratiği, Başkent Pratiği, Sınır Komşuları, Futbol) ve Arkadaşlarla (Ekip Modu) + istatistik ve ayarlar ikonları. Kartlar ekranı doldurur; kısa ekranda veya büyük yazıda menü kayar.
+- Yazı tipi: gövde Barlow, başlıklar Barlow Semi Condensed 700 (`assets/fonts/`, Latin alt kümesi; yenileme komutu README'de).
+- Ana ekran dört bölüm: **Günün Soruları** (koparmalı takvim kartı), **Öğrenme Modları** (Keşfet, Bayrakları Öğren, Türkiye Haritası), **Pratik Modları** (Harita, Bayrak, Başkent, Sınır Komşuları, Futbol, YKS/KPSS, Haritada Bul), **Ekip Modu**. Her bölümün kendi renk ailesi vardır (`app/mode_colors.dart`: kehribar, deniz/turkuaz, indigo, mercan). Kartlar farklı boydadır ve iç içe oturur; çizimleri uygulamanın kendi harita ve bayraklarındandır (`app/mode_art.dart`). Büyük yazıda veya çok dar ekranda düz listeye döner.
+- Hazır şablon görünümünden kaçın: ikon + başlık + gri kart ızgarası, süs amaçlı ikon, degrade ve gölge kullanılmaz. Metin sola yaslıdır.
+- Tur ekranlarının ortak parçaları `features/practice/round_widgets.dart` (soru başlığı ve soru başına işaret, geri bildirim, skor, mod afişi, ana düğme); yeni mod bunları kullanır.
+- Ekip Modu rol ekranında Ajan ve Subay aynı renk ve yerleşimdedir; uzaktan bakan rolü anlamamalı.
 - Tüm metinler ARB dosyalarından gelir. Koda sabit Türkçe/İngilizce metin yazılmaz.
 - Ülke adı sıralaması dile göre yapılır (Türkçe sıralamada Ç, Ğ, İ, Ö, Ş, Ü doğru konumda olmalı). Dart'ta yerel collation olmadığı için `core/data/name_collation.dart` kullanılır.
-- Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir. `test/a11y/accessibility_test.dart` kurallar, kontrast (açık/koyu), %200 yazı ve geniş ekranlarda taşma için tüm yeni ekranlara eklenir.
+- Erişilebilirlik: dokunma hedefleri en az 48dp. Doğru/yanlış sadece renkle değil ikonla da belirtilir. `test/a11y/a11y_checks.dart` (ekran listesi; kontrast ayrı klasörde, yazı tipleri yüklenmeden ölçülür) kurallar, kontrast (açık/koyu), %200 yazı ve geniş ekranlarda taşma için tüm yeni ekranlara eklenir.
 - Geniş ekran: genişlik ≥ 600 ve yataysa soru ekranları resim solda, metin/şıklar sağda (`core/ui/split_layout.dart`); büyük yazıda sayfa kayar (`core/ui/fill_or_scroll.dart`); metin ağırlıklı sayfalar `ReadableWidth` (720 dp). Ana menü ≥ 840 dp'de iki sütun; Keşfet'te bilgi kartı yanda.
 
 ---
@@ -259,6 +273,7 @@ flutter test
 dart run tool/build_geo_data.dart
 dart run tool/fetch_country_facts.dart   # ağ gerekir; Wikidata
 dart run tool/fetch_footballers.dart     # ağ gerekir; Wikidata
+dart run tool/build_sounds.dart          # ses efektlerini yeniden üretir
 flutter gen-l10n
 flutter run --release
 flutter build appbundle --release

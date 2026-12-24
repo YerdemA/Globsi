@@ -27,7 +27,7 @@ Dünyayı avucunun içinde keşfet! Globsi ile ülkelerin yerini döndürülebil
 • Kart çevirme moduyla kendini dene: bayrağı gör, kartı çevir, cevabı öğren.
 • "Kürede göster" ile bayraktan haritaya tek dokunuşla geç.
 
-📅 GÜNLÜK MEYDAN OKUMA
+📅 GÜNÜN SORULARI
 • Her gün herkese aynı 10 soru: bayrak, harita ve başkent karışık.
 • Takvimde geçmiş günlerin, serinde kaç gün üst üste oynadığın görünür.
 
@@ -38,6 +38,11 @@ Dünyayı avucunun içinde keşfet! Globsi ile ülkelerin yerini döndürülebil
 • Başkent Pratiği: ülkenin başkentini bil.
 • Sınır Komşuları: bir ülkenin tüm kara komşularını işaretle ya da komşu olmayanı bul.
 • Futbol: hangi futbolcunun o ülkenin milli takımında oynadığını bil.
+
+🇹🇷 TÜRKİYE COĞRAFYASI (YKS/KPSS)
+• 81 ili haritada keşfet: adı, plakası, bölgesi.
+• İller, tarım ürünleri, iklim, göller, dağlar, boğaz ve körfezlerden 10 soruluk turlar.
+• Konu başına doğruluk oranını takip et.
 
 👥 EKİP MODU
 • Tek telefonla 3–12 kişilik grup oyunu. Herkes aynı ülkeyi görür, ajan görmez. Sorularla ajanı bul, ajan da ülkeyi tahmin etmeye çalışsın!

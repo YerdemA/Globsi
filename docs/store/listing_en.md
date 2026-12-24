@@ -27,7 +27,7 @@ Explore the world in the palm of your hand! With Globsi you learn where countrie
 • Flashcards: see the flag, flip the card, learn the answer.
 • "Show on globe" takes you from a flag to the map in one tap.
 
-📅 DAILY CHALLENGE
+📅 TODAY'S QUESTIONS
 • The same 10 questions for everyone each day: flags, maps and capitals.
 • A calendar shows past days and your streak keeps count.
 
@@ -38,6 +38,10 @@ Explore the world in the palm of your hand! With Globsi you learn where countrie
 • Capital Practice: know each country's capital.
 • Neighbours: mark all of a country's land neighbours, or spot the odd one out.
 • Football: tell which player played for a country's national team.
+
+🇹🇷 TÜRKİYE GEOGRAPHY
+• Explore the 81 provinces of Türkiye on the map.
+• Rounds of 10 questions on provinces, crops, climate, lakes, mountains, straits and gulfs, with your accuracy per topic.
 
 👥 TEAM MODE
 • A party game for 3–12 players on one phone. Everyone sees the same country except the agent. Ask questions to catch the agent, while the agent tries to guess the country!

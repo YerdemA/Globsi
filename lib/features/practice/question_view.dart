@@ -1,3 +1,4 @@
+import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/ui/fill_or_scroll.dart';
@@ -9,6 +10,7 @@ import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/question_keys.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,7 +59,13 @@ class QuestionView extends StatelessWidget {
     }
 
     final prompt = switch (mode) {
-      PracticeMode.map => MapPrompt(geometry: geometry!, country: answer),
+      PracticeMode.map => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+          child: MapPrompt(geometry: geometry!, country: answer),
+        ),
+      ),
       PracticeMode.neighbors || PracticeMode.find => throw StateError(
         '$mode questions have their own view',
       ),
@@ -126,51 +134,30 @@ class QuestionView extends StatelessWidget {
     };
 
     final headerParts = <Widget>[
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.questionProgress(state.index + 1, state.length),
-                style: theme.textTheme.titleSmall,
-              ),
-            ),
-            Text(
-              l10n.scoreLabel(state.score),
-              style: theme.textTheme.titleSmall,
-            ),
-          ],
-        ),
+      RoundHeader(
+        index: state.index,
+        length: state.length,
+        results: state.results,
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: LinearProgressIndicator(
-          value: (state.index + (state.isAnswered ? 1 : 0)) / state.length,
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-        child: Text(
-          switch (mode) {
-            PracticeMode.map => l10n.mapQuestion,
-            PracticeMode.capital => l10n.capitalQuestion,
-            PracticeMode.flagPick => l10n.flagPickQuestion,
-            PracticeMode.oddNeighbor => l10n.oddNeighborQuestion,
-            PracticeMode.football => l10n.footballQuestion,
-            _ => l10n.flagQuestion,
-          },
-          style: theme.textTheme.titleLarge,
-          textAlign: TextAlign.center,
-        ),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+        child: Text(switch (mode) {
+          PracticeMode.map => l10n.mapQuestion,
+          PracticeMode.capital => l10n.capitalQuestion,
+          PracticeMode.flagPick => l10n.flagPickQuestion,
+          PracticeMode.oddNeighbor => l10n.oddNeighborQuestion,
+          PracticeMode.football => l10n.footballQuestion,
+          _ => l10n.flagQuestion,
+        }, style: theme.textTheme.headlineSmall),
       ),
       if (mode == PracticeMode.flagPick)
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
           child: Text(
             answer.name.resolve(language),
-            style: theme.textTheme.headlineMedium,
-            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineLarge?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
           ),
         ),
     ];
@@ -199,8 +186,9 @@ class QuestionView extends StatelessWidget {
           spacing: 8,
           children: [
             if (mode != PracticeMode.flagPick)
-              for (final option in question.options)
+              for (final (i, option) in question.options.indexed)
                 OptionButton(
+                  index: i,
                   key: ValueKey(option.id),
                   label: answeredLabel(question, option),
                   feedback: feedbackFor(option.id),
@@ -208,31 +196,21 @@ class QuestionView extends StatelessWidget {
                 ),
             const SizedBox(height: 4),
             if (choice != null) ...[
-              Text(
-                state.isCurrentCorrect
+              AnswerFeedback(
+                correct: state.isCurrentCorrect,
+                text: state.isCurrentCorrect
                     ? l10n.answerCorrect
                     : mode == PracticeMode.flagPick
                     ? l10n.flagPickWrong(choice.name.resolve(language))
                     : l10n.answerWrong(
                         optionLabel(mode, question, answer, language),
                       ),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: state.isCurrentCorrect
-                      ? AnswerColors.correct(theme.brightness)
-                      : AnswerColors.wrong(theme.colorScheme),
-                ),
               ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
+              MainButton(
                 onPressed: onContinue,
-                child: Text(
-                  state.index == state.length - 1
-                      ? l10n.seeResults
-                      : l10n.continueButton,
-                ),
+                label: state.index == state.length - 1
+                    ? l10n.seeResults
+                    : l10n.continueButton,
               ),
             ] else
               // Keeps the layout from jumping when feedback appears.

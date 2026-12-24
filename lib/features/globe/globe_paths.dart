@@ -8,6 +8,10 @@ import 'package:globsi/core/geo/horizon_clipper.dart';
 import 'package:globsi/core/geo/level_of_detail.dart';
 import 'package:globsi/core/geo/point_in_polygon.dart';
 
+/// Lakes in a map's data are non-selectable features with ids starting
+/// with `~` (see `tool/build_turkey_geo.dart`).
+bool isWater(String id) => id.startsWith('~');
+
 /// Screen-space layout of the globe for a view size and zoom.
 class GlobeLayout {
   new(Size size, double zoom)
@@ -42,6 +46,8 @@ class GlobeFrame {
     required this.coasts,
     required this.selected,
     this.related,
+    this.outline,
+    this.water,
   });
 
   final GlobeLayout layout;
@@ -55,6 +61,12 @@ class GlobeFrame {
 
   /// Countries shown with the selected one; `null` when there are none.
   final Path? related;
+
+  /// Outer edge of the outlined group; `null` when there is none.
+  final Path? outline;
+
+  /// Lakes ([isWater] features); `null` when none is seen.
+  final Path? water;
 }
 
 /// Builds [GlobeFrame]s and reuses the last one while the camera, size and
@@ -69,6 +81,8 @@ class GlobePathCache {
     Size size,
     String? selectedId, {
     Set<String> relatedIds = const {},
+    Set<String> outlineIds = const {},
+    Set<String> skipIds = const {},
   }) {
     final key = (
       geometry,
@@ -78,11 +92,21 @@ class GlobePathCache {
       size,
       selectedId,
       (relatedIds.toList()..sort()).join(','),
+      (outlineIds.toList()..sort()).join(','),
+      (skipIds.toList()..sort()).join(','),
     );
     final cached = _frame;
     if (cached != null && key == _key) return cached;
     _key = key;
-    return _frame = _build(geometry, camera, size, selectedId, relatedIds);
+    return _frame = _build(
+      geometry,
+      camera,
+      size,
+      selectedId,
+      relatedIds,
+      outlineIds,
+      skipIds,
+    );
   }
 
   static GlobeFrame _build(
@@ -91,6 +115,8 @@ class GlobePathCache {
     Size size,
     String? selectedId,
     Set<String> relatedIds,
+    Set<String> outlineIds,
+    Set<String> skipIds,
   ) {
     final layout = GlobeLayout(size, camera.zoom);
     final projection = camera.projection;
@@ -120,9 +146,19 @@ class GlobePathCache {
 
     final fills = List.generate(geometry.colorCount, (_) => newPath());
     final otherLand = newPath();
+    Path? water;
     Path? selected;
     Path? related;
-    for (final feature in geometry.features) {
+    final skipped = <int>{};
+    for (final (i, feature) in geometry.features.indexed) {
+      if (skipIds.contains(feature.id)) {
+        skipped.add(i);
+        continue;
+      }
+      if (isWater(feature.id)) {
+        addFeature(feature, water ??= newPath());
+        continue;
+      }
       addFeature(
         feature,
         feature.isCountry ? fills[feature.colorIndex] : otherLand,
@@ -137,12 +173,31 @@ class GlobePathCache {
     final coasts = Path();
     final landSink = _ScreenSink(landBorders, layout);
     final coastSink = _ScreenSink(coasts, layout);
+    final outlined = outlineIds.isEmpty
+        ? const <int>{}
+        : {for (final id in outlineIds) ?geometry.data.indexOf(id)};
+    Path? outline;
     for (final border in geometry.borders) {
       if (!border.cap.isVisible(projection, viewAngle)) continue;
+      final source = border.source;
+      if (skipped.contains(source.featureA) ||
+          skipped.contains(source.featureB)) {
+        continue;
+      }
       clipper.polyline(
         border.levels[lod],
-        border.source.kind == BorderKind.land ? landSink : coastSink,
+        source.kind == BorderKind.land ? landSink : coastSink,
       );
+      // The group's edge: coasts of its members and land borders with
+      // exactly one side inside.
+      if (outlined.isNotEmpty &&
+          outlined.contains(source.featureA) !=
+              (source.featureB != null && outlined.contains(source.featureB))) {
+        clipper.polyline(
+          border.levels[lod],
+          _ScreenSink(outline ??= Path(), layout),
+        );
+      }
     }
 
     return GlobeFrame(
@@ -153,6 +208,8 @@ class GlobePathCache {
       coasts: coasts,
       selected: selected,
       related: related,
+      outline: outline,
+      water: water,
     );
   }
 }

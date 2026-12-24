@@ -1,11 +1,14 @@
+import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/data/country.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/flag_image.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/engine/neighbor_round.dart';
 import 'package:globsi/features/practice/map_prompt.dart';
 import 'package:globsi/features/practice/option_button.dart';
 import 'package:globsi/features/practice/question_keys.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,29 +66,11 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.questionProgress(state.index + 1, state.length),
-                      style: theme.textTheme.titleSmall,
-                    ),
-                  ),
-                  Text(
-                    l10n.neighborPerfectCount(state.perfectCount),
-                    style: theme.textTheme.titleSmall,
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              child: LinearProgressIndicator(
-                value:
-                    (state.index + (state.isAnswered ? 1 : 0)) / state.length,
-              ),
+            RoundHeader(
+              index: state.index,
+              length: state.length,
+              results: [for (final r in state.results) r.isPerfect],
+              scoreText: l10n.neighborPerfectCount(state.perfectCount),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -99,7 +84,7 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
                       children: [
                         Text(
                           country.name.resolve(language),
-                          style: theme.textTheme.titleLarge,
+                          style: theme.textTheme.headlineSmall,
                         ),
                         Text(
                           '${l10n.neighborQuestion} · '
@@ -125,7 +110,9 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
                       SizedBox(
                         height: 200,
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.cardRadius,
+                          ),
                           child: MapPrompt(
                             key: ValueKey(country.id),
                             geometry: widget.geometry!,
@@ -150,11 +137,14 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
                             feedback: _feedbackFor(option.id, result),
                             onChanged: result != null
                                 ? null
-                                : (on) => setState(
-                                    () => on
-                                        ? _picked.add(option.id)
-                                        : _picked.remove(option.id),
-                                  ),
+                                : (on) {
+                                    playSfx(context, Sfx.tap);
+                                    setState(
+                                      () => on
+                                          ? _picked.add(option.id)
+                                          : _picked.remove(option.id),
+                                    );
+                                  },
                           ),
                       ],
                     ),
@@ -193,26 +183,18 @@ class _NeighborQuestionViewState extends State<NeighborQuestionView> {
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyLarge,
                       ),
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(56),
-                        ),
+                      MainButton(
                         onPressed: widget.onContinue,
-                        child: Text(
-                          state.index == state.length - 1
-                              ? l10n.seeResults
-                              : l10n.continueButton,
-                        ),
+                        label: state.index == state.length - 1
+                            ? l10n.seeResults
+                            : l10n.continueButton,
                       ),
                     ] else
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(56),
-                        ),
+                      MainButton(
                         onPressed: _picked.isEmpty
                             ? null
                             : () => widget.onConfirm({..._picked}),
-                        child: Text(l10n.neighborConfirm),
+                        label: l10n.neighborConfirm,
                       ),
                   ],
                 ),

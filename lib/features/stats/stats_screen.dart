@@ -9,6 +9,8 @@ import 'package:globsi/features/practice/engine/practice_filter.dart';
 import 'package:globsi/features/practice/practice_labels.dart';
 import 'package:globsi/features/stats/badge_labels.dart';
 import 'package:globsi/features/stats/badges.dart';
+import 'package:globsi/features/turkey/exam_stats.dart';
+import 'package:globsi/features/turkey/turkey_providers.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +32,10 @@ class StatsScreen extends ConsumerWidget {
           stats: stats,
           catalog: catalog,
           badges: ref.watch(badgesProvider),
+          exam: ref.watch(examStatsProvider),
+          examTopics:
+              ref.watch(examDataProvider).value?.titles(l10n.localeName) ??
+              const {},
         ),
       ),
     );
@@ -37,11 +43,21 @@ class StatsScreen extends ConsumerWidget {
 }
 
 class _StatsBody extends StatelessWidget {
-  const new({required this.stats, required this.catalog, required this.badges});
+  const new({
+    required this.stats,
+    required this.catalog,
+    required this.badges,
+    required this.exam,
+    required this.examTopics,
+  });
 
   final PracticeStats stats;
   final CountryCatalog? catalog;
   final List<BadgeProgress> badges;
+
+  /// Exam answers per topic id, and the topics' names in display order.
+  final Map<String, AnswerCount> exam;
+  final Map<String, String> examTopics;
 
   @override
   Widget build(BuildContext context) {
@@ -62,12 +78,12 @@ class _StatsBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 16),
       children: [
-        if (stats.isEmpty)
+        if (stats.isEmpty && exam.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(32, 16, 32, 8),
             child: Text(l10n.statsEmpty, textAlign: TextAlign.center),
           )
-        else ...[
+        else if (!stats.isEmpty) ...[
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
@@ -91,15 +107,7 @@ class _StatsBody extends StatelessWidget {
           const SizedBox(height: 8),
           for (final mode in PracticeMode.values)
             if (stats.totals(mode: mode.name) case final t when t.total > 0)
-              ListTile(
-                leading: Icon(mode.icon),
-                title: Text(mode.label(l10n)),
-                subtitle: Text(l10n.statsAnswers(t.correct, t.total)),
-                trailing: Text(
-                  _percent(t, language),
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
+              _AccuracyRow(label: mode.label(l10n), count: t),
         ],
         if (missed.isNotEmpty) ...[
           _SectionTitle(l10n.statsMostMissed),
@@ -133,6 +141,12 @@ class _StatsBody extends StatelessWidget {
               ),
             ),
         ],
+        if (examTopics.keys.any((id) => (exam[id]?.total ?? 0) > 0)) ...[
+          _SectionTitle(l10n.menuExam),
+          for (final MapEntry(key: id, value: name) in examTopics.entries)
+            if (exam[id] case final count? when count.total > 0)
+              _AccuracyRow(label: name, count: count),
+        ],
         _SectionTitle(l10n.badgesTitle),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -159,11 +173,71 @@ class _StatsBody extends StatelessWidget {
       ],
     );
   }
+}
 
-  /// Locale-aware percentage ("%80" in Turkish, "80%" in English).
-  static String _percent(AnswerCount c, String language) => c.total == 0
-      ? '–'
-      : NumberFormat.percentPattern(language).format(c.correct / c.total);
+/// Locale-aware percentage ("%80" in Turkish, "80%" in English).
+String _percent(AnswerCount c, String language) => c.total == 0
+    ? '–'
+    : NumberFormat.percentPattern(language).format(c.correct / c.total);
+
+/// A name with its share of right answers, as a number and as a bar.
+class _AccuracyRow extends StatelessWidget {
+  const new({required this.label, required this.count});
+
+  final String label;
+  final AnswerCount count;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 6,
+          children: [
+            Row(
+              spacing: 12,
+              children: [
+                Expanded(
+                  child: Text(label, style: theme.textTheme.titleMedium),
+                ),
+                Text(
+                  _percent(count, l10n.localeName),
+                  style: theme.textTheme.titleMedium,
+                ),
+              ],
+            ),
+            ExcludeSemantics(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: ColoredBox(
+                  color: scheme.surfaceContainerHighest,
+                  child: FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: count.correct / count.total,
+                    child: ColoredBox(
+                      color: scheme.primary,
+                      child: const SizedBox(height: 8),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Text(
+              l10n.statsAnswers(count.correct, count.total),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _StatTile extends StatelessWidget {
@@ -175,19 +249,12 @@ class _StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card.filled(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
-          children: [
-            Text(value, style: theme.textTheme.headlineMedium),
-            Text(label, style: theme.textTheme.bodyMedium),
-          ],
-        ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(value, style: theme.textTheme.displayMedium),
+        Text(label, style: theme.textTheme.bodyMedium),
+      ],
     );
   }
 }
@@ -200,7 +267,7 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
-    child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+    child: Text(text, style: Theme.of(context).textTheme.titleLarge),
   );
 }
 

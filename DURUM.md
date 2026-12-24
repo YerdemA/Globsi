@@ -2,26 +2,27 @@
 
 Bu dosya kısa tutulur: bir önceki adım, şu anki adım ve sonraki adım. Her iş adımının sonunda güncellenir. "Şu an" bölümü "Önceki"ye kayar, "Sonraki" bölümü "Şu an" olur. Ayrıntılı plan `docs/ROADMAP.md` içindedir.
 
-_Son güncelleme: 2026-12-07_
+_Son güncelleme: 2026-12-24_
 
 ## Önceki adım
-**Yayın hazırlığı** (2026-12-07): v1.1-dev → main birleştirildi, GitHub Pages kaynağı "GitHub Actions" yapıldı; web sürümü https://yerdema.github.io/Globsi/app/ adresinde yayında, gizlilik politikası adresi çalışıyor. Emülatörden TR/EN telefon (8'er) ve tablet (4'er) ekran görüntüleri alındı. İmzalı 1.1.0+2 AAB (gerçek reklam kimlikleriyle) ve semboller, mağaza metinleri, görseller, sürüm notları, uygulama içeriği form cevapları ve testçi davet metni yerel `play-store/` klasöründe (git dışı).
+**Aşama 19, ilk parça** (2026-12-12): Türkiye haritası ve YKS/KPSS Coğrafya modu.
 
 ## Şu an
-Kodlanabilir işler bitti. Sıra Play Console'da: `play-store/README.md` adımları.
+**Aşama 20: yeni arayüz ve 1.2.0** (2026-12-24): Ana ekran dört bölüm (Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu), asimetrik kartlar, Barlow yazı tipi, tüm ekranlar aynı dilde. YKS/KPSS'de adil değerlendirme, konu istatistiği ve akıllı tekrar. Sürüm 1.2.0+3 yayına hazır.
 
 ## Sonraki adım
-Kapalı test sürecinden gelecek geri bildirimler.
+İmzalı AAB'yi derleyip kapalı test kanalına yüklemek (`docs/RELEASE_CHECKLIST.md` > 1.2.0). Ardından YKS'ye yeni konular (akarsular, ovalar, barajlar, nüfus).
 
 ## Notlar
 - material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
 - Flutter 3.50.1'e geçilmiş; `material.dart` kullanımdan kaldırma uyarıları (`flutter analyze` ~64 info) Aşama 14'te topluca çözülecek. Bunların dışında analiz temiz.
 - Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 
-## Açık kararlar
-- Yok.
-
 ## Verilen kararlar
+- 2026-12-24 — Bire bir çevrimiçi yarışma yapılmayacak.
+- 2026-12-24 — Ana ekran dört bölüm ve asimetrik kartlardan oluşur; hazır şablon görünümlü (ikon + başlık + gri kart) ekranlardan kaçınılır.
+- 2026-12-11 — Ses efektleri kendi aracımızla sentezlenir, varsayılan açık, Ayarlar'dan kapatılır.
+- 2026-12-11 — YKS/KPSS modları önce Türkiye haritasıyla; soru biçimleri: haritada işaretli yer + şık, metin soru + şık, haritada bul.
 - 2026-12-06 — Ekip Modu'nda oylama sözlü yapılır, uygulamaya yalnızca elenen kişi girilir.
 - 2026-12-06 — Elenen Ajan ülkeyi arama listesinden tahmin eder; bilirse Ajan kazanır.
 - 2026-12-06 — Ekip Modu'nda eleme turunda pas hakkı var; oy eşitliği de pas sayılır.
@@ -31,6 +32,9 @@ Kapalı test sürecinden gelecek geri bildirimler.
 - İzin gerektiren işler ve elle yapılması gerekenler aşağıdaki listeye yazılır ve sonraya bırakılır.
 
 ## Kullanıcıdan beklenenler (izin / elle)
+- **YKS/KPSS içeriğini gözden geçirme** (Aşama 19): `assets/data/tr/exam.json` ders kitabı bilgilerinden elle yazıldı. Özellikle göl oluşum türleri (Eğirdir/Beyşehir tektonik, Abant heyelan set olarak yazıldı; bazı kitaplarda farklı), tarım ürünlerinin bölgeleri (tütün Ege) ve genel bilgi sorularına bir öğretmen veya güncel kaynakla bakılmalı. Yanlış görünen bir şey olursa bana söylemen yeterli.
+- Ses efektlerini gerçek telefonda dinleme (Aşama 18): sesler hoş mu, yüksek mi, açılış sesi animasyonla uyumlu mu? Sessiz modda çalmadığını kontrol et. Değiştirmek için `tool/build_sounds.dart`.
+- Haritada bul'daki kıta çerçevesinin rengi/kalınlığı telefonda yeterince belirgin mi? (Aşama 17)
 - Gerçek telefonda kontrol: iki parmakla yakınlaştırma parmakların arasındaki noktaya göre doğal hissettiriyor mu? (Aşama 8)
 - Gerçek telefonda Sınır Komşusu Modu: özellikle Rusya ve Çin gibi 28 şıklı sorular rahat kullanılıyor mu? (Aşama 9)
 - Zorluk etiketlerini gözden geçirme (Aşama 11): kapalı testten gelen istatistiklerle; hangi ülkelerin çok karıştırıldığına bakılıp `difficulty` değerleri ayarlanmalı

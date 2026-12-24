@@ -15,6 +15,20 @@ Bu liste uygulamadaki Ayarlar > Hakkında bölümünde de gösterilir.
 
 > Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
 
+## Türkiye il sınırları — Natural Earth
+
+- Kaynak: Natural Earth 1:10m Admin-1 States, Provinces (aynı GeoJSON deposu).
+- Lisans: Kamu malı. Yalnızca Türkiye'nin 81 ili alındı ve sadeleştirildi
+  (`tool/build_turkey_geo.dart`). İl bölge atamaları ve plaka kodları
+  resmî listelerden elle yazıldı (`assets/data/tr/provinces.json`).
+
+## YKS/KPSS soruları
+
+`assets/data/tr/exam.json` içindeki bilgiler (tarım ürünlerinin öne çıkan
+illeri, göl oluşum türleri, dağlar, iklim tipleri, genel bilgiler) ortaöğretim
+coğrafya müfredatındaki yaygın bilgilerden elle derlendi; dış bir veri seti
+kopyalanmadı. Göl ve dağ konumları yaklaşık koordinatlardır.
+
 ## Ülke bilgileri — Wikidata
 
 - Kaynak: [Wikidata](https://www.wikidata.org/) (nüfus ve yılı, yüzölçümü,
@@ -36,6 +50,15 @@ Bu liste uygulamadaki Ayarlar > Hakkında bölümünde de gösterilir.
 - Değişiklikler: `tool/footballers_overrides.json` (çıkarılan ülkeler ve
   oyuncular, elle eklenenler). Birleşik Krallık'ın tek bir milli takımı
   olmadığı için dışarıda bırakıldı.
+
+## Yazı tipi — Barlow
+
+- Kaynak: [Barlow](https://github.com/google/fonts/tree/main/ofl/barlow) ve
+  Barlow Semi Condensed, Jeremy Tribby.
+- Lisans: SIL Open Font License 1.1 (`assets/fonts/OFL.txt`; uygulamada
+  Hakkında > Lisanslar).
+- Değişiklik: Yalnızca Latin harfleri alındı (`README.md` > Yazı tipi).
+
 ## Bayraklar — flag-icons
 
 - Kaynak: [lipis/flag-icons](https://github.com/lipis/flag-icons) v7.6.0,
@@ -76,3 +99,8 @@ kamu malıdır. Yalnızca ölçeklenebilmeleri için `viewBox` eklendi.
 | `sml.svg` | [Flag of Somaliland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Somaliland.svg) |
 | `abh.svg` | [Flag of the Republic of Abkhazia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Abkhazia.svg) |
 | `ost.svg` | [Flag of South Ossetia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Ossetia.svg) |
+
+## Ses efektleri
+
+`assets/sounds/*.wav` dışarıdan alınmadı: `tool/build_sounds.dart` ile sinüs
+dalgalarından sentezlendi ve projenin parçasıdır. Lisans gerektirmez.

@@ -1,0 +1,488 @@
+[
+  {
+    "id": "01",
+    "name": "Adana",
+    "region": "akdeniz",
+    "centroid": [37.401, 35.756]
+  },
+  {
+    "id": "02",
+    "name": "Adıyaman",
+    "region": "guneydogu",
+    "centroid": [37.81, 38.339]
+  },
+  {
+    "id": "03",
+    "name": "Afyonkarahisar",
+    "region": "ege",
+    "centroid": [38.678, 30.694]
+  },
+  {
+    "id": "04",
+    "name": "Ağrı",
+    "region": "dogu",
+    "centroid": [39.593, 43.365]
+  },
+  {
+    "id": "05",
+    "name": "Amasya",
+    "region": "karadeniz",
+    "centroid": [40.638, 35.763]
+  },
+  {
+    "id": "06",
+    "name": "Ankara",
+    "region": "ic_anadolu",
+    "centroid": [39.829, 32.578]
+  },
+  {
+    "id": "07",
+    "name": "Antalya",
+    "region": "akdeniz",
+    "centroid": [37.114, 30.956]
+  },
+  {
+    "id": "08",
+    "name": "Artvin",
+    "region": "karadeniz",
+    "centroid": [41.018, 41.833]
+  },
+  {
+    "id": "09",
+    "name": "Aydın",
+    "region": "ege",
+    "centroid": [37.729, 27.957]
+  },
+  {
+    "id": "10",
+    "name": "Balıkesir",
+    "region": "marmara",
+    "centroid": [39.719, 27.836]
+  },
+  {
+    "id": "11",
+    "name": "Bilecik",
+    "region": "marmara",
+    "centroid": [40.039, 30.2]
+  },
+  {
+    "id": "12",
+    "name": "Bingöl",
+    "region": "dogu",
+    "centroid": [39.074, 40.646]
+  },
+  {
+    "id": "13",
+    "name": "Bitlis",
+    "region": "dogu",
+    "centroid": [38.516, 42.346]
+  },
+  {
+    "id": "14",
+    "name": "Bolu",
+    "region": "karadeniz",
+    "centroid": [40.585, 31.681]
+  },
+  {
+    "id": "15",
+    "name": "Burdur",
+    "region": "akdeniz",
+    "centroid": [37.5, 30.163]
+  },
+  {
+    "id": "16",
+    "name": "Bursa",
+    "region": "marmara",
+    "centroid": [40.131, 29.059]
+  },
+  {
+    "id": "17",
+    "name": "Çanakkale",
+    "region": "marmara",
+    "centroid": [40.055, 26.823]
+  },
+  {
+    "id": "18",
+    "name": "Çankırı",
+    "region": "ic_anadolu",
+    "centroid": [40.709, 33.214]
+  },
+  {
+    "id": "19",
+    "name": "Çorum",
+    "region": "karadeniz",
+    "centroid": [40.615, 34.711]
+  },
+  {
+    "id": "20",
+    "name": "Denizli",
+    "region": "ege",
+    "centroid": [37.754, 29.282]
+  },
+  {
+    "id": "21",
+    "name": "Diyarbakır",
+    "region": "guneydogu",
+    "centroid": [38.026, 40.271]
+  },
+  {
+    "id": "22",
+    "name": "Edirne",
+    "region": "marmara",
+    "centroid": [40.958, 26.47]
+  },
+  {
+    "id": "23",
+    "name": "Elazığ",
+    "region": "dogu",
+    "centroid": [38.572, 39.37]
+  },
+  {
+    "id": "24",
+    "name": "Erzincan",
+    "region": "dogu",
+    "centroid": [39.687, 39.512]
+  },
+  {
+    "id": "25",
+    "name": "Erzurum",
+    "region": "dogu",
+    "centroid": [39.968, 41.403]
+  },
+  {
+    "id": "26",
+    "name": "Eskişehir",
+    "region": "ic_anadolu",
+    "centroid": [39.63, 31.089]
+  },
+  {
+    "id": "27",
+    "name": "Gaziantep",
+    "region": "guneydogu",
+    "centroid": [36.999, 37.246]
+  },
+  {
+    "id": "28",
+    "name": "Giresun",
+    "region": "karadeniz",
+    "centroid": [40.538, 38.606]
+  },
+  {
+    "id": "29",
+    "name": "Gümüşhane",
+    "region": "karadeniz",
+    "centroid": [40.281, 39.354]
+  },
+  {
+    "id": "30",
+    "name": "Hakkari",
+    "region": "dogu",
+    "centroid": [37.61, 44.08]
+  },
+  {
+    "id": "31",
+    "name": "Hatay",
+    "region": "akdeniz",
+    "centroid": [36.488, 36.228]
+  },
+  {
+    "id": "32",
+    "name": "Isparta",
+    "region": "akdeniz",
+    "centroid": [37.892, 30.818]
+  },
+  {
+    "id": "33",
+    "name": "Mersin",
+    "region": "akdeniz",
+    "centroid": [36.661, 33.827]
+  },
+  {
+    "id": "34",
+    "name": "İstanbul",
+    "region": "marmara",
+    "centroid": [41.129, 28.846]
+  },
+  {
+    "id": "35",
+    "name": "İzmir",
+    "region": "ege",
+    "centroid": [38.243, 27.398]
+  },
+  {
+    "id": "36",
+    "name": "Kars",
+    "region": "dogu",
+    "centroid": [40.367, 43.074]
+  },
+  {
+    "id": "37",
+    "name": "Kastamonu",
+    "region": "karadeniz",
+    "centroid": [41.511, 33.636]
+  },
+  {
+    "id": "38",
+    "name": "Kayseri",
+    "region": "ic_anadolu",
+    "centroid": [38.717, 35.926]
+  },
+  {
+    "id": "39",
+    "name": "Kırklareli",
+    "region": "marmara",
+    "centroid": [41.62, 27.492]
+  },
+  {
+    "id": "40",
+    "name": "Kırşehir",
+    "region": "ic_anadolu",
+    "centroid": [39.355, 34.131]
+  },
+  {
+    "id": "41",
+    "name": "Kocaeli",
+    "region": "marmara",
+    "centroid": [40.901, 29.94]
+  },
+  {
+    "id": "42",
+    "name": "Konya",
+    "region": "ic_anadolu",
+    "centroid": [38.04, 32.469]
+  },
+  {
+    "id": "43",
+    "name": "Kütahya",
+    "region": "ege",
+    "centroid": [39.347, 29.55]
+  },
+  {
+    "id": "44",
+    "name": "Malatya",
+    "region": "dogu",
+    "centroid": [38.514, 38.187]
+  },
+  {
+    "id": "45",
+    "name": "Manisa",
+    "region": "ege",
+    "centroid": [38.712, 28.132]
+  },
+  {
+    "id": "46",
+    "name": "Kahramanmaraş",
+    "region": "akdeniz",
+    "centroid": [37.928, 37.001]
+  },
+  {
+    "id": "47",
+    "name": "Mardin",
+    "region": "guneydogu",
+    "centroid": [37.428, 40.953]
+  },
+  {
+    "id": "48",
+    "name": "Muğla",
+    "region": "ege",
+    "centroid": [37.05, 28.648]
+  },
+  {
+    "id": "49",
+    "name": "Muş",
+    "region": "dogu",
+    "centroid": [38.912, 41.903]
+  },
+  {
+    "id": "50",
+    "name": "Nevşehir",
+    "region": "ic_anadolu",
+    "centroid": [38.742, 34.641]
+  },
+  {
+    "id": "51",
+    "name": "Niğde",
+    "region": "ic_anadolu",
+    "centroid": [37.897, 34.709]
+  },
+  {
+    "id": "52",
+    "name": "Ordu",
+    "region": "karadeniz",
+    "centroid": [40.838, 37.423]
+  },
+  {
+    "id": "53",
+    "name": "Rize",
+    "region": "karadeniz",
+    "centroid": [40.947, 40.869]
+  },
+  {
+    "id": "54",
+    "name": "Sakarya",
+    "region": "marmara",
+    "centroid": [40.66, 30.444]
+  },
+  {
+    "id": "55",
+    "name": "Samsun",
+    "region": "karadeniz",
+    "centroid": [41.276, 36.02]
+  },
+  {
+    "id": "56",
+    "name": "Siirt",
+    "region": "guneydogu",
+    "centroid": [37.916, 42.221]
+  },
+  {
+    "id": "57",
+    "name": "Sinop",
+    "region": "karadeniz",
+    "centroid": [41.589, 34.823]
+  },
+  {
+    "id": "58",
+    "name": "Sivas",
+    "region": "ic_anadolu",
+    "centroid": [39.429, 37.291]
+  },
+  {
+    "id": "59",
+    "name": "Tekirdağ",
+    "region": "marmara",
+    "centroid": [41.082, 27.455]
+  },
+  {
+    "id": "60",
+    "name": "Tokat",
+    "region": "karadeniz",
+    "centroid": [40.444, 36.572]
+  },
+  {
+    "id": "61",
+    "name": "Trabzon",
+    "region": "karadeniz",
+    "centroid": [40.799, 39.803]
+  },
+  {
+    "id": "62",
+    "name": "Tunceli",
+    "region": "dogu",
+    "centroid": [39.152, 39.636]
+  },
+  {
+    "id": "63",
+    "name": "Şanlıurfa",
+    "region": "guneydogu",
+    "centroid": [37.319, 39.051]
+  },
+  {
+    "id": "64",
+    "name": "Uşak",
+    "region": "ege",
+    "centroid": [38.494, 29.364]
+  },
+  {
+    "id": "65",
+    "name": "Van",
+    "region": "dogu",
+    "centroid": [38.521, 43.568]
+  },
+  {
+    "id": "66",
+    "name": "Yozgat",
+    "region": "ic_anadolu",
+    "centroid": [39.548, 35.133]
+  },
+  {
+    "id": "67",
+    "name": "Zonguldak",
+    "region": "karadeniz",
+    "centroid": [41.248, 31.821]
+  },
+  {
+    "id": "68",
+    "name": "Aksaray",
+    "region": "ic_anadolu",
+    "centroid": [38.357, 33.877]
+  },
+  {
+    "id": "69",
+    "name": "Bayburt",
+    "region": "karadeniz",
+    "centroid": [40.286, 40.306]
+  },
+  {
+    "id": "70",
+    "name": "Karaman",
+    "region": "ic_anadolu",
+    "centroid": [37.226, 33.303]
+  },
+  {
+    "id": "71",
+    "name": "Kırıkkale",
+    "region": "ic_anadolu",
+    "centroid": [39.901, 33.778]
+  },
+  {
+    "id": "72",
+    "name": "Batman",
+    "region": "guneydogu",
+    "centroid": [37.734, 41.426]
+  },
+  {
+    "id": "73",
+    "name": "Şırnak",
+    "region": "guneydogu",
+    "centroid": [37.405, 42.546]
+  },
+  {
+    "id": "74",
+    "name": "Bartın",
+    "region": "karadeniz",
+    "centroid": [41.586, 32.469]
+  },
+  {
+    "id": "75",
+    "name": "Ardahan",
+    "region": "dogu",
+    "centroid": [41.181, 42.834]
+  },
+  {
+    "id": "76",
+    "name": "Iğdır",
+    "region": "dogu",
+    "centroid": [39.811, 44.032]
+  },
+  {
+    "id": "77",
+    "name": "Yalova",
+    "region": "marmara",
+    "centroid": [40.615, 29.204]
+  },
+  {
+    "id": "78",
+    "name": "Karabük",
+    "region": "karadeniz",
+    "centroid": [41.235, 32.507]
+  },
+  {
+    "id": "79",
+    "name": "Kilis",
+    "region": "guneydogu",
+    "centroid": [36.833, 37.004]
+  },
+  {
+    "id": "80",
+    "name": "Osmaniye",
+    "region": "akdeniz",
+    "centroid": [37.174, 36.301]
+  },
+  {
+    "id": "81",
+    "name": "Düzce",
+    "region": "karadeniz",
+    "centroid": [40.863, 31.323]
+  }
+]

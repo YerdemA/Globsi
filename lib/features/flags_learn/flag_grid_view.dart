@@ -27,7 +27,7 @@ class FlagGridView extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
                 child: Text(
                   '${continent.label(l10n)} (${members.length})',
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
             ),

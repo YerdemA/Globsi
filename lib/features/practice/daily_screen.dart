@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:globsi/app/mode_colors.dart';
 import 'package:globsi/app/router.dart';
+import 'package:globsi/app/theme.dart';
 import 'package:globsi/core/ads/ad_banner.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/globe/globe_providers.dart';
 import 'package:globsi/features/practice/daily_calendar.dart';
@@ -13,6 +16,7 @@ import 'package:globsi/features/practice/engine/daily_challenge.dart';
 import 'package:globsi/features/practice/engine/round_state.dart';
 import 'package:globsi/features/practice/question_view.dart';
 import 'package:globsi/features/practice/round_summary_view.dart';
+import 'package:globsi/features/practice/round_widgets.dart';
 import 'package:globsi/features/stats/badge_labels.dart';
 import 'package:globsi/features/stats/badges.dart';
 import 'package:globsi/l10n/app_localizations.dart';
@@ -53,12 +57,18 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
         round.current.options.firstWhere((o) => o.id == id),
       ),
     );
+    _sfx(id == round.current.answer.id ? Sfx.correct : Sfx.wrong);
   }
+
+  void _sfx(Sfx sfx) => ref.read(soundEffectsProvider).play(sfx);
 
   void _continue() {
     final next = _round!.next();
     setState(() => _round = next);
-    if (next.isFinished) unawaited(_record(next));
+    if (next.isFinished) {
+      _sfx(Sfx.roundEnd);
+      unawaited(_record(next));
+    }
   }
 
   Future<void> _record(RoundState round) async {
@@ -66,7 +76,10 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
     await ref.read(dailyProvider.notifier).record(_today, round.score);
     if (!mounted) return;
     final earned = newlyEarned(before, ref.read(badgesProvider));
-    if (earned.isNotEmpty) setState(() => _newBadges = earned);
+    if (earned.isNotEmpty) {
+      setState(() => _newBadges = earned);
+      _sfx(Sfx.badge);
+    }
   }
 
   Future<void> _confirmQuit() async {
@@ -149,6 +162,7 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
       return RoundSummaryView(
         score: round.score,
         total: round.length,
+        results: round.results,
         note: l10n.dailyStreak(ref.watch(dailyProvider).streak(_today)),
         mistakes: [
           for (final (i, q) in questions.indexed)
@@ -184,7 +198,6 @@ class _DailyIntro extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final history = ref.watch(dailyProvider);
     final score = history.scoreOn(today);
     final total = DailyChallenge.modeMix.length;
@@ -196,36 +209,13 @@ class _DailyIntro extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(
-                  score == null
+                _DailyBanner(
+                  text: score == null
                       ? l10n.dailyIntro
                       : l10n.dailyDoneToday(score, total),
-                  style: theme.textTheme.titleMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 8,
-                  children: [
-                    Icon(
-                      Icons.local_fire_department,
-                      color: theme.colorScheme.tertiary,
-                    ),
-                    Flexible(
-                      child: Text(
-                        l10n.dailyStreak(history.streak(today)),
-                        style: theme.textTheme.titleLarge,
-                      ),
-                    ),
-                  ],
+                  streak: l10n.dailyStreak(history.streak(today)),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  l10n.dailyCalendarTitle,
-                  style: theme.textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
                 DailyCalendar(month: today, today: today, history: history),
               ],
             ),
@@ -235,16 +225,47 @@ class _DailyIntro extends ConsumerWidget {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: FilledButton(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(56),
-                  ),
+                child: MainButton(
                   onPressed: onStart,
-                  child: Text(l10n.practiceStart),
+                  label: l10n.practiceStart,
                 ),
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// What today's round is (or how it went) and the streak.
+class _DailyBanner extends StatelessWidget {
+  const new({required this.text, required this.streak});
+
+  final String text;
+  final String streak;
+
+  @override
+  Widget build(BuildContext context) {
+    const colors = ModeColors.daily;
+    final theme = Theme.of(context).textTheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.field,
+        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 12,
+          children: [
+            Text(text, style: theme.titleLarge?.copyWith(color: colors.ink)),
+            Text(
+              streak,
+              style: theme.titleMedium?.copyWith(color: colors.inkSoft),
+            ),
+          ],
+        ),
       ),
     );
   }

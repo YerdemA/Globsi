@@ -107,13 +107,13 @@ abstract class AppLocalizations {
   /// No description provided for @menuSectionLearn.
   ///
   /// In tr, this message translates to:
-  /// **'Öğren'**
+  /// **'Öğrenme Modları'**
   String get menuSectionLearn;
 
   /// No description provided for @menuSectionPractice.
   ///
   /// In tr, this message translates to:
-  /// **'Pratik Yap'**
+  /// **'Pratik Modları'**
   String get menuSectionPractice;
 
   /// No description provided for @menuExplore.
@@ -548,12 +548,6 @@ abstract class AppLocalizations {
   /// **'Sonuçları gör'**
   String get seeResults;
 
-  /// No description provided for @summaryTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tur bitti'**
-  String get summaryTitle;
-
   /// No description provided for @summaryScore.
   ///
   /// In tr, this message translates to:
@@ -703,6 +697,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'rastgele şıklar'**
   String get filterRandomShort;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses efektleri'**
+  String get settingsSound;
+
+  /// No description provided for @settingsSoundHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dokunma, doğru/yanlış ve açılış sesleri. Telefon sessizdeyse çalmaz.'**
+  String get settingsSoundHint;
 
   /// No description provided for @settingsResetStats.
   ///
@@ -860,23 +872,11 @@ abstract class AppLocalizations {
   /// **'{found} / {total} bulundu, {wrong} yanlış'**
   String summaryNeighborDetail(int found, int total, int wrong);
 
-  /// No description provided for @menuSectionFriends.
-  ///
-  /// In tr, this message translates to:
-  /// **'Arkadaşlarla'**
-  String get menuSectionFriends;
-
   /// No description provided for @menuParty.
   ///
   /// In tr, this message translates to:
   /// **'Ekip Modu'**
   String get menuParty;
-
-  /// No description provided for @menuPartySubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Aranızdaki Ajanı bulun'**
-  String get menuPartySubtitle;
 
   /// No description provided for @partyPlayersQuestion.
   ///
@@ -1151,8 +1151,20 @@ abstract class AppLocalizations {
   /// No description provided for @findPicked.
   ///
   /// In tr, this message translates to:
-  /// **'Seçimin: {name}'**
-  String findPicked(String name);
+  /// **'Ülke seçildi. Onayla ya da başka bir ülkeye dokun'**
+  String get findPicked;
+
+  /// No description provided for @findHintContinent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıtayı göster'**
+  String get findHintContinent;
+
+  /// No description provided for @findHintShown.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu: {continent} (çerçeveli)'**
+  String findHintShown(String continent);
 
   /// No description provided for @findWrong.
   ///
@@ -1163,20 +1175,8 @@ abstract class AppLocalizations {
   /// No description provided for @menuDaily.
   ///
   /// In tr, this message translates to:
-  /// **'Günlük Meydan Okuma'**
+  /// **'Günün Soruları'**
   String get menuDaily;
-
-  /// No description provided for @menuDailySubtitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünün 10 sorusu'**
-  String get menuDailySubtitle;
-
-  /// No description provided for @menuDailyDone.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün tamamlandı: {score}/{total}'**
-  String menuDailyDone(int score, int total);
 
   /// No description provided for @dailyIntro.
   ///
@@ -1195,12 +1195,6 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bugünkü skorun: {score}/{total}. Yarın yeni sorular!'**
   String dailyDoneToday(int score, int total);
-
-  /// No description provided for @dailyCalendarTitle.
-  ///
-  /// In tr, this message translates to:
-  /// **'Tamamlanan günler'**
-  String get dailyCalendarTitle;
 
   /// No description provided for @dailyDayDone.
   ///
@@ -1355,7 +1349,7 @@ abstract class AppLocalizations {
   /// No description provided for @badgeStreakDesc.
   ///
   /// In tr, this message translates to:
-  /// **'Günlük meydan okumayı {count} gün üst üste tamamla'**
+  /// **'Günün sorularını {count} gün üst üste tamamla'**
   String badgeStreakDesc(int count);
 
   /// No description provided for @modeFlagPick.
@@ -1465,6 +1459,192 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ülke bulmak için arama düğmesini kullanın'**
   String get globeSemanticsHint;
+
+  /// No description provided for @menuTurkeyMap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye Haritası'**
+  String get menuTurkeyMap;
+
+  /// No description provided for @menuTurkeyMapSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İller, plakalar ve bölgeler'**
+  String get menuTurkeyMapSubtitle;
+
+  /// No description provided for @turkeyRecenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye\'yi ortala'**
+  String get turkeyRecenter;
+
+  /// No description provided for @turkeyExploreHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir ile dokun: adı, plakası ve bölgesi görünür'**
+  String get turkeyExploreHint;
+
+  /// No description provided for @provinceDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plaka {plate} · {region} Bölgesi'**
+  String provinceDetails(int plate, String region);
+
+  /// No description provided for @regionMarmara.
+  ///
+  /// In tr, this message translates to:
+  /// **'Marmara'**
+  String get regionMarmara;
+
+  /// No description provided for @regionAegean.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ege'**
+  String get regionAegean;
+
+  /// No description provided for @regionMediterranean.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akdeniz'**
+  String get regionMediterranean;
+
+  /// No description provided for @regionCentralAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'İç Anadolu'**
+  String get regionCentralAnatolia;
+
+  /// No description provided for @regionBlackSea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karadeniz'**
+  String get regionBlackSea;
+
+  /// No description provided for @regionEasternAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğu Anadolu'**
+  String get regionEasternAnatolia;
+
+  /// No description provided for @regionSoutheasternAnatolia.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güneydoğu Anadolu'**
+  String get regionSoutheasternAnatolia;
+
+  /// No description provided for @menuExam.
+  ///
+  /// In tr, this message translates to:
+  /// **'YKS/KPSS Coğrafya'**
+  String get menuExam;
+
+  /// No description provided for @menuExamSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İller, iklim, tarım, göller, dağlar'**
+  String get menuExamSubtitle;
+
+  /// No description provided for @examIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkiye coğrafyasından 10 soru: haritada gösterilen yeri bil, haritada bul ya da şıklardan seç.'**
+  String get examIntro;
+
+  /// No description provided for @examTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konular'**
+  String get examTopics;
+
+  /// No description provided for @examSelectAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü seç'**
+  String get examSelectAll;
+
+  /// No description provided for @examSelectNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get examSelectNone;
+
+  /// No description provided for @examPickTopic.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az bir konu seç'**
+  String get examPickTopic;
+
+  /// No description provided for @examFindHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haritada bir ile dokun, sonra onayla'**
+  String get examFindHint;
+
+  /// No description provided for @examPicked.
+  ///
+  /// In tr, this message translates to:
+  /// **'İl seçildi. Onayla ya da başka bir ile dokun'**
+  String get examPicked;
+
+  /// No description provided for @examAnswerWas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru cevap: {answer}'**
+  String examAnswerWas(String answer);
+
+  /// No description provided for @examChangeTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuları değiştir'**
+  String get examChangeTopics;
+
+  /// No description provided for @menuDailyCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 soru, herkese aynı'**
+  String get menuDailyCard;
+
+  /// No description provided for @menuDailyCardDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {score}/{total} yaptın'**
+  String menuDailyCardDone(int score, int total);
+
+  /// No description provided for @menuDailyCardHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bayrak, harita ve başkent karışık'**
+  String get menuDailyCardHint;
+
+  /// No description provided for @menuDailyCardTomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın yeni sorular gelecek'**
+  String get menuDailyCardTomorrow;
+
+  /// No description provided for @menuTeamCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aranızdaki Ajan kim?'**
+  String get menuTeamCard;
+
+  /// No description provided for @menuTeamCardHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'3–12 kişi, tek telefon'**
+  String get menuTeamCardHint;
+
+  /// No description provided for @examTopicAccuracy.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} doğru'**
+  String examTopicAccuracy(int percent);
+
+  /// No description provided for @examTopicNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz sorulmadı'**
+  String get examTopicNew;
 }
 
 class _AppLocalizationsDelegate

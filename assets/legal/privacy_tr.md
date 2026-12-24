@@ -1,6 +1,6 @@
 # Gizlilik Politikası
 
-Son güncelleme: 7 Aralık 2026
+Son güncelleme: 24 Aralık 2026
 
 Globsi, Yusuf Erdem Aykaç tarafından geliştirilen ve çevrimdışı çalışan bir coğrafya öğrenme uygulamasıdır. Bu politika, uygulamayı kullanırken hangi verilerin işlendiğini açıklar.
 
@@ -8,7 +8,7 @@ Globsi, Yusuf Erdem Aykaç tarafından geliştirilen ve çevrimdışı çalışa
 
 Globsi hesap oluşturmanızı istemez ve sizden ad, e-posta gibi kişisel bilgiler toplamaz.
 
-- Pratik istatistikleriniz (ülke bazında doğru/yanlış sayıları, en iyi skorlar, tamamlanan tur sayısı), günlük meydan okuma sonuçlarınız, akıllı tekrar için hangi ülkeleri ne zaman tekrar göreceğiniz, son seçtiğiniz pratik filtreleri ve soru tipleri, dil ve tema tercihleriniz ve reklam sıklığını sınırlayan sayaçlar (oturum sayısı, son tam ekran reklamın zamanı) yalnızca cihazınızda saklanır. Bu veriler hiçbir sunucuya gönderilmez.
+- Pratik istatistikleriniz (ülke bazında doğru/yanlış sayıları, en iyi skorlar, tamamlanan tur sayısı), YKS/KPSS konularındaki doğru/yanlış sayılarınız, Günün Soruları sonuçlarınız, akıllı tekrar için hangi ülkeleri ve konuları ne zaman tekrar göreceğiniz, son seçtiğiniz pratik filtreleri, soru tipleri ve konular, dil, tema ve ses tercihleriniz ve reklam sıklığını sınırlayan sayaçlar (oturum sayısı, son tam ekran reklamın zamanı) yalnızca cihazınızda saklanır. Bu veriler hiçbir sunucuya gönderilmez.
 - İstatistiklerinizi, günlük sonuçlarınızı ve tekrar planınızı Ayarlar > İstatistikleri sıfırla ile istediğiniz zaman silebilirsiniz. Rozetler bu verilerden hesaplanır, ayrıca saklanmaz. Uygulamayı kaldırdığınızda tüm yerel veriler silinir.
 - Harita, bayrak, ülke bilgisi ve futbolcu verileri uygulamanın içindedir; bunlar için internet bağlantısı kullanılmaz.
 - Ekip Modu'nda oyuncu adı istenmez ve oyun sonuçları saklanmaz.

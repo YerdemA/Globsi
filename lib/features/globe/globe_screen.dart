@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:globsi/core/data/country_repository.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
+import 'package:globsi/core/sound/sound_effects.dart';
 import 'package:globsi/core/ui/country_search_delegate.dart';
 import 'package:globsi/core/ui/split_layout.dart';
 import 'package:globsi/features/globe/country_info_card.dart';
@@ -79,6 +80,7 @@ class _GlobeScreenState extends ConsumerState<GlobeScreen>
     setState(() => _selectedId = id);
     final country = id == null ? null : catalog[id];
     if (country == null) return;
+    playSfx(context, Sfx.tap);
     unawaited(
       _controller.focusOn(
         geometry,

@@ -13,10 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Globsi';
 
   @override
-  String get menuSectionLearn => 'Learn';
+  String get menuSectionLearn => 'Learning Modes';
 
   @override
-  String get menuSectionPractice => 'Practice';
+  String get menuSectionPractice => 'Practice Modes';
 
   @override
   String get menuExplore => 'Explore';
@@ -288,9 +288,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seeResults => 'See results';
 
   @override
-  String get summaryTitle => 'Round complete';
-
-  @override
   String summaryScore(int score, int total) {
     return '$score / $total';
   }
@@ -373,6 +370,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterRandomShort => 'random choices';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsSound => 'Sound effects';
+
+  @override
+  String get settingsSoundHint =>
+      'Taps, right/wrong answers and the opening. Silent when the phone is.';
 
   @override
   String get settingsResetStats => 'Reset statistics';
@@ -477,13 +484,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get menuSectionFriends => 'With friends';
-
-  @override
   String get menuParty => 'Team Mode';
-
-  @override
-  String get menuPartySubtitle => 'Find the agent among you';
 
   @override
   String get partyPlayersQuestion => 'How many players?';
@@ -646,8 +647,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get findHint => 'Tap the country, then confirm';
 
   @override
-  String findPicked(String name) {
-    return 'Your pick: $name';
+  String get findPicked => 'Country picked. Confirm, or tap another one';
+
+  @override
+  String get findHintContinent => 'Show the continent';
+
+  @override
+  String findHintShown(String continent) {
+    return 'Hint: $continent (outlined)';
   }
 
   @override
@@ -656,15 +663,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get menuDaily => 'Daily Challenge';
-
-  @override
-  String get menuDailySubtitle => 'Today\'s 10 questions';
-
-  @override
-  String menuDailyDone(int score, int total) {
-    return 'Done today: $score/$total';
-  }
+  String get menuDaily => 'Today\'s Questions';
 
   @override
   String get dailyIntro =>
@@ -686,9 +685,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String dailyDoneToday(int score, int total) {
     return 'Today\'s score: $score/$total. New questions tomorrow!';
   }
-
-  @override
-  String get dailyCalendarTitle => 'Completed days';
 
   @override
   String dailyDayDone(String date, int score, int total) {
@@ -798,7 +794,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String badgeStreakDesc(int count) {
-    return 'Finish the daily challenge $count days in a row';
+    return 'Finish the daily questions $count days in a row';
   }
 
   @override
@@ -861,4 +857,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get globeSemanticsHint => 'Use the search button to find a country';
+
+  @override
+  String get menuTurkeyMap => 'Map of Türkiye';
+
+  @override
+  String get menuTurkeyMapSubtitle => 'Provinces, plate numbers and regions';
+
+  @override
+  String get turkeyRecenter => 'Center on Türkiye';
+
+  @override
+  String get turkeyExploreHint =>
+      'Tap a province to see its name, plate number and region';
+
+  @override
+  String provinceDetails(int plate, String region) {
+    return 'Plate $plate · $region Region';
+  }
+
+  @override
+  String get regionMarmara => 'Marmara';
+
+  @override
+  String get regionAegean => 'Aegean';
+
+  @override
+  String get regionMediterranean => 'Mediterranean';
+
+  @override
+  String get regionCentralAnatolia => 'Central Anatolia';
+
+  @override
+  String get regionBlackSea => 'Black Sea';
+
+  @override
+  String get regionEasternAnatolia => 'Eastern Anatolia';
+
+  @override
+  String get regionSoutheasternAnatolia => 'Southeastern Anatolia';
+
+  @override
+  String get menuExam => 'Türkiye Geography Quiz';
+
+  @override
+  String get menuExamSubtitle => 'Provinces, climate, lakes';
+
+  @override
+  String get examIntro =>
+      '10 questions on Türkiye\'s geography: name the place on the map, find it, or pick from the options.';
+
+  @override
+  String get examTopics => 'Topics';
+
+  @override
+  String get examSelectAll => 'Select all';
+
+  @override
+  String get examSelectNone => 'Clear';
+
+  @override
+  String get examPickTopic => 'Pick at least one topic';
+
+  @override
+  String get examFindHint => 'Tap a province on the map, then confirm';
+
+  @override
+  String get examPicked => 'Province picked. Confirm, or tap another one';
+
+  @override
+  String examAnswerWas(String answer) {
+    return 'Answer: $answer';
+  }
+
+  @override
+  String get examChangeTopics => 'Change topics';
+
+  @override
+  String get menuDailyCard => '10 questions, same for everyone';
+
+  @override
+  String menuDailyCardDone(int score, int total) {
+    return 'You got $score/$total today';
+  }
+
+  @override
+  String get menuDailyCardHint => 'Flags, maps and capitals mixed';
+
+  @override
+  String get menuDailyCardTomorrow => 'New questions tomorrow';
+
+  @override
+  String get menuTeamCard => 'Who is the Agent?';
+
+  @override
+  String get menuTeamCardHint => '3–12 players, one phone';
+
+  @override
+  String examTopicAccuracy(int percent) {
+    return '$percent% right';
+  }
+
+  @override
+  String get examTopicNew => 'Not asked yet';
 }

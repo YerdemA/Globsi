@@ -25,6 +25,18 @@ extension PracticeModeName on PracticeMode {
     PracticeMode.football => l10n.menuFootball,
   };
 
+  /// The question it asks, for the setup page.
+  String question(AppLocalizations l10n) => switch (this) {
+    PracticeMode.map => l10n.menuMapPracticeSubtitle,
+    PracticeMode.flag => l10n.menuFlagPracticeSubtitle,
+    PracticeMode.capital => l10n.menuCapitalPracticeSubtitle,
+    PracticeMode.find => l10n.menuFindPracticeSubtitle,
+    PracticeMode.neighbors => l10n.menuNeighborPracticeSubtitle,
+    PracticeMode.flagPick => l10n.flagPickQuestion,
+    PracticeMode.oddNeighbor => l10n.oddNeighborQuestion,
+    PracticeMode.football => l10n.menuFootballSubtitle,
+  };
+
   /// Short name among the question types of one screen ([variants]).
   String variantLabel(AppLocalizations l10n) => switch (this) {
     PracticeMode.flag => l10n.variantFlag,

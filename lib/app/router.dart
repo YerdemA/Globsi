@@ -12,6 +12,8 @@ import 'package:globsi/features/practice/practice_variants_screen.dart';
 import 'package:globsi/features/settings/privacy_policy_screen.dart';
 import 'package:globsi/features/settings/settings_screen.dart';
 import 'package:globsi/features/stats/stats_screen.dart';
+import 'package:globsi/features/turkey/exam_screen.dart';
+import 'package:globsi/features/turkey/turkey_explore_screen.dart';
 import 'package:go_router/go_router.dart';
 
 abstract final class Routes {
@@ -26,6 +28,8 @@ abstract final class Routes {
   static const daily = '/daily';
   static const footballPractice = '/practice/football';
   static const party = '/party';
+  static const turkeyMap = '/turkey';
+  static const exam = '/exam';
   static const settings = '/settings';
   static const stats = '/stats';
   static const privacy = '/settings/privacy';
@@ -86,6 +90,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'party',
             builder: (context, state) => const PartyScreen(),
+          ),
+          GoRoute(
+            path: 'turkey',
+            builder: (context, state) => const TurkeyExploreScreen(),
+          ),
+          GoRoute(
+            path: 'exam',
+            builder: (context, state) => const ExamScreen(),
           ),
           GoRoute(
             path: 'stats',
