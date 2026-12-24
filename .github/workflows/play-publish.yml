@@ -1,0 +1,81 @@
+# Talks to Google Play for com.yerdema.globsi (docs/PLAY_PUBLISH.md).
+#
+# There is no stored key: Google trusts the identity token of this workflow
+# file in this repository only, so renaming the file breaks the connection.
+#
+# push: only checks the connection. Releases are started by hand.
+name: Play publish
+
+on:
+  push:
+    paths:
+      - .github/workflows/play-publish.yml
+      - tool/play/**
+  workflow_dispatch:
+    inputs:
+      action:
+        description: check changes nothing; draft waits in Play Console; publish goes to review
+        type: choice
+        options: [check, draft, publish]
+        default: check
+      release_tag:
+        description: GitHub release (may be a draft) that holds the signed .aab and notes.json
+        type: string
+      track:
+        description: alpha is the closed test
+        type: choice
+        options: [alpha, internal]
+        default: alpha
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-publish
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # draft releases are only visible with write access
+      id-token: write
+    env:
+      ACTION: ${{ inputs.action || 'check' }}
+      TRACK: ${{ inputs.track }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Get the signed bundle
+        if: env.ACTION != 'check'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir bundle
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --dir bundle --pattern '*.aab' --pattern notes.json
+          test "$(ls bundle/*.aab | wc -l)" = 1
+
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/109777030057/locations/global/workloadIdentityPools/github/providers/globsi-repo
+          service_account: globsi-publisher@globsi-play-publish.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+
+      - name: Run
+        env:
+          PLAY_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          if [ "$ACTION" = check ]; then
+            python3 tool/play/play_publish.py check
+          else
+            status=draft
+            if [ "$ACTION" = publish ]; then status=completed; fi
+            python3 tool/play/play_publish.py release --aab bundle/*.aab \
+              --track "$TRACK" --status "$status" --notes bundle/notes.json
+          fi
