@@ -5,6 +5,10 @@
                             changes nothing.
   release --package --aab --track --status --notes
                             Uploads the bundle and assigns it to a track.
+                            With --listing the store listing goes in the
+                            same review.
+  listing --package --listing [--dry-run]
+                            Sends only the store listing.
 
 Needs PLAY_ACCESS_TOKEN (scope: androidpublisher). Standard library only.
 """
@@ -12,6 +16,8 @@ import argparse
 import hashlib
 import json
 import os
+import pathlib
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -29,6 +35,10 @@ HOST = "https://androidpublisher.googleapis.com"
 # Production is left out on purpose: that release is made in Play Console.
 TRACKS = ("internal", "alpha")
 MAX_NOTE = 500
+LISTING_LANGUAGES = {"tr": "tr-TR", "en": "en-US"}
+# The order of the code blocks in listing_*.md, with Google Play's limits.
+LISTING_TEXTS = (("title", 30), ("shortDescription", 80), ("fullDescription", 4000))
+FEATURE_GRAPHICS = {"tr": "feature-graphic.png", "en": "feature-graphic-en.png"}
 
 
 class PlayError(Exception):
@@ -78,7 +88,102 @@ def read_notes(path):
     return [{"language": key, "text": text} for key, text in notes.items()]
 
 
+def read_listing(folder):
+    """Reads docs/store: texts and images per Google Play language."""
+    folder = pathlib.Path(folder)
+    listing = {}
+    for short, language in LISTING_LANGUAGES.items():
+        source = (folder / f"listing_{short}.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"^```\n(.*?)\n```$", source, re.S | re.M)
+        if len(blocks) != len(LISTING_TEXTS):
+            sys.exit(f"listing_{short}.md must have {len(LISTING_TEXTS)} code blocks")
+        texts = {}
+        for (field, limit), text in zip(LISTING_TEXTS, blocks):
+            if len(text) > limit:
+                sys.exit(f"{language} {field} is longer than {limit} characters")
+            texts[field] = text
+        phone = sorted((folder / "screenshots" / short).glob("*.png"))
+        tablet = sorted((folder / "screenshots-tablet" / short).glob("*.png"))
+        images = {
+            "phoneScreenshots": phone,
+            "sevenInchScreenshots": tablet,
+            "tenInchScreenshots": tablet,
+            "featureGraphic": [folder / FEATURE_GRAPHICS[short]],
+        }
+        for kind, files in images.items():
+            if not files or len(files) > 8:
+                sys.exit(f"{language} {kind}: {len(files)} images, expected 1 to 8")
+        listing[language] = (texts, images)
+    return listing
+
+
+def put_listing(edit_path, listing, dry_run=False):
+    """Writes what differs from Google Play into the edit; returns if any did."""
+    current = {
+        item["language"]: item
+        for item in call("GET", f"{edit_path}/listings").get("listings", [])
+    }
+    print("Listing languages on Google Play: " + ", ".join(sorted(current)))
+    changed = False
+    for language, (texts, images) in listing.items():
+        path = f"{edit_path}/listings/{language}"
+        old = current.get(language, {})
+        fields = [key for key, text in texts.items() if old.get(key) != text]
+        print(f"  {language} texts: {', '.join(fields) or 'same'}")
+        if fields:
+            changed = True
+            if not dry_run:
+                # PUT replaces the whole listing, so the video is passed along.
+                body = {"language": language, "video": old.get("video", ""), **texts}
+                call("PUT", path, body=body)
+        for kind, files in images.items():
+            data = [file.read_bytes() for file in files]
+            online = []
+            if language in current:
+                online = call("GET", f"{path}/{kind}").get("images", [])
+            same = [image["sha256"] for image in online] == [
+                hashlib.sha256(image).hexdigest() for image in data
+            ]
+            status = "same" if same else f"{len(online)} -> {len(data)}"
+            print(f"  {language} {kind}: {status}")
+            if same:
+                continue
+            changed = True
+            if dry_run:
+                continue
+            if online:
+                call("DELETE", f"{path}/{kind}")
+            for image in data:
+                call(
+                    "POST",
+                    f"/upload{path}/{kind}?uploadType=media",
+                    data=image,
+                    content_type="image/png",
+                )
+    return changed
+
+
+def commit(edit_path, cancel_review):
+    # Unless asked, fails instead of cancelling a review that is running.
+    behavior = "CANCEL_IN_REVIEW_AND_SUBMIT" if cancel_review else "ERROR_IF_IN_REVIEW"
+    call("POST", f"{edit_path}:commit?changesInReviewBehavior={behavior}")
+
+
+def send_listing(args):
+    listing = read_listing(args.listing)
+    app = app_path(args.package)
+    edit = call("POST", f"{app}/edits", body={})["id"]
+    changed = put_listing(f"{app}/edits/{edit}", listing, args.dry_run)
+    if args.dry_run or not changed:
+        call("DELETE", f"{app}/edits/{edit}")
+        print("Nothing was changed.")
+        return
+    commit(f"{app}/edits/{edit}", args.cancel_review)
+    print("Store listing committed")
+
+
 def release(args):
+    listing = read_listing(args.listing) if args.listing else None
     app = app_path(args.package)
     edit = call("POST", f"{app}/edits", body={})["id"]
     with open(args.aab, "rb") as file:
@@ -111,11 +216,9 @@ def release(args):
             ],
         },
     )
-    # Fails instead of cancelling a review that is already running.
-    call(
-        "POST",
-        f"{app}/edits/{edit}:commit?changesInReviewBehavior=ERROR_IF_IN_REVIEW",
-    )
+    if listing:
+        put_listing(f"{app}/edits/{edit}", listing)
+    commit(f"{app}/edits/{edit}", args.cancel_review)
     print(f"Committed to {args.track} as {args.status}")
 
 
@@ -130,11 +233,18 @@ def main():
     upload.add_argument("--track", choices=TRACKS, required=True)
     upload.add_argument("--status", choices=("draft", "completed"), required=True)
     upload.add_argument("--notes", required=True)
+    upload.add_argument("--listing", help="folder laid out like docs/store")
+    upload.add_argument("--cancel-review", action="store_true")
+    store = commands.add_parser("listing")
+    store.add_argument("--package", choices=PACKAGES, required=True)
+    store.add_argument("--listing", required=True)
+    store.add_argument("--dry-run", action="store_true")
+    store.add_argument("--cancel-review", action="store_true")
     args = parser.parse_args()
 
-    if args.command == "release":
+    if args.command != "check":
         try:
-            release(args)
+            release(args) if args.command == "release" else send_listing(args)
         except PlayError as error:
             sys.exit(str(error))
         return

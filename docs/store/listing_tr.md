@@ -74,5 +74,6 @@ Harita verisi: Natural Earth. Bayraklar: flag-icons (MIT) ve Wikimedia Commons. 
 **Etiketler (öneri):** Coğrafya, Eğitici oyun, Bilgi yarışması
 
 **Ekran görüntüleri** (1080×2160, sırasıyla): `docs/store/screenshots/tr/01…06.png`  
+**Tablet görüntüleri** (2560×1440): `docs/store/screenshots-tablet/tr/01…05.png`  
 **Uygulama simgesi:** `docs/store/icon-512.png`  
 **Öne çıkan görsel:** `docs/store/feature-graphic.png` (1024×500)

@@ -8,10 +8,10 @@ _Son güncelleme: 2026-12-24_
 **Aşama 20: yeni arayüz ve 1.2.0** (2026-12-24): Ana ekran dört bölüm (Günün Soruları, Öğrenme Modları, Pratik Modları, Ekip Modu), asimetrik kartlar, Barlow yazı tipi, tüm ekranlar aynı dilde. YKS/KPSS'de adil değerlendirme, konu istatistiği ve akıllı tekrar.
 
 ## Şu an
-**1.2.0 kapalı testte** (2026-12-24): İmzalı 1.2.0+3 paketi `Play publish` iş akışıyla kapalı test kanalına gönderildi; Google incelemesinden sonra testçilere kendiliğinden gider. Play bağlantısı ve kullanımı: `docs/PLAY_PUBLISH.md`.
+**1.2.0 ve yeni mağaza sayfası incelemede** (2026-12-24): İmzalı 1.2.0+3 paketi kapalı test kanalında; mağaza metinleri, telefon ve tablet görüntüleri 1.2.0'a göre yenilenip aynı incelemeye eklendi. Google onayından sonra kendiliğinden yayınlanır. Play bağlantısı ve kullanımı: `docs/PLAY_PUBLISH.md`.
 
 ## Sonraki adım
-Mağaza metinlerini ve ekran görüntülerini 1.2.0'a göre yenilemek. Ardından YKS'ye yeni konular (akarsular, ovalar, barajlar, nüfus).
+YKS'ye yeni konular (akarsular, ovalar, barajlar, nüfus).
 
 ## Notlar
 - material → `material_ui` geçişi yapıldı (Aşama 14). `MaterialApp`'e `AppLocalizations.localizationsDelegates` verme: üretilen liste SDK'nın eski Material yerelleştirmesini içerir, `material_ui` widget'ları onu görmez (`lib/app/app.dart`). Testlerde de `material_ui`/`cupertino_ui` temsilcileri kullanılır. `dart fix --apply` yerine `--code=<kural>` ile sınırlı kullan.
@@ -19,6 +19,7 @@ Mağaza metinlerini ve ekran görüntülerini 1.2.0'a göre yenilemek. Ardından
 - Windows'ta `flutter test` tüm paketle birlikte koşunca Dart VM bir kez iş parçacığı açamadı; `flutter test --concurrency=2` sorunsuz.
 
 ## Verilen kararlar
+- 2026-12-24 — Yeni sürümde arayüz değiştiyse mağaza sayfası güncellemesi sürümle aynı anda incelemeye gönderilir.
 - 2026-12-24 — Bire bir çevrimiçi yarışma yapılmayacak.
 - 2026-12-24 — Ana ekran dört bölüm ve asimetrik kartlardan oluşur; hazır şablon görünümlü (ikon + başlık + gri kart) ekranlardan kaçınılır.
 - 2026-12-11 — Ses efektleri kendi aracımızla sentezlenir, varsayılan açık, Ayarlar'dan kapatılır.

@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: check changes nothing; draft waits in Play Console; publish goes to review
+        description: check and listing-diff change nothing; draft waits in Play Console; publish and listing go to review
         type: choice
-        options: [check, draft, publish]
+        options: [check, draft, publish, listing-diff, listing]
         default: check
       package:
         description: The app to release (check looks at all of them)
@@ -37,6 +37,14 @@ on:
         type: choice
         options: [alpha, internal]
         default: alpha
+      with_listing:
+        description: publish also sends the store listing in docs/store (Globsi only)
+        type: boolean
+        default: false
+      cancel_review:
+        description: Cancel a review that is already running and send everything again
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -55,13 +63,15 @@ jobs:
       PACKAGE: ${{ inputs.package }}
       TRACK: ${{ inputs.track }}
       RELEASE_TAG: ${{ inputs.release_tag }}
+      WITH_LISTING: ${{ inputs.with_listing }}
+      CANCEL_REVIEW: ${{ inputs.cancel_review }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
 
       - name: Get the signed bundle
-        if: env.ACTION != 'check'
+        if: env.ACTION == 'draft' || env.ACTION == 'publish'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -83,11 +93,29 @@ jobs:
         env:
           PLAY_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
-          if [ "$ACTION" = check ]; then
-            python3 tool/play/play_publish.py check
-          else
-            status=draft
-            if [ "$ACTION" = publish ]; then status=completed; fi
-            python3 tool/play/play_publish.py release --package "$PACKAGE" \
-              --aab bundle/*.aab --track "$TRACK" --status "$status" --notes bundle/notes.json
+          options=()
+          if [ "$CANCEL_REVIEW" = true ]; then options+=(--cancel-review); fi
+          case "$ACTION" in
+            listing*) WITH_LISTING=true ;;
+          esac
+          if [ "$ACTION" != check ] && [ "$WITH_LISTING" = true ]; then
+            # docs/store holds the listing of this repository's own app.
+            test "$PACKAGE" = com.yerdema.globsi
+            # A listing always goes to review, so it can't wait with a draft.
+            test "$ACTION" != draft
+            options+=(--listing docs/store)
           fi
+          case "$ACTION" in
+            check) python3 tool/play/play_publish.py check ;;
+            listing-diff)
+              python3 tool/play/play_publish.py listing --package "$PACKAGE" \
+                --dry-run "${options[@]}" ;;
+            listing)
+              python3 tool/play/play_publish.py listing --package "$PACKAGE" "${options[@]}" ;;
+            draft | publish)
+              status=draft
+              if [ "$ACTION" = publish ]; then status=completed; fi
+              python3 tool/play/play_publish.py release --package "$PACKAGE" \
+                --aab bundle/*.aab --track "$TRACK" --status "$status" \
+                --notes bundle/notes.json "${options[@]}" ;;
+          esac
