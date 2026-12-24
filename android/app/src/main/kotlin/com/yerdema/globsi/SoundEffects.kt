@@ -74,8 +74,8 @@ class SoundEffects(private val context: Context, messenger: BinaryMessenger) {
             context.assets.open(key).use { input ->
                 file.outputStream().use { input.copyTo(it) }
             }
-            val id = pool.load(file.path, 1)
-            synchronized(ids) { ids[asset] = id }
+            // Under the lock, so the load listener always finds the id.
+            synchronized(ids) { ids[asset] = pool.load(file.path, 1) }
         } catch (_: Exception) {
         }
     }

@@ -7,6 +7,7 @@ import 'package:globsi/features/turkey/engine/exam_data.dart';
 /// ([isFind]) they tap a province on the map, and any of [accepted] counts.
 class ExamQuestion {
   const new({
+    required this.topicId,
     required this.subject,
     required this.prompt,
     this.options = const [],
@@ -17,6 +18,9 @@ class ExamQuestion {
     this.answerName,
     this.reveal = const {},
   });
+
+  /// [ExamTopic.id], or [ExamData.factsId].
+  final String topicId;
 
   /// Item asked about; asked again in a round only when its topic has too
   /// few items, and then with another kind of question.
@@ -34,7 +38,8 @@ class ExamQuestion {
   /// Provinces that answer a find question.
   final Set<String> accepted;
 
-  /// Name of the right answer (find questions have no options).
+  /// The right answer in words (find questions have no options): the
+  /// provinces that count.
   final LocalizedText? answerName;
 
   /// Provinces shown after answering.
@@ -51,12 +56,16 @@ class ExamQuestion {
 /// Builds rounds from [ExamData]. Topics take turns so a mixed round covers
 /// all chosen topics; within a topic the question kinds are mixed.
 class ExamQuestionGenerator {
-  new({required this.data, required this.random});
+  new({required this.data, required this.random, this.weight});
 
   static const roundLength = 10;
 
   final ExamData data;
   final Random random;
+
+  /// Relative chance of each item being asked (smart repetition); all equal
+  /// when `null`. Must be positive.
+  final double Function(String subject)? weight;
 
   List<ExamQuestion> generateRound(
     Set<String> topicIds, {
@@ -64,9 +73,9 @@ class ExamQuestionGenerator {
   }) {
     final queues = [
       for (final topic in data.topics)
-        if (topicIds.contains(topic.id)) _candidates(topic)..shuffle(random),
+        if (topicIds.contains(topic.id)) _drawn(_candidates(topic)),
       if (topicIds.contains(ExamData.factsId))
-        [for (final f in data.facts) () => _fact(f)]..shuffle(random),
+        _drawn([for (final f in data.facts) (f.id, () => _fact(f))]),
     ]..shuffle(random);
 
     // First each item once; small topics (four climate types) then ask
@@ -95,57 +104,97 @@ class ExamQuestionGenerator {
     return round;
   }
 
+  /// Question builders in a random order, taken from the end; heavier items
+  /// tend to come first (weighted sampling: random^(1 / weight)).
+  List<ExamQuestion? Function()> _drawn(List<_Candidate> candidates) {
+    final weights = <String, double>{};
+    final keyed = [
+      for (final (subject, build) in candidates)
+        (
+          key: pow(
+            random.nextDouble(),
+            1 / (weights[subject] ??= weight?.call(subject) ?? 1),
+          ),
+          build: build,
+        ),
+    ]..sort((a, b) => a.key.compareTo(b.key));
+    return [for (final k in keyed) k.build];
+  }
+
   /// Every question a topic can ask, built lazily.
-  List<ExamQuestion? Function()> _candidates(ExamTopic topic) => [
+  List<_Candidate> _candidates(ExamTopic topic) => [
     for (final item in topic.items) ...[
       if (topic.mapPrompt != null &&
           (item.provinces.isNotEmpty || item.point != null))
-        () => _map(topic, item),
+        (item.id, () => _map(topic, item)),
       if (topic.findPrompt != null && item.provinces.isNotEmpty)
-        () => _find(topic, item),
+        (item.id, () => _find(topic, item)),
       for (final prop in topic.props)
         if (item.props.containsKey(prop.id)) ...[
           if (_valueKeys(topic, prop).length >= 4)
-            () => _prop(topic, item, prop),
-          if (prop.reversePrompt != null) () => _reverse(topic, item, prop),
+            (item.id, () => _prop(topic, item, prop)),
+          if (prop.reversePrompt != null)
+            (item.id, () => _reverse(topic, item, prop)),
         ],
     ],
   ];
 
   /// "Which is shown on the map?" with four item names.
   ExamQuestion? _map(ExamTopic topic, ExamItem item) {
+    final shaded = item.point == null ? item.provinces : const <String>[];
     final (options, answer) = _withDistractors(item.name, [
-      for (final other in topic.items) other.name,
+      for (final other in topic.items)
+        if (shaded.isEmpty || !_coversAll(other, shaded)) other.name,
     ]);
     if (options == null) return null;
     return ExamQuestion(
+      topicId: topic.id,
       subject: item.id,
       prompt: topic.mapPrompt!,
       options: options,
       answerIndex: answer,
-      highlight: item.point == null ? item.provinces.toSet() : const {},
+      highlight: shaded.toSet(),
       marker: item.point,
       reveal: item.provinces.toSet(),
     );
   }
 
+  /// Whether [other] is found in every shaded province too: it would be a
+  /// right answer to the map question as well.
+  static bool _coversAll(ExamItem other, List<String> shaded) =>
+      {...other.provinces, ...other.alsoIn}.containsAll(shaded);
+
   ExamQuestion _find(ExamTopic topic, ExamItem item) => ExamQuestion(
+    topicId: topic.id,
     subject: item.id,
     prompt: _fill(topic.findPrompt!, '{name}', item.name),
-    accepted: item.provinces.toSet(),
-    answerName: item.name,
+    accepted: {...item.provinces, ...item.alsoIn},
+    answerName: _provinceList(item.provinces),
     reveal: item.provinces.toSet(),
     marker: item.point,
   );
 
+  /// The first provinces by name; a long list ends with "…".
+  LocalizedText _provinceList(List<String> ids) {
+    const shown = 6;
+    final names = [
+      for (final id in ids.take(shown)) data.provinceNames[id] ?? id,
+      if (ids.length > shown) '…',
+    ].join(', ');
+    return LocalizedText(tr: names, en: names);
+  }
+
   ExamQuestion? _prop(ExamTopic topic, ExamItem item, ExamProp prop) {
     final correct = item.props[prop.id]!;
-    final keys = _valueKeys(topic, prop).toList()..remove(correct);
+    final keys = _valueKeys(topic, prop).toList()
+      ..remove(correct)
+      ..removeWhere(item.avoid[prop.id]?.contains ?? (_) => false);
     final (options, answer) = _withDistractors(prop.nameOf(correct), [
       for (final k in keys) prop.nameOf(k),
     ]);
     if (options == null) return null;
     return ExamQuestion(
+      topicId: topic.id,
       subject: item.id,
       prompt: _fill(prop.prompt, '{name}', item.name),
       options: options,
@@ -163,6 +212,7 @@ class ExamQuestionGenerator {
     ]);
     if (options == null) return null;
     return ExamQuestion(
+      topicId: topic.id,
       subject: item.id,
       prompt: _fill(prop.reversePrompt!, '{value}', prop.nameOf(value)),
       options: options,
@@ -174,6 +224,7 @@ class ExamQuestionGenerator {
   ExamQuestion _fact(ExamFact fact) {
     final options = [fact.answer, ...fact.wrong]..shuffle(random);
     return ExamQuestion(
+      topicId: ExamData.factsId,
       subject: fact.id,
       prompt: fact.question,
       options: options,
@@ -212,6 +263,9 @@ class ExamQuestionGenerator {
     en: template.en.replaceAll(key, value.en),
   );
 }
+
+/// An item id and a builder for one question about it.
+typedef _Candidate = (String, ExamQuestion? Function());
 
 /// A user's answer: an option index, or a tapped province.
 typedef ExamAnswer = ({int? option, String? province});

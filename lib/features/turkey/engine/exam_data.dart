@@ -60,8 +60,10 @@ class ExamItem {
     required this.id,
     required this.name,
     this.provinces = const [],
+    this.alsoIn = const [],
     this.point,
     this.props = const {},
+    this.avoid = const {},
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -73,6 +75,10 @@ class ExamItem {
         for (final p in json['provinces'] as List<Object?>? ?? const [])
           p! as String,
       ],
+      alsoIn: [
+        for (final p in json['alsoIn'] as List<Object?>? ?? const [])
+          p! as String,
+      ],
       point: point == null
           ? null
           : (lat: point[0].toDouble(), lon: point[1].toDouble()),
@@ -80,6 +86,11 @@ class ExamItem {
         for (final MapEntry(:key, :value)
             in (json['props'] as Map<String, Object?>? ?? const {}).entries)
           key: value! as String,
+      },
+      avoid: {
+        for (final MapEntry(:key, :value)
+            in (json['avoid'] as Map<String, Object?>? ?? const {}).entries)
+          key: (value! as List<Object?>).cast<String>().toSet(),
       },
     );
   }
@@ -91,11 +102,19 @@ class ExamItem {
   /// "find" question, and they are shaded on the map.
   final List<String> provinces;
 
+  /// Other provinces where it is also found (or grown): right answers to a
+  /// "find" question too, but not shaded as the clue.
+  final List<String> alsoIn;
+
   /// Exact place for points (lakes, mountains), circled on the map.
   final LatLon? point;
 
   /// [ExamProp.id] → value key.
   final Map<String, String> props;
+
+  /// [ExamProp.id] → values some textbooks give instead (a lake called both
+  /// tectonic and karst); never offered as wrong answers.
+  final Map<String, Set<String>> avoid;
 }
 
 /// A group of items asked together (crops, lakes…).
@@ -177,6 +196,7 @@ class ExamData {
     required this.topics,
     required this.factsTitle,
     required this.facts,
+    this.provinceNames = const {},
   });
 
   factory fromJson(Map<String, Object?> json, List<Province> provinces) {
@@ -208,6 +228,7 @@ class ExamData {
         for (final f in json['facts']! as List<Object?>)
           ExamFact.fromJson(f! as Map<String, Object?>),
       ],
+      provinceNames: {for (final p in provinces) p.id: p.name},
     );
   }
 
@@ -217,6 +238,9 @@ class ExamData {
   final List<ExamTopic> topics;
   final LocalizedText factsTitle;
   final List<ExamFact> facts;
+
+  /// Province id → name.
+  final Map<String, String> provinceNames;
 
   /// Topic ids in menu order, the hand-written questions last.
   List<String> get topicIds => [for (final t in topics) t.id, factsId];

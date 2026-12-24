@@ -12,6 +12,7 @@ import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/practice/daily_service.dart';
 import 'package:globsi/features/settings/locale_provider.dart';
 import 'package:globsi/features/settings/theme_mode_provider.dart';
+import 'package:globsi/features/turkey/exam_stats.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -157,6 +158,7 @@ class SettingsScreen extends ConsumerWidget {
     await ref.read(statsProvider.notifier).reset();
     await ref.read(reviewProvider.notifier).reset();
     await ref.read(dailyProvider.notifier).reset();
+    await ref.read(examStatsProvider.notifier).reset();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(l10n.statsResetDone)));

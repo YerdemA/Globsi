@@ -7,11 +7,13 @@ import 'package:globsi/core/data/preferences.dart';
 import 'package:globsi/core/data/province.dart';
 import 'package:globsi/core/geo/globe_geometry.dart';
 import 'package:globsi/core/sound/sound_effects.dart';
+import 'package:globsi/core/stats/review_service.dart';
 import 'package:globsi/core/ui/readable_width.dart';
 import 'package:globsi/features/turkey/engine/exam_data.dart';
 import 'package:globsi/features/turkey/engine/exam_round.dart';
 import 'package:globsi/features/turkey/exam_question_view.dart';
 import 'package:globsi/features/turkey/exam_setup_view.dart';
+import 'package:globsi/features/turkey/exam_stats.dart';
 import 'package:globsi/features/turkey/turkey_providers.dart';
 import 'package:globsi/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,7 +60,13 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
 
   void _start(ExamData data, Set<String> topics) => setState(
     () => _round = ExamRound(
-      ExamQuestionGenerator(data: data, random: _random).generateRound(topics),
+      ExamQuestionGenerator(
+        data: data,
+        random: _random,
+        weight: (subject) => ref
+            .read(reviewProvider)
+            .weight(ExamStatsService.reviewMode, subject),
+      ).generateRound(topics),
     ),
   );
 
@@ -73,7 +81,10 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
   void _continue() {
     final next = _round!.next();
     setState(() => _round = next);
-    if (next.isFinished) _sfx(Sfx.roundEnd);
+    if (next.isFinished) {
+      _sfx(Sfx.roundEnd);
+      unawaited(ref.read(examStatsProvider.notifier).record(next));
+    }
   }
 
   Future<void> _confirmQuit() async {

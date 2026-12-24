@@ -133,6 +133,70 @@ void main() {
       }
     });
 
+    test('shaded provinces have one right answer among the options', () {
+      for (final topic in data.topics) {
+        final byName = {for (final i in topic.items) i.name.tr: i};
+        final round = ExamQuestionGenerator(
+          data: data,
+          random: Random(5),
+        ).generateRound({topic.id}, length: 500);
+        for (final q in round.where((q) => q.highlight.isNotEmpty)) {
+          final right = [
+            for (final o in q.options)
+              if ({
+                ...byName[o.tr]!.provinces,
+                ...byName[o.tr]!.alsoIn,
+              }.containsAll(q.highlight))
+                o.tr,
+          ];
+          expect(right, [q.answer.tr], reason: q.prompt.tr);
+        }
+      }
+    });
+
+    test('find questions accept every province that fits', () {
+      final round = ExamQuestionGenerator(
+        data: data,
+        random: Random(5),
+      ).generateRound({'climate'}, length: 100);
+      final steppe = round.firstWhere(
+        (q) => q.isFind && q.subject == 'karasal_iklim',
+      );
+      // Kırşehir, Yozgat, Karaman.
+      expect(steppe.accepted, containsAll(['40', '66', '70']));
+      expect(steppe.answer.tr, contains('Konya'));
+    });
+
+    test('disputed values are not offered as wrong answers', () {
+      for (var seed = 0; seed < 20; seed++) {
+        final round = ExamQuestionGenerator(
+          data: data,
+          random: Random(seed),
+        ).generateRound({'lakes'}, length: 200);
+        final salda = round.firstWhere(
+          (q) => q.subject == 'salda' && q.prompt.tr.contains('oluşumuna'),
+        );
+        expect(salda.answer.tr, 'Karstik');
+        expect([
+          for (final o in salda.options) o.tr,
+        ], isNot(contains('Tektonik')));
+      }
+    });
+
+    test('heavier items are asked more often', () {
+      var asked = 0;
+      for (var seed = 0; seed < 40; seed++) {
+        final round = ExamQuestionGenerator(
+          data: data,
+          random: Random(seed),
+          weight: (id) => id == 'il34' ? 12 : 1,
+        ).generateRound({'provinces'});
+        if (round.any((q) => q.subject == 'il34')) asked++;
+      }
+      // About 5 of 40 with equal weights.
+      expect(asked, greaterThan(15));
+    });
+
     test('map questions shade or mark the item', () {
       final round = ExamQuestionGenerator(
         data: data,
@@ -147,6 +211,7 @@ void main() {
   group('round', () {
     const options = [
       ExamQuestion(
+        topicId: 't',
         subject: 'a',
         prompt: LocalizedTextStub.q,
         options: [
@@ -158,6 +223,7 @@ void main() {
         answerIndex: 2,
       ),
       ExamQuestion(
+        topicId: 't',
         subject: 'b',
         prompt: LocalizedTextStub.q,
         accepted: {'06'},
